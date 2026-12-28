@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 296" role="img" aria-labelledby="title">
+  <title id="title">差分共源共栅放大器</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <circle cx="120" cy="35" r="2.4" fill="white"/><text x="126" y="30" text-anchor="start">VDD</text>
+<path d="M120 35V59l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V111"/><text x="128" y="77" text-anchor="start">RD1</text>
+<circle cx="120" cy="111" r="2.4" fill="currentColor" stroke="none"/><path d="M120 111 L145 111"/><circle cx="145" cy="111" r="2.4" fill="white"/><text x="151" y="106" text-anchor="start">VOUT−</text>
+<g transform="translate(120 149) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="126" y="154" text-anchor="start">M3</text><path d="M120 111V129 M120 169V187"/><path d="M90 149 L76 149"/><circle cx="76" cy="149" r="2.4" fill="white"/><text x="71" y="144" text-anchor="end">VCAS</text>
+
+<g transform="translate(120 225) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="126" y="230" text-anchor="start">M1</text><path d="M120 187V205 M120 245V263"/><path d="M90 225 L76 225"/><circle cx="76" cy="225" r="2.4" fill="white"/><text x="71" y="220" text-anchor="end">VIN+</text>
+<circle cx="120" cy="263" r="2.4" fill="white"/><text x="126" y="258" text-anchor="start">TAIL</text>
+<circle cx="304" cy="35" r="2.4" fill="white"/><text x="310" y="30" text-anchor="start">VDD</text>
+<path d="M304 35V59l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V111"/><text x="312" y="77" text-anchor="start">RD2</text>
+<circle cx="304" cy="111" r="2.4" fill="currentColor" stroke="none"/><path d="M304 111 L329 111"/><circle cx="329" cy="111" r="2.4" fill="white"/><text x="335" y="106" text-anchor="start">VOUT+</text>
+<g transform="translate(304 149) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="310" y="154" text-anchor="start">M4</text><path d="M304 111V129 M304 169V187"/><path d="M274 149 L260 149"/><circle cx="260" cy="149" r="2.4" fill="white"/><text x="255" y="144" text-anchor="end">VCAS</text>
+
+<g transform="translate(304 225) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="310" y="230" text-anchor="start">M2</text><path d="M304 187V205 M304 245V263"/><path d="M274 225 L260 225"/><circle cx="260" cy="225" r="2.4" fill="white"/><text x="255" y="220" text-anchor="end">VIN−</text>
+<circle cx="304" cy="263" r="2.4" fill="white"/><text x="310" y="258" text-anchor="start">TAIL</text>
+<circle cx="488" cy="35" r="2.4" fill="white"/><text x="494" y="30" text-anchor="start">TAIL</text>
+<circle cx="488" cy="73" r="16"/><path d="M488 64v15m-4-5 4 5 4-5"/><text x="510" y="77" text-anchor="start">ITAIL</text><path d="M488 35V57 M488 89V111"/>
+<path d="M479 111h18m-15 4h12m-9 4h6"/>
+  </g>
+</svg>

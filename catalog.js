@@ -165,8 +165,154 @@ const circuits = [
     tags: ['BJT', 'CTAT'],
     diagram: coreDiagram('vbe-reference', '基础拓扑示意', '恒流偏置下的二极管接法 NPN，以基极与发射极间电压作为 CTAT 电压基准。'),
   },
+  {
+    id: 'pmos-cs', title: 'PMOS 共源放大器', english: 'PMOS Common Source', group: '放大器',
+    tags: ['共源'],
+    diagram: coreDiagram('pmos-cs', '基础拓扑示意', 'PMOS 源极接电源，漏极通过电阻接地，从漏极读取反相输出。'),
+  },
+  {
+    id: 'active-load-cs', title: '有源负载共源放大器', english: 'Active-Load Common Source', group: '放大器',
+    tags: ['有源负载'],
+    diagram: coreDiagram('active-load-cs', '基础拓扑示意', 'PMOS 有源负载和 NMOS 共源级共用漏极，偏置端独立引出。'),
+  },
+  {
+    id: 'degenerated-cs', title: '源极退化共源放大器', english: 'Source-Degenerated Common Source', group: '放大器',
+    tags: ['源极退化'],
+    diagram: coreDiagram('degenerated-cs', '基础拓扑示意', '源极电阻提供局部负反馈，漏极电阻把电流变化转换为电压。'),
+  },
+  {
+    id: 'cascode-cs', title: 'NMOS 共源共栅放大器', english: 'NMOS Cascode Gain Stage', group: '放大器',
+    tags: ['共源共栅'],
+    diagram: coreDiagram('cascode-cs', '基础拓扑示意', '下管作共源输入，上管作共栅级，由独立栅压偏置。'),
+  },
+  {
+    id: 'inverter-amp', title: 'CMOS 反相器放大器', english: 'CMOS Inverter Amplifier', group: '放大器',
+    tags: ['互补输入'],
+    diagram: coreDiagram('inverter-amp', '基础拓扑示意', 'PMOS 与 NMOS 同时接收小信号，输出取公共漏极。外部电路设定输入静态点。'),
+  },
+  {
+    id: 'class-b-buffer', title: '互补源极跟随器', english: 'Complementary Class B Buffer', group: '放大器',
+    tags: ['Class B'],
+    diagram: coreDiagram('class-b-buffer', '基础拓扑示意', '上管 NMOS 与下管 PMOS 的源极并接为输出。图示为共栅驱动的 Class B 核心。'),
+  },
+  {
+    id: 'bjt-ce', title: 'BJT 共射放大器', english: 'BJT Common Emitter', group: '放大器',
+    tags: ['共射'],
+    diagram: coreDiagram('bjt-ce', '基础拓扑示意', 'NPN 发射极接地，基极接外部信号和偏置，集电极电阻负载输出反相信号。'),
+  },
+  {
+    id: 'bjt-re-ce', title: '发射极退化共射放大器', english: 'Emitter-Degenerated Common Emitter', group: '放大器',
+    tags: ['发射极退化'],
+    diagram: coreDiagram('bjt-re-ce', '基础拓扑示意', '发射极电阻保留在交流路径中，提供局部负反馈。'),
+  },
+  {
+    id: 'bjt-cc', title: 'BJT 射极跟随器', english: 'BJT Emitter Follower', group: '放大器',
+    tags: ['共集'],
+    diagram: coreDiagram('bjt-cc', '基础拓扑示意', '输入接基极，输出取发射极，发射极电流由理想下拉偏置设定。'),
+  },
+  {
+    id: 'bjt-cb', title: 'BJT 共基放大器', english: 'BJT Common Base', group: '放大器',
+    tags: ['共基'],
+    diagram: coreDiagram('bjt-cb', '基础拓扑示意', '基极电位固定，输入从发射极注入，经集电极电阻形成同相输出。'),
+  },
+  {
+    id: 'bjt-cascode', title: 'BJT 共射共基放大器', english: 'BJT Cascode Gain Stage', group: '放大器',
+    tags: ['共射共基'],
+    diagram: coreDiagram('bjt-cascode', '基础拓扑示意', '下管共射、上管共基，输出由上管集电极和负载电阻形成。'),
+  },
+  {
+    id: 'bjt-diff', title: 'BJT 差分放大器', english: 'BJT Differential Pair', group: '放大器',
+    tags: ['差分'],
+    diagram: coreDiagram('bjt-diff', '基础拓扑示意', '电阻负载的 NPN 输入对共用尾电流，图中同名 E 节点相连。'),
+  },
+  {
+    id: 'pmos-five-transistor', title: 'PMOS 输入五管 OTA', english: 'PMOS-Input Five-Transistor OTA', group: '放大器',
+    tags: ['PMOS 输入'],
+    diagram: coreDiagram('pmos-five-transistor', '基础拓扑示意', 'PMOS 输入对共用尾端，NMOS 镜像负载将差分电流合成单端输出。 图中同名节点相连。'),
+  },
+  {
+    id: 'differential-mos-cascode', title: '差分共源共栅放大器', english: 'Differential Cascode Amplifier', group: '放大器',
+    tags: ['全差分'],
+    diagram: coreDiagram('differential-mos-cascode', '基础拓扑示意', '双路电阻负载和共栅管构成全差分输出，两只输入管共享尾电流。 图中同名节点相连。'),
+  },
+  {
+    id: 'nmos-mirror', title: '基本 NMOS 电流镜', english: 'NMOS Current Mirror', group: '偏置与基准',
+    tags: ['下拉电流镜'],
+    diagram: coreDiagram('nmos-mirror', '基础拓扑示意', '参考支路的栅漏短接，另一支路用同一个栅压下拉输出电流。 图中同名节点相连。'),
+  },
+  {
+    id: 'pmos-mirror', title: '基本 PMOS 电流镜', english: 'PMOS Current Mirror', group: '偏置与基准',
+    tags: ['上拉电流镜'],
+    diagram: coreDiagram('pmos-mirror', '基础拓扑示意', 'PMOS 源极接 VDD，用栅漏短接支路的栅压偏置输出管。 图中同名节点相连。'),
+  },
+  {
+    id: 'bjt-mirror', title: '基本 BJT 电流镜', english: 'BJT Current Mirror', group: '偏置与基准',
+    tags: ['双极电流镜'],
+    diagram: coreDiagram('bjt-mirror', '基础拓扑示意', '参考 NPN 的基极和集电极相连，输出 NPN 共用基极电压。 图中同名节点相连。'),
+  },
+  {
+    id: 'nmos-cascode-mirror', title: 'NMOS 共栅电流镜', english: 'NMOS Cascode Current Mirror', group: '偏置与基准',
+    tags: ['高输出电阻'],
+    diagram: coreDiagram('nmos-cascode-mirror', '基础拓扑示意', '双层二极管接法生成栅偏置，输出支路采用对应的两管堆叠。 图中同名节点相连。'),
+  },
+  {
+    id: 'wide-swing-mirror', title: '宽摆幅 NMOS 共栅电流镜', english: 'Wide-Swing NMOS Cascode Mirror', group: '偏置与基准',
+    tags: ['宽摆幅'],
+    diagram: coreDiagram('wide-swing-mirror', '基础拓扑示意', '独立的外部 VC 偏置允许共栅管源极工作在较低电位。参考管的栅漏短接。 图中同名节点相连。'),
+  },
+  {
+    id: 'degenerated-mirror', title: '源极退化 MOS 电流镜', english: 'Source-Degenerated MOS Mirror', group: '偏置与基准',
+    tags: ['电阻退化'],
+    diagram: coreDiagram('degenerated-mirror', '基础拓扑示意', '匹配源极电阻给两个镜像支路引入局部反馈。 图中同名节点相连。'),
+  },
+  {
+    id: 'beta-helper-mirror', title: '基极电流补偿镜', english: 'Beta-Helper BJT Mirror', group: '偏置与基准',
+    tags: ['基极电流补偿'],
+    diagram: coreDiagram('beta-helper-mirror', '基础拓扑示意', '辅助射极跟随器为两个镜像晶体管提供基极电流，减轻参考电流端负担。 图中同名节点相连。'),
+  },
+  {
+    id: 'vgs-reference', title: 'VGS 电压基准', english: 'MOS VGS Reference', group: '偏置与基准',
+    tags: ['MOS 电压基准'],
+    diagram: coreDiagram('vgs-reference', '基础拓扑示意', '恒流偏置二极管接法 NMOS，从栅漏节点取出 VGS。'),
+  },
+  {
+    id: 'delta-vgs', title: 'ΔVGS 电压基准', english: 'MOS Delta-VGS Reference', group: '偏置与基准',
+    tags: ['差分电压'],
+    diagram: coreDiagram('delta-vgs', '基础拓扑示意', '同一电流流过不同尺寸的两只二极管接法 NMOS，两栅压之差为输出。温度特性取决于工作区。 图中同名节点相连。'),
+  },
+  {
+    id: 'delta-vbe', title: 'ΔVBE 电压基准', english: 'BJT Delta-VBE Reference', group: '偏置与基准',
+    tags: ['PTAT'],
+    diagram: coreDiagram('delta-vbe', '基础拓扑示意', '等电流偏置两只发射极面积不同的 NPN，取两个基极节点之差。 图中同名节点相连。'),
+  },
+  {
+    id: 'vbe-multiplier', title: 'VBE 倍增电压基准', english: 'VBE Multiplier', group: '偏置与基准',
+    tags: ['CTAT'],
+    diagram: coreDiagram('vbe-multiplier', '基础拓扑示意', '发射极接地，电阻分压将集电极电压的一部分送到基极，得到倍增的 VBE。 图中同名节点相连。'),
+  },
+  {
+    id: 'opamp-current-sink', title: '运放控制恒流下拉', english: 'Op-Amp Controlled Current Sink', group: '偏置与基准',
+    tags: ['电流基准'],
+    diagram: coreDiagram('opamp-current-sink', '基础拓扑示意', '误差放大器固定采样电阻压降，设定下拉电流。'),
+  },
+  {
+    id: 'rc-lowpass', title: '一阶 RC 低通', english: 'Passive RC Low-Pass', group: '滤波器',
+    tags: ['一阶滤波'],
+    diagram: coreDiagram('rc-lowpass', '基础拓扑示意', '串联电阻、并联电容，输出取电容节点。'),
+  },
+  {
+    id: 'sallen-key', title: 'Sallen–Key 二阶低通', english: 'Sallen–Key Low-Pass', group: '滤波器',
+    tags: ['二阶滤波'],
+    diagram: coreDiagram('sallen-key', '基础拓扑示意', '单位增益缓冲器配合两只电阻和两只电容构成二阶低通。'),
+  },
+  {
+    id: 'transmission-gate', title: 'CMOS 传输门', english: 'CMOS Transmission Gate', group: '比较与采样',
+    tags: ['互补开关'],
+    diagram: coreDiagram('transmission-gate', '基础拓扑示意', 'NMOS 与 PMOS 并联，互补时钟分别控制两个栅极。'),
+  },
+  {
+    id: 'rc-relaxation', title: 'RC 弛张振荡器', english: 'RC Relaxation Oscillator', group: '时钟与振荡',
+    tags: ['阈值反馈'],
+    diagram: coreDiagram('rc-relaxation', '基础拓扑示意', '比较器正反馈形成两级阈值，输出通过电阻给电容充放电。'),
+  },
 ];
-
-
-
-

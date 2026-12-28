@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 396 220" role="img" aria-labelledby="title">
+  <title id="title">源极退化 MOS 电流镜</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <circle cx="120" cy="35" r="2.4" fill="white"/><text x="126" y="30" text-anchor="start">IIN / VG</text>
+<g transform="translate(120 73) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="126" y="78" text-anchor="start">M1</text><path d="M120 35V53 M120 93V111"/><path d="M90 73 L76 73"/><circle cx="76" cy="73" r="2.4" fill="white"/><text x="71" y="68" text-anchor="end">VG</text>
+
+<path d="M120 111V135l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V187"/><text x="128" y="153" text-anchor="start">RS1</text>
+<path d="M111 187h18m-15 4h12m-9 4h6"/>
+<circle cx="304" cy="35" r="2.4" fill="white"/><text x="310" y="30" text-anchor="start">IOUT</text>
+<g transform="translate(304 73) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="310" y="78" text-anchor="start">M2</text><path d="M304 35V53 M304 93V111"/><path d="M274 73 L260 73"/><circle cx="260" cy="73" r="2.4" fill="white"/><text x="255" y="68" text-anchor="end">VG</text>
+
+<path d="M304 111V135l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V187"/><text x="312" y="153" text-anchor="start">RS2</text>
+<path d="M295 187h18m-15 4h12m-9 4h6"/>
+  </g>
+</svg>

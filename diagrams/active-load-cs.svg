@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 220" role="img" aria-labelledby="title">
+  <title id="title">有源负载共源放大器</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <circle cx="150" cy="35" r="2.4" fill="white"/><text x="156" y="30" text-anchor="start">VDD</text>
+<g transform="translate(150 73) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="156" y="78" text-anchor="start">M2</text><path d="M150 35V53 M150 93V111"/><path d="M120 73 L106 73"/><circle cx="106" cy="73" r="2.4" fill="white"/><text x="101" y="68" text-anchor="end">VBP</text>
+<circle cx="150" cy="111" r="2.4" fill="currentColor" stroke="none"/><path d="M150 111 L175 111"/><circle cx="175" cy="111" r="2.4" fill="white"/><text x="181" y="106" text-anchor="start">VOUT</text>
+<g transform="translate(150 149) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="156" y="154" text-anchor="start">M1</text><path d="M150 111V129 M150 169V187"/><path d="M120 149 L106 149"/><circle cx="106" cy="149" r="2.4" fill="white"/><text x="101" y="144" text-anchor="end">VIN</text>
+<path d="M141 187h18m-15 4h12m-9 4h6"/>
+  </g>
+</svg>

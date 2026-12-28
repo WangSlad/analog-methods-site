@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 396 220" role="img" aria-labelledby="title">
+  <title id="title">ΔVBE 电压基准</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <circle cx="120" cy="35" r="2.4" fill="white"/><text x="126" y="30" text-anchor="start">VDD</text>
+<circle cx="120" cy="73" r="16"/><path d="M120 64v15m-4-5 4 5 4-5"/><text x="142" y="77" text-anchor="start">IB</text><path d="M120 35V57 M120 89V111"/>
+<circle cx="120" cy="111" r="2.4" fill="currentColor" stroke="none"/><path d="M120 111 L145 111"/><circle cx="145" cy="111" r="2.4" fill="white"/><text x="151" y="106" text-anchor="start">V1</text>
+<g transform="translate(120 149)"><path d="M-30 0H-15 M-15 -10V10 M-15 -6L0 -13V-20 M-15 6L0 13V20"/><path d="M0 12L-9 8L-5 4Z" fill="currentColor" stroke="none"/></g><text x="128" y="153" text-anchor="start">Q1</text><path d="M120 111V129 M120 169V187"/><path d="M90 149 L76 149"/><circle cx="76" cy="149" r="2.4" fill="white"/><text x="71" y="144" text-anchor="end">V1</text>
+<path d="M111 187h18m-15 4h12m-9 4h6"/>
+<circle cx="304" cy="35" r="2.4" fill="white"/><text x="310" y="30" text-anchor="start">VDD</text>
+<circle cx="304" cy="73" r="16"/><path d="M304 64v15m-4-5 4 5 4-5"/><text x="326" y="77" text-anchor="start">IB</text><path d="M304 35V57 M304 89V111"/>
+<circle cx="304" cy="111" r="2.4" fill="currentColor" stroke="none"/><path d="M304 111 L329 111"/><circle cx="329" cy="111" r="2.4" fill="white"/><text x="335" y="106" text-anchor="start">V2</text>
+<g transform="translate(304 149)"><path d="M-30 0H-15 M-15 -10V10 M-15 -6L0 -13V-20 M-15 6L0 13V20"/><path d="M0 12L-9 8L-5 4Z" fill="currentColor" stroke="none"/></g><text x="312" y="153" text-anchor="start">Q2 (N×)</text><path d="M304 111V129 M304 169V187"/><path d="M274 149 L260 149"/><circle cx="260" cy="149" r="2.4" fill="white"/><text x="255" y="144" text-anchor="end">V2</text>
+<path d="M295 187h18m-15 4h12m-9 4h6"/>
+  </g>
+</svg>

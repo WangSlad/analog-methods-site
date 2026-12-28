@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 350" role="img" aria-labelledby="title">
+  <title id="title">RC 弛张振荡器</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M290 175v60l58 -30z"/><text x="296" y="195" text-anchor="start">+</text><text x="296" y="221" text-anchor="start">−</text><text x="312" y="209" text-anchor="start">CMP</text>
+<path d="M348 205H467 M439 205V77H346 M218 77H165V218H290 M165 218V245 M165 302V315 M439 205V135H357 M246 135H226V192H290 M226 192V245 M226 302V315"/>
+<path d="M218 77H268l3-5 4 10 4-10 4 10 4-10 4 10 3-5H346"/><text x="282" y="65" text-anchor="middle">RT</text>
+<path d="M246 135H287.5l3-5 4 10 4-10 4 10 4-10 4 10 3-5H357"/><text x="301.5" y="123" text-anchor="middle">R1</text>
+<path d="M226 245V259.5l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V302"/><text x="234" y="277.5" text-anchor="start">R2</text>
+<path d="M165 245V270.5m-9 0h18m-18 6h18m-9 0V302"/><text x="178" y="276.5" text-anchor="start">CT</text>
+<circle cx="439" cy="205" r="2.4" fill="currentColor" stroke="none"/><circle cx="439" cy="135" r="2.4" fill="currentColor" stroke="none"/><circle cx="165" cy="218" r="2.4" fill="currentColor" stroke="none"/><circle cx="226" cy="192" r="2.4" fill="currentColor" stroke="none"/>
+<circle cx="467" cy="205" r="2.4" fill="white"/><text x="473" y="200" text-anchor="start">VOUT</text>
+<path d="M156 315h18m-15 4h12m-9 4h6"/>
+<path d="M217 315h18m-15 4h12m-9 4h6"/>
+  </g>
+</svg>

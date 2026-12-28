@@ -260,3 +260,112 @@ await save('vbe-reference','VBE 电压基准',338,279,[
   pin(233,112,'VREF','start'),gnd(175,233),marks([[175,112],[175,126]]),
 ].join('\n'));
 
+
+// Draw vertical branches using the same terminal geometry as the authored cores.
+// Repeated node names denote connections between branches or to device gates.
+function branch(x, nodes) {
+  const top = 35;
+  const pitch = 76;
+  const last = nodes.length - 1;
+  return nodes.map((item, index) => {
+    if (index % 2 === 0) {
+      const y = top + index * pitch / 2;
+      if (!item) return '';
+      if (item === 'VSS') return gnd(x, y);
+      if (index === 0 || index === last) return pin(x, y, item, 'start');
+      return dot(x, y) + wire([x,y],[x+25,y]) + pin(x+25,y,item,'start');
+    }
+    const [type, name, control] = item.split(':');
+    const y = top + index * pitch / 2;
+    if (type === 'r') return resistor(x,y-38,y+38,name);
+    const device = type === 'i' ? biasCurrent(x,y,name)
+      : type === 'q' ? bjt(x,y,'n',name)
+      : mos(x,y,type,name);
+    const terminal = type === 'i' ? 16 : 20;
+    return device + path(`M${x} ${y-38}V${y-terminal} M${x} ${y+terminal}V${y+38}`)
+      + (control ? gate(x-30,y,control,false,14) : '');
+  }).join('\n');
+}
+
+const branchCores = [
+  ["pmos-cs","PMOS 共源放大器",[["VDD","p:M1:VIN","VOUT","r:RD","VSS"]]],
+  ["active-load-cs","有源负载共源放大器",[["VDD","p:M2:VBP","VOUT","n:M1:VIN","VSS"]]],
+  ["degenerated-cs","源极退化共源放大器",[["VDD","r:RD","VOUT","n:M1:VIN","","r:RS","VSS"]]],
+  ["cascode-cs","NMOS 共源共栅放大器",[["VDD","r:RD","VOUT","n:M2:VCAS","","n:M1:VIN","VSS"]]],
+  ["inverter-amp","CMOS 反相器放大器",[["VDD","p:M1:VIN","VOUT","n:M2:VIN","VSS"]]],
+  ["class-b-buffer","互补源极跟随器",[["VDD","n:MN:VIN","VOUT","p:MP:VIN","VSS"]]],
+  ["bjt-ce","BJT 共射放大器",[["VCC","r:RC","VOUT","q:Q1:VIN","VSS"]]],
+  ["bjt-re-ce","发射极退化共射放大器",[["VCC","r:RC","VOUT","q:Q1:VIN","","r:RE","VSS"]]],
+  ["bjt-cc","BJT 射极跟随器",[["VCC","q:Q1:VIN","VOUT","i:IB","VSS"]]],
+  ["bjt-cb","BJT 共基放大器",[["VCC","r:RC","VOUT","q:Q1:VBIAS","VIN","i:IB","VSS"]]],
+  ["bjt-cascode","BJT 共射共基放大器",[["VCC","r:RC","VOUT","q:Q2:VCAS","","q:Q1:VIN","VSS"]]],
+  ["bjt-diff","BJT 差分放大器",[["VCC","r:RC1","VOUT−","q:Q1:VIN+","E"],["VCC","r:RC2","VOUT+","q:Q2:VIN−","E"],["E","i:ITAIL","VSS"]]],
+  ["pmos-five-transistor","PMOS 输入五管 OTA",[["VDD","p:M5:VBP","TAIL"],["TAIL","p:M1:VIN+","MIR","n:M3:MIR","VSS"],["TAIL","p:M2:VIN−","VOUT","n:M4:MIR","VSS"]]],
+  ["differential-mos-cascode","差分共源共栅放大器",[["VDD","r:RD1","VOUT−","n:M3:VCAS","","n:M1:VIN+","TAIL"],["VDD","r:RD2","VOUT+","n:M4:VCAS","","n:M2:VIN−","TAIL"],["TAIL","i:ITAIL","VSS"]]],
+  ["nmos-mirror","基本 NMOS 电流镜",[["IIN / VG","n:M1:VG","VSS"],["IOUT","n:M2:VG","VSS"]]],
+  ["pmos-mirror","基本 PMOS 电流镜",[["VDD","p:M1:VG","IIN / VG"],["VDD","p:M2:VG","IOUT"]]],
+  ["bjt-mirror","基本 BJT 电流镜",[["IIN / VB","q:Q1:VB","VSS"],["IOUT","q:Q2:VB","VSS"]]],
+  ["nmos-cascode-mirror","NMOS 共栅电流镜",[["IIN / VC","n:M3:VC","VG","n:M1:VG","VSS"],["IOUT","n:M4:VC","","n:M2:VG","VSS"]]],
+  ["wide-swing-mirror","宽摆幅 NMOS 共栅电流镜",[["IIN / VG","n:M1:VG","VSS"],["IOUT","n:M3:VC","","n:M2:VG","VSS"]]],
+  ["degenerated-mirror","源极退化 MOS 电流镜",[["IIN / VG","n:M1:VG","","r:RS1","VSS"],["IOUT","n:M2:VG","","r:RS2","VSS"]]],
+  ["beta-helper-mirror","基极电流补偿镜",[["IIN / VR","q:Q1:VB","VSS"],["IOUT","q:Q2:VB","VSS"],["VCC","q:Q3:VR","VB"]]],
+  ["vgs-reference","VGS 电压基准",[["VDD","i:IB","VREF","n:M1:VREF","VSS"]]],
+  ["delta-vgs","ΔVGS 电压基准",[["VDD","i:IB","V1","n:M1:V1","VSS"],["VDD","i:IB","V2","n:M2 (K×):V2","VSS"]]],
+  ["delta-vbe","ΔVBE 电压基准",[["VDD","i:IB","V1","q:Q1:V1","VSS"],["VDD","i:IB","V2","q:Q2 (N×):V2","VSS"]]],
+  ["vbe-multiplier","VBE 倍增电压基准",[["IBIAS / VREF","q:Q1:VB","VSS"],["VREF","r:R1","VB","r:R2","VSS"]]],
+];
+
+for (const [file,title,branches] of branchCores) {
+  const pitch = 184;
+  const longest = Math.max(...branches.map(nodes => nodes.length));
+  await save(file,title,branches.length === 1 ? 292 : branches.length*pitch+28,
+    35 + (longest-1)*38 + 33,
+    branches.map((nodes,index) => branch((branches.length === 1 ? 150 : 120)+index*pitch,nodes)).join('\n'));
+}
+
+await save('opamp-current-sink','运放控制恒流下拉',435,313,[
+  amp(130,111,'EA'),mos(294,111,'n','M1'),
+  path('M103 98H130 M188 111H264 M294 50V91 M294 131V172 M294 172H212V155H111V124H130 M294 252V271'),
+  resistor(294,172,252,'RS'),gnd(294,271),dot(294,172),
+  pin(103,98,'VREF'),pin(294,50,'IOUT','start'),
+].join('\n'));
+
+function horizontalResistor(a,b,y,name) {
+  const center=(a+b)/2;
+  return path(`M${a} ${y}H${center-14}l3-5 4 10 4-10 4 10 4-10 4 10 3-5H${b}`) + label(center,y-12,name,'middle');
+}
+
+await save('rc-lowpass','一阶 RC 低通',420,209,[
+  horizontalResistor(82,219,64,'R'),
+  path('M219 64H332 M219 64V112 M219 156V179'),
+  cap(219,112,156,'C'),pin(82,64,'VIN'),pin(332,64,'VOUT','start'),dot(219,64),gnd(219,179),
+].join('\n'));
+
+await save('sallen-key','Sallen–Key 二阶低通',548,314,[
+  horizontalResistor(70,166,157,'R1'),horizontalResistor(166,287,157,'R2'),
+  amp(333,170,'A1'),
+  path('M287 157H333 M166 157V67H261 M261 67V92 M261 125V135H415V170 M391 170H467 M415 170V224H316V183H333 M287 157V203 M287 249V265'),
+  cap(261,92,125,'C1'),cap(287,203,249,'C2'),gnd(287,265),
+  pin(70,157,'VIN'),pin(467,170,'VOUT','start'),
+  marks([[166,157],[287,157],[415,170]]),
+].join('\n'));
+
+await save('transmission-gate','CMOS 传输门',445,292,[
+  `<g transform="translate(218 92) rotate(90)">${mos(0,0,'p','')}</g>`,
+  `<g transform="translate(218 184) rotate(-90)">${mos(0,0,'n','')}</g>`,
+  label(221,111,'MP'),label(221,171,'MN'),
+  path('M198 92H132V184H198 M238 92H304V184H238 M78 138H132 M304 138H364 M218 62V41 M218 214V239'),
+  marks([[132,138],[304,138]]),pin(78,138,'A'),pin(364,138,'B','start'),
+  pin(218,41,'CLK̅','start'),pin(218,239,'CLK','start'),
+].join('\n'));
+
+await save('rc-relaxation','RC 弛张振荡器',540,350,[
+  amp(290,205,'CMP'),
+  // Positive input is the divider midpoint. Negative input is the RC node.
+  path('M348 205H467 M439 205V77H346 M218 77H165V218H290 M165 218V245 M165 302V315 M439 205V135H357 M246 135H226V192H290 M226 192V245 M226 302V315'),
+  horizontalResistor(218,346,77,'RT'),horizontalResistor(246,357,135,'R1'),
+  resistor(226,245,302,'R2'),cap(165,245,302,'CT'),
+  marks([[439,205],[439,135],[165,218],[226,192]]),
+  pin(467,205,'VOUT','start'),gnd(165,315),gnd(226,315),
+].join('\n'));
+
