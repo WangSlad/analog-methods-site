@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 320" role="img" aria-labelledby="title">
+  <title id="title">共栅放大器</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <circle cx="194" cy="23" r="2.4" fill="white"/><text x="200" y="18" text-anchor="start">VDD</text>
+<path d="M194 23V47l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V99"/><text x="202" y="65" text-anchor="start">RD</text>
+<path d="M194 99V126 M194 109H254 M194 166V222 M194 182H129 M194 254V278"/>
+<g transform="translate(194 146) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="200" y="151" text-anchor="start">M1</text>
+<path d="M164 146 L144 146"/><circle cx="144" cy="146" r="2.4" fill="white"/><text x="139" y="141" text-anchor="end">VBIAS</text>
+<circle cx="194" cy="238" r="16"/><path d="M194 229v15m-4-5 4 5 4-5"/><text x="216" y="242" text-anchor="start">IB</text>
+<circle cx="254" cy="109" r="2.4" fill="white"/><text x="260" y="104" text-anchor="start">VOUT</text>
+<circle cx="129" cy="182" r="2.4" fill="white"/><text x="124" y="177" text-anchor="end">VIN</text>
+<path d="M185 278h18m-15 4h12m-9 4h6"/>
+<circle cx="194" cy="109" r="2.4" fill="currentColor" stroke="none"/><circle cx="194" cy="182" r="2.4" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

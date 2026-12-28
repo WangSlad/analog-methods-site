@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 336" role="img" aria-labelledby="title">
+  <title id="title">MOS β 倍增恒跨导偏置</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M111 24 L384 24"/><text x="390" y="28" text-anchor="start">VDD</text>
+<path d="M125 24V48 M295 24V48 M378 24V48 M125 88V152 M295 88V152 M378 88V138 M155 68H265 M184 68V114H125 M325 68H348 M325 68V52H265V68 M155 172H265 M227 172V129H295 M125 192V301 M295 192V211"/>
+<g transform="translate(125 68) scale(-1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="119" y="73" text-anchor="end">M1</text>
+<g transform="translate(295 68) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="301" y="73" text-anchor="start">M2</text>
+<g transform="translate(378 68) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="384" y="73" text-anchor="start">M5</text>
+<g transform="translate(125 172) scale(-1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="119" y="177" text-anchor="end">M3</text>
+<g transform="translate(295 172) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="301" y="177" text-anchor="start">M4 (K×)</text>
+<path d="M295 211V242l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V301"/><text x="303" y="260" text-anchor="start">RS</text>
+<path d="M116 301h18m-15 4h12m-9 4h6"/>
+<path d="M286 301h18m-15 4h12m-9 4h6"/>
+<circle cx="378" cy="138" r="2.4" fill="white"/><text x="384" y="133" text-anchor="start">IREF</text>
+<circle cx="125" cy="24" r="2.4" fill="currentColor" stroke="none"/><circle cx="295" cy="24" r="2.4" fill="currentColor" stroke="none"/><circle cx="378" cy="24" r="2.4" fill="currentColor" stroke="none"/><circle cx="184" cy="68" r="2.4" fill="currentColor" stroke="none"/><circle cx="265" cy="68" r="2.4" fill="currentColor" stroke="none"/><circle cx="125" cy="114" r="2.4" fill="currentColor" stroke="none"/><circle cx="227" cy="172" r="2.4" fill="currentColor" stroke="none"/><circle cx="295" cy="129" r="2.4" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

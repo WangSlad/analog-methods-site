@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 263" role="img" aria-labelledby="title">
+  <title id="title">PMOS 低压差稳压器核心</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M300 25V51 M300 91V103H365 M300 103V121 M300 167V172 M300 172V184 M300 224V237 M124 114H148 M124 140H148 M206 127H232V71H270 M300 172H250"/>
+<g transform="translate(300 71) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="306" y="76" text-anchor="start">MP</text>
+<path d="M300 121V130l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V167"/><text x="308" y="148" text-anchor="start">R1</text>
+<path d="M300 184V190l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V224"/><text x="308" y="208" text-anchor="start">R2</text>
+<path d="M148 97v60l58 -30z"/><text x="154" y="117" text-anchor="start">+</text><text x="154" y="143" text-anchor="start">−</text><text x="170" y="131" text-anchor="start">EA</text>
+<circle cx="300" cy="103" r="2.4" fill="currentColor" stroke="none"/><circle cx="300" cy="172" r="2.4" fill="currentColor" stroke="none"/>
+<path d="M291 237h18m-15 4h12m-9 4h6"/>
+<circle cx="300" cy="25" r="2.4" fill="white"/><text x="306" y="20" text-anchor="start">VIN</text>
+<circle cx="365" cy="103" r="2.4" fill="white"/><text x="371" y="98" text-anchor="start">VOUT</text>
+<circle cx="250" cy="172" r="2.4" fill="white"/><text x="245" y="167" text-anchor="end">VFB</text>
+<circle cx="124" cy="114" r="2.4" fill="white"/><text x="119" y="109" text-anchor="end">VFB</text>
+<circle cx="124" cy="140" r="2.4" fill="white"/><text x="119" y="135" text-anchor="end">VREF</text>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 446 250" role="img" aria-labelledby="title">
+  <title id="title">Kuijk 带隙基准温补核心</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M90 26 L368 26"/><text x="374" y="30" text-anchor="start">VREF</text>
+<path d="M110 26V44.5l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V91"/><text x="118" y="62.5" text-anchor="start">R1</text>
+<path d="M231 26V44.5l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V91"/><text x="239" y="62.5" text-anchor="start">R2</text>
+<path d="M231 91V107l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V151"/><text x="239" y="125" text-anchor="start">RD</text>
+<path d="M110 91V151 M110 91H159 M231 91H270V111H292 M292 85H268 M350 98H368V26 M80 171H74V211H110V191 M201 171H195V211H231V191"/>
+<g transform="translate(110 171)"><path d="M-30 0H-15 M-15 -10V10 M-15 -6L0 -13V-20 M-15 6L0 13V20"/><path d="M-15 -6L-8 -14L-5 -8Z" fill="currentColor" stroke="none"/></g><text x="118" y="175" text-anchor="start">Q1</text>
+<g transform="translate(231 171)"><path d="M-30 0H-15 M-15 -10V10 M-15 -6L0 -13V-20 M-15 6L0 13V20"/><path d="M-15 -6L-8 -14L-5 -8Z" fill="currentColor" stroke="none"/></g><text x="239" y="175" text-anchor="start">Q2</text>
+<path d="M292 68v60l58 -30z"/><text x="298" y="88" text-anchor="start">+</text><text x="298" y="114" text-anchor="start">−</text><text x="314" y="102" text-anchor="start">EA</text>
+<circle cx="110" cy="26" r="2.4" fill="currentColor" stroke="none"/><circle cx="231" cy="26" r="2.4" fill="currentColor" stroke="none"/><circle cx="110" cy="91" r="2.4" fill="currentColor" stroke="none"/><circle cx="231" cy="91" r="2.4" fill="currentColor" stroke="none"/><circle cx="110" cy="211" r="2.4" fill="currentColor" stroke="none"/><circle cx="231" cy="211" r="2.4" fill="currentColor" stroke="none"/>
+<circle cx="159" cy="91" r="2.4" fill="white"/><text x="165" y="86" text-anchor="start">X</text>
+<circle cx="268" cy="85" r="2.4" fill="white"/><text x="263" y="80" text-anchor="end">X</text>
+<path d="M101 211h18m-15 4h12m-9 4h6"/>
+<path d="M222 211h18m-15 4h12m-9 4h6"/>
+<text x="123" y="190" text-anchor="start">1×</text>
+<text x="244" y="190" text-anchor="start">N×</text>
+  </g>
+</svg>

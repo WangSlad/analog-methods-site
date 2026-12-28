@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 338 266" role="img" aria-labelledby="title">
+  <title id="title">电阻负载共源放大器</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <circle cx="184" cy="24" r="2.4" fill="white"/><text x="190" y="19" text-anchor="start">VDD</text>
+<path d="M184 24V52l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V108"/><text x="192" y="70" text-anchor="start">RD</text>
+<path d="M184 108V143 M184 119H250 M184 183V222"/>
+<g transform="translate(184 163) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="190" y="168" text-anchor="start">M1</text>
+<path d="M154 163 L119 163"/><circle cx="119" cy="163" r="2.4" fill="white"/><text x="114" y="158" text-anchor="end">VIN</text>
+<circle cx="184" cy="119" r="2.4" fill="currentColor" stroke="none"/>
+<circle cx="250" cy="119" r="2.4" fill="white"/><text x="256" y="114" text-anchor="start">VOUT</text>
+<path d="M175 222h18m-15 4h12m-9 4h6"/>
+  </g>
+</svg>

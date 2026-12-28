@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 225" role="img" aria-labelledby="title">
+  <title id="title">基础自举开关核心</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <g transform="translate(254 128) rotate(90)"><g transform="translate(0 0) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="6" y="5" text-anchor="start"></text></g>
+<text x="248" y="151" text-anchor="start">MS</text>
+<path d="M78 128H234 M274 128H374 M254 98V68H218 M175 68H134 M134 68V53 M134 21V15 M134 87V68 M134 119V169 M134 169H175 M218 169H228V128"/>
+<path d="M134 87V100m-9 0h18m-18 6h18m-9 0V119"/><text x="147" y="106" text-anchor="start">CB</text>
+<circle cx="78" cy="128" r="2.4" fill="white"/><text x="73" y="123" text-anchor="end">VIN</text>
+<circle cx="374" cy="128" r="2.4" fill="white"/><text x="380" y="123" text-anchor="start">VOUT</text>
+<circle cx="134" cy="15" r="2.4" fill="white"/><text x="140" y="10" text-anchor="start">VDD</text>
+<path d="M134 53l-13 -26 M134 169V181 M134 181l-13 19 M134 204V210 M175 68l35 -13 M175 169l35 -13"/>
+<circle cx="134" cy="68" r="2.4" fill="currentColor" stroke="none"/><circle cx="134" cy="169" r="2.4" fill="currentColor" stroke="none"/><circle cx="228" cy="128" r="2.4" fill="currentColor" stroke="none"/>
+<path d="M125 210h18m-15 4h12m-9 4h6"/>
+<text x="102" y="43" text-anchor="end">φCHG</text>
+<text x="102" y="201" text-anchor="end">φCHG</text>
+<text x="181" y="46" text-anchor="start">φTRACK</text>
+<text x="181" y="198" text-anchor="start">φTRACK</text>
+  </g>
+</svg>

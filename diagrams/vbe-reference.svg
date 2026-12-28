@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 338 279" role="img" aria-labelledby="title">
+  <title id="title">VBE 电压基准</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <circle cx="175" cy="23" r="2.4" fill="white"/><text x="181" y="18" text-anchor="start">VDD</text>
+<path d="M175 23V49 M175 81V169 M175 112H233 M175 126H127V189H145 M175 209V233"/>
+<circle cx="175" cy="65" r="16"/><path d="M175 56v15m-4-5 4 5 4-5"/><text x="197" y="69" text-anchor="start">IB</text>
+<g transform="translate(175 189)"><path d="M-30 0H-15 M-15 -10V10 M-15 -6L0 -13V-20 M-15 6L0 13V20"/><path d="M0 12L-9 8L-5 4Z" fill="currentColor" stroke="none"/></g><text x="183" y="193" text-anchor="start">Q1</text>
+<circle cx="233" cy="112" r="2.4" fill="white"/><text x="239" y="107" text-anchor="start">VREF</text>
+<path d="M166 233h18m-15 4h12m-9 4h6"/>
+<circle cx="175" cy="112" r="2.4" fill="currentColor" stroke="none"/><circle cx="175" cy="126" r="2.4" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

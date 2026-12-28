@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 663 299" role="img" aria-labelledby="title">
+  <title id="title">三级 CMOS 比较器信号通路</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M94 30 L594 30"/><text x="600" y="34" text-anchor="start">VDD</text>
+<path d="M94 273 L594 273"/><text x="600" y="277" text-anchor="start">VSS</text>
+<path d="M112 30V53 M235 30V53 M112 93V116 M235 93V116 M112 156V170H235V156 M172 170V220 M172 260V273 M142 73H205 M165 73V104H112 M235 104H314V117H368 M398 117H520 M550 117H605"/>
+<g transform="translate(112 73) scale(-1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="106" y="78" text-anchor="end">M3</text>
+<g transform="translate(235 73) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="241" y="78" text-anchor="start">M4</text>
+<g transform="translate(112 136) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="118" y="141" text-anchor="start">M1</text>
+<g transform="translate(235 136) scale(-1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="229" y="141" text-anchor="end">M2</text>
+<g transform="translate(172 240) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="178" y="245" text-anchor="start">M5</text>
+<g transform="translate(398 73) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="404" y="78" text-anchor="start">M6P</text>
+<g transform="translate(398 161) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="404" y="166" text-anchor="start">M6N</text>
+<path d="M398 30V53 M398 93V141 M398 181V273 M368 73V161"/>
+<circle cx="398" cy="30" r="2.4" fill="currentColor" stroke="none"/><circle cx="398" cy="117" r="2.4" fill="currentColor" stroke="none"/><circle cx="398" cy="273" r="2.4" fill="currentColor" stroke="none"/><circle cx="368" cy="117" r="2.4" fill="currentColor" stroke="none"/>
+<g transform="translate(550 73) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="556" y="78" text-anchor="start">M7P</text>
+<g transform="translate(550 161) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="556" y="166" text-anchor="start">M7N</text>
+<path d="M550 30V53 M550 93V141 M550 181V273 M520 73V161"/>
+<circle cx="550" cy="30" r="2.4" fill="currentColor" stroke="none"/><circle cx="550" cy="117" r="2.4" fill="currentColor" stroke="none"/><circle cx="550" cy="273" r="2.4" fill="currentColor" stroke="none"/><circle cx="520" cy="117" r="2.4" fill="currentColor" stroke="none"/>
+<path d="M82 136 L66 136"/><circle cx="66" cy="136" r="2.4" fill="white"/><text x="61" y="131" text-anchor="end">VIP</text>
+<path d="M265 136 L281 136"/><circle cx="281" cy="136" r="2.4" fill="white"/><text x="287" y="131" text-anchor="start">VIN</text>
+<path d="M142 240 L126 240"/><circle cx="126" cy="240" r="2.4" fill="white"/><text x="121" y="235" text-anchor="end">VBN</text>
+<circle cx="605" cy="117" r="2.4" fill="white"/><text x="611" y="112" text-anchor="start">DOUT</text>
+<circle cx="112" cy="30" r="2.4" fill="currentColor" stroke="none"/><circle cx="235" cy="30" r="2.4" fill="currentColor" stroke="none"/><circle cx="165" cy="73" r="2.4" fill="currentColor" stroke="none"/><circle cx="112" cy="104" r="2.4" fill="currentColor" stroke="none"/><circle cx="235" cy="104" r="2.4" fill="currentColor" stroke="none"/><circle cx="172" cy="170" r="2.4" fill="currentColor" stroke="none"/><circle cx="172" cy="273" r="2.4" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

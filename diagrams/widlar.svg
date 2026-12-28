@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 314" role="img" aria-labelledby="title">
+  <title id="title">Widlar 电流源</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <circle cx="138" cy="22" r="2.4" fill="white"/><text x="144" y="17" text-anchor="start">VDD</text>
+<path d="M138 22V54.5l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V115"/><text x="146" y="72.5" text-anchor="start">RREF</text>
+<path d="M138 115V157 M138 124H89V177H108 M89 177H69V216H270V177H295 M325 110V157 M138 197V280 M325 197V211"/>
+<g transform="translate(138 177)"><path d="M-30 0H-15 M-15 -10V10 M-15 -6L0 -13V-20 M-15 6L0 13V20"/><path d="M0 12L-9 8L-5 4Z" fill="currentColor" stroke="none"/></g><text x="146" y="181" text-anchor="start">Q1</text>
+<g transform="translate(325 177)"><path d="M-30 0H-15 M-15 -10V10 M-15 -6L0 -13V-20 M-15 6L0 13V20"/><path d="M0 12L-9 8L-5 4Z" fill="currentColor" stroke="none"/></g><text x="333" y="181" text-anchor="start">Q2</text>
+<path d="M325 211V231.5l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V280"/><text x="333" y="249.5" text-anchor="start">RE</text>
+<circle cx="325" cy="110" r="2.4" fill="white"/><text x="331" y="105" text-anchor="start">IOUT</text>
+<path d="M129 280h18m-15 4h12m-9 4h6"/>
+<path d="M316 280h18m-15 4h12m-9 4h6"/>
+<circle cx="138" cy="124" r="2.4" fill="currentColor" stroke="none"/><circle cx="89" cy="177" r="2.4" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 335" role="img" aria-labelledby="title">
+  <title id="title">两级 Miller 补偿 OTA 核心</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M108 28 L414 28"/><text x="420" y="32" text-anchor="start">VDD</text>
+<path d="M110 303 L414 303"/><text x="420" y="307" text-anchor="start">VSS</text>
+<path d="M122 28V50 M246 28V50 M397 28V50 M122 90V141 M246 90V141 M397 90V189 M397 229V303 M122 181V208H246V181 M183 208V239 M183 279V303 M152 70H216 M182 70V109H122 M246 109H284V209H367 M397 116H451 M246 122H319V141 M319 177V189H397"/>
+<g transform="translate(122 70) scale(-1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="116" y="75" text-anchor="end">M3</text>
+<g transform="translate(246 70) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="252" y="75" text-anchor="start">M4</text>
+<g transform="translate(397 70) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="403" y="75" text-anchor="start">M7</text>
+<g transform="translate(122 161) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="128" y="166" text-anchor="start">M1</text>
+<g transform="translate(246 161) scale(-1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="240" y="166" text-anchor="end">M2</text>
+<g transform="translate(397 209) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="403" y="214" text-anchor="start">M6</text>
+<g transform="translate(183 259) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="189" y="264" text-anchor="start">M5</text>
+<path d="M319 141V156m-9 0h18m-18 6h18m-9 0V177"/><text x="332" y="162" text-anchor="start">CC</text>
+<path d="M92 161 L76 161"/><circle cx="76" cy="161" r="2.4" fill="white"/><text x="71" y="156" text-anchor="end">VIP</text>
+<path d="M276 161 L292 161"/><circle cx="292" cy="161" r="2.4" fill="white"/><text x="298" y="156" text-anchor="start">VIN</text>
+<path d="M153 259 L137 259"/><circle cx="137" cy="259" r="2.4" fill="white"/><text x="132" y="254" text-anchor="end">VBN</text>
+<path d="M367 70 L351 70"/><circle cx="351" cy="70" r="2.4" fill="white"/><text x="346" y="65" text-anchor="end">VBP</text>
+<circle cx="451" cy="116" r="2.4" fill="white"/><text x="457" y="111" text-anchor="start">VOUT</text>
+<circle cx="122" cy="28" r="2.4" fill="currentColor" stroke="none"/><circle cx="246" cy="28" r="2.4" fill="currentColor" stroke="none"/><circle cx="397" cy="28" r="2.4" fill="currentColor" stroke="none"/><circle cx="182" cy="70" r="2.4" fill="currentColor" stroke="none"/><circle cx="122" cy="109" r="2.4" fill="currentColor" stroke="none"/><circle cx="246" cy="109" r="2.4" fill="currentColor" stroke="none"/><circle cx="246" cy="122" r="2.4" fill="currentColor" stroke="none"/><circle cx="397" cy="116" r="2.4" fill="currentColor" stroke="none"/><circle cx="397" cy="189" r="2.4" fill="currentColor" stroke="none"/><circle cx="183" cy="208" r="2.4" fill="currentColor" stroke="none"/><circle cx="183" cy="303" r="2.4" fill="currentColor" stroke="none"/><circle cx="397" cy="303" r="2.4" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 596 355" role="img" aria-labelledby="title">
+  <title id="title">十一管折叠式共源共栅 OTA</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M91 25 L502 25"/><text x="508" y="29" text-anchor="start">VDD</text>
+<path d="M94 326 L503 326"/><text x="509" y="330" text-anchor="start">VSS</text>
+<path d="M107 25V47 M477 25V47 M107 87V115 M477 87V115 M107 115V137 M477 115V137 M107 177V200 M477 177V200 M107 240V253 M477 240V253 M107 293V326 M477 293V326"/>
+<path d="M107 115H232V139 M477 115H352V139 M232 179V230H352V179 M292 230V253 M292 293V326"/>
+<path d="M137 157H173 M447 157H411 M137 220H166V188H107 M166 220V206H417V220H447 M137 273H166V247H107 M166 273V305H420V273H447 M477 188H520"/>
+<circle cx="107" cy="25" r="2.4" fill="currentColor" stroke="none"/><circle cx="477" cy="25" r="2.4" fill="currentColor" stroke="none"/><circle cx="107" cy="115" r="2.4" fill="currentColor" stroke="none"/><circle cx="477" cy="115" r="2.4" fill="currentColor" stroke="none"/><circle cx="107" cy="188" r="2.4" fill="currentColor" stroke="none"/><circle cx="166" cy="220" r="2.4" fill="currentColor" stroke="none"/><circle cx="107" cy="247" r="2.4" fill="currentColor" stroke="none"/><circle cx="166" cy="273" r="2.4" fill="currentColor" stroke="none"/><circle cx="477" cy="188" r="2.4" fill="currentColor" stroke="none"/><circle cx="292" cy="230" r="2.4" fill="currentColor" stroke="none"/><circle cx="107" cy="326" r="2.4" fill="currentColor" stroke="none"/><circle cx="292" cy="326" r="2.4" fill="currentColor" stroke="none"/><circle cx="477" cy="326" r="2.4" fill="currentColor" stroke="none"/>
+<g transform="translate(107 67) scale(-1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="101" y="72" text-anchor="end">M4</text>
+<g transform="translate(477 67) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="483" y="72" text-anchor="start">M5</text>
+<g transform="translate(107 157) scale(-1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="101" y="162" text-anchor="end">M6</text>
+<g transform="translate(477 157) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+  </g><text x="483" y="162" text-anchor="start">M7</text>
+<g transform="translate(232 159) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="238" y="164" text-anchor="start">M1</text>
+<g transform="translate(352 159) scale(-1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="346" y="164" text-anchor="end">M2</text>
+<g transform="translate(107 220) scale(-1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="101" y="225" text-anchor="end">M10</text>
+<g transform="translate(477 220) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="483" y="225" text-anchor="start">M11</text>
+<g transform="translate(107 273) scale(-1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="101" y="278" text-anchor="end">M8</text>
+<g transform="translate(477 273) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="483" y="278" text-anchor="start">M9</text>
+<g transform="translate(292 273) scale(1 1)">
+    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="298" y="278" text-anchor="start">M3</text>
+<circle cx="173" cy="157" r="2.4" fill="currentColor" stroke="none"/>
+<circle cx="411" cy="157" r="2.4" fill="currentColor" stroke="none"/>
+<text x="172" y="174" text-anchor="end">VBN</text>
+<text x="412" y="174" text-anchor="start">VBN</text>
+<circle cx="520" cy="188" r="2.4" fill="white"/><text x="526" y="183" text-anchor="start">VOUT</text>
+<path d="M137 67 L153 67"/><circle cx="153" cy="67" r="2.4" fill="white"/><text x="159" y="62" text-anchor="start">VBPS</text>
+<path d="M447 67 L431 67"/><circle cx="431" cy="67" r="2.4" fill="white"/><text x="426" y="62" text-anchor="end">VBPS</text>
+<path d="M202 159 L197 159"/><circle cx="197" cy="159" r="2.4" fill="white"/><text x="192" y="154" text-anchor="end">VIP</text>
+<path d="M382 159 L387 159"/><circle cx="387" cy="159" r="2.4" fill="white"/><text x="393" y="154" text-anchor="start">VIN</text>
+<path d="M262 273 L246 273"/><circle cx="246" cy="273" r="2.4" fill="white"/><text x="241" y="268" text-anchor="end">VBT</text>
+  </g>
+</svg>
