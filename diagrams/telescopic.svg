@@ -12,40 +12,49 @@
 <circle cx="205" cy="181" r="2.4" fill="white"/><text x="211" y="176" text-anchor="start">VBN</text>
 <circle cx="337" cy="159" r="2.4" fill="white"/><text x="343" y="154" text-anchor="start">VOUT</text>
 <g transform="translate(125 64) scale(-1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M-13.7 -7L-4.4 -11L-4.4 -3Z" fill="currentColor" stroke="none"/>
   </g><text x="119" y="69" text-anchor="end">M7</text>
 <g transform="translate(290 64) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M-13.7 -7L-4.4 -11L-4.4 -3Z" fill="currentColor" stroke="none"/>
   </g><text x="296" y="69" text-anchor="start">M8</text>
 <g transform="translate(125 127) scale(-1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M-13.7 -7L-4.4 -11L-4.4 -3Z" fill="currentColor" stroke="none"/>
   </g><text x="119" y="132" text-anchor="end">M5</text>
 <g transform="translate(290 127) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M-13.7 -7L-4.4 -11L-4.4 -3Z" fill="currentColor" stroke="none"/>
   </g><text x="296" y="132" text-anchor="start">M6</text>
 <g transform="translate(125 192) scale(-1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
   </g><text x="119" y="197" text-anchor="end">M3</text>
 <g transform="translate(290 192) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
   </g><text x="296" y="197" text-anchor="start">M4</text>
 <g transform="translate(125 249) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
   </g><text x="131" y="254" text-anchor="start">M1</text>
 <g transform="translate(290 249) scale(-1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
   </g><text x="284" y="254" text-anchor="end">M2</text>
 <g transform="translate(205 335) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
   </g><text x="211" y="340" text-anchor="start">M9</text>
 <path d="M95 249 L79 249"/><circle cx="79" cy="249" r="2.4" fill="white"/><text x="74" y="244" text-anchor="end">VIP</text>
 <path d="M320 249 L336 249"/><circle cx="336" cy="249" r="2.4" fill="white"/><text x="342" y="244" text-anchor="start">VIN</text>

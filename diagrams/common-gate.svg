@@ -6,8 +6,9 @@
 <path d="M194 23V47l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V99"/><text x="202" y="65" text-anchor="start">RD</text>
 <path d="M194 99V126 M194 109H254 M194 166V222 M194 182H129 M194 254V278"/>
 <g transform="translate(194 146) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
   </g><text x="200" y="151" text-anchor="start">M1</text>
 <path d="M164 146 L144 146"/><circle cx="144" cy="146" r="2.4" fill="white"/><text x="139" y="141" text-anchor="end">VBIAS</text>
 <circle cx="194" cy="238" r="16"/><path d="M194 229v15m-4-5 4 5 4-5"/><text x="216" y="242" text-anchor="start">IB</text>

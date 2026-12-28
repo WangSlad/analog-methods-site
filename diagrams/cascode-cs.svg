@@ -6,13 +6,15 @@
 <path d="M150 35V59l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V111"/><text x="158" y="77" text-anchor="start">RD</text>
 <circle cx="150" cy="111" r="2.4" fill="currentColor" stroke="none"/><path d="M150 111 L175 111"/><circle cx="175" cy="111" r="2.4" fill="white"/><text x="181" y="106" text-anchor="start">VOUT</text>
 <g transform="translate(150 149) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
   </g><text x="156" y="154" text-anchor="start">M2</text><path d="M150 111V129 M150 169V187"/><path d="M120 149 L106 149"/><circle cx="106" cy="149" r="2.4" fill="white"/><text x="101" y="144" text-anchor="end">VCAS</text>
 
 <g transform="translate(150 225) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
   </g><text x="156" y="230" text-anchor="start">M1</text><path d="M150 187V205 M150 245V263"/><path d="M120 225 L106 225"/><circle cx="106" cy="225" r="2.4" fill="white"/><text x="101" y="220" text-anchor="end">VIN</text>
 <path d="M141 263h18m-15 4h12m-9 4h6"/>
   </g>

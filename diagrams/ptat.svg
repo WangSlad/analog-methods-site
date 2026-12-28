@@ -8,16 +8,19 @@
 <g transform="translate(107 171)"><path d="M-30 0H-15 M-15 -10V10 M-15 -6L0 -13V-20 M-15 6L0 13V20"/><path d="M-15 -6L-8 -14L-5 -8Z" fill="currentColor" stroke="none"/></g><text x="115" y="175" text-anchor="start">QH</text>
 <g transform="translate(237 192)"><path d="M-30 0H-15 M-15 -10V10 M-15 -6L0 -13V-20 M-15 6L0 13V20"/><path d="M-15 -6L-8 -14L-5 -8Z" fill="currentColor" stroke="none"/></g><text x="245" y="196" text-anchor="start">QL × 8</text>
 <g transform="translate(107 68) scale(-1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M-13.7 -7L-4.4 -11L-4.4 -3Z" fill="currentColor" stroke="none"/>
   </g><text x="101" y="73" text-anchor="end">PA</text>
 <g transform="translate(237 68) scale(-1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M-13.7 -7L-4.4 -11L-4.4 -3Z" fill="currentColor" stroke="none"/>
   </g><text x="231" y="73" text-anchor="end">PB</text>
 <g transform="translate(392 68) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M-13.7 -7L-4.4 -11L-4.4 -3Z" fill="currentColor" stroke="none"/>
   </g><text x="398" y="73" text-anchor="start">PO</text>
 <path d="M176 68V43H294V68"/>
 <circle cx="107" cy="25" r="2.4" fill="currentColor" stroke="none"/><circle cx="237" cy="25" r="2.4" fill="currentColor" stroke="none"/><circle cx="392" cy="25" r="2.4" fill="currentColor" stroke="none"/><circle cx="107" cy="103" r="2.4" fill="currentColor" stroke="none"/><circle cx="237" cy="103" r="2.4" fill="currentColor" stroke="none"/><circle cx="176" cy="68" r="2.4" fill="currentColor" stroke="none"/><circle cx="294" cy="68" r="2.4" fill="currentColor" stroke="none"/><circle cx="107" cy="216" r="2.4" fill="currentColor" stroke="none"/><circle cx="237" cy="216" r="2.4" fill="currentColor" stroke="none"/>

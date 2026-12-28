@@ -5,32 +5,38 @@
     <path d="M90 30 L466 30"/><text x="472" y="34" text-anchor="start">VDD</text>
 <path d="M90 204 L466 204"/><text x="472" y="208" text-anchor="start">VSS</text>
 <g transform="translate(117 73) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M-13.7 -7L-4.4 -11L-4.4 -3Z" fill="currentColor" stroke="none"/>
   </g><text x="123" y="78" text-anchor="start">M1P</text>
 <g transform="translate(117 161) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
   </g><text x="123" y="166" text-anchor="start">M1N</text>
 <path d="M117 30V53 M117 93V141 M117 181V204 M87 73V161"/>
 <circle cx="117" cy="30" r="2.4" fill="currentColor" stroke="none"/><circle cx="117" cy="117" r="2.4" fill="currentColor" stroke="none"/><circle cx="117" cy="204" r="2.4" fill="currentColor" stroke="none"/><circle cx="87" cy="117" r="2.4" fill="currentColor" stroke="none"/>
 <g transform="translate(267 73) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M-13.7 -7L-4.4 -11L-4.4 -3Z" fill="currentColor" stroke="none"/>
   </g><text x="273" y="78" text-anchor="start">M2P</text>
 <g transform="translate(267 161) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
   </g><text x="273" y="166" text-anchor="start">M2N</text>
 <path d="M267 30V53 M267 93V141 M267 181V204 M237 73V161"/>
 <circle cx="267" cy="30" r="2.4" fill="currentColor" stroke="none"/><circle cx="267" cy="117" r="2.4" fill="currentColor" stroke="none"/><circle cx="267" cy="204" r="2.4" fill="currentColor" stroke="none"/><circle cx="237" cy="117" r="2.4" fill="currentColor" stroke="none"/>
 <g transform="translate(417 73) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M-13.7 -7L-4.4 -11L-4.4 -3Z" fill="currentColor" stroke="none"/>
   </g><text x="423" y="78" text-anchor="start">M3P</text>
 <g transform="translate(417 161) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M0 3L-9 7L0 11Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
   </g><text x="423" y="166" text-anchor="start">M3N</text>
 <path d="M417 30V53 M417 93V141 M417 181V204 M387 73V161"/>
 <circle cx="417" cy="30" r="2.4" fill="currentColor" stroke="none"/><circle cx="417" cy="117" r="2.4" fill="currentColor" stroke="none"/><circle cx="417" cy="204" r="2.4" fill="currentColor" stroke="none"/><circle cx="387" cy="117" r="2.4" fill="currentColor" stroke="none"/>

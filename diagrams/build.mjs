@@ -9,13 +9,17 @@ const label = (x, y, name, anchor = 'start') =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}">${name.replaceAll('&','&amp;').replaceAll('<','&lt;')}</text>`;
 const wire = (...points) => path(points.map(([x,y], index) => `${index ? 'L' : 'M'}${x} ${y}`).join(' '));
 function mos(x, y, type, name, right = false) {
-  const nmos = type === 'n';
+  // Analog Canvas textbook convention: the arrow sits on the source lead.
+  // Mirroring this whole group moves the gate and source arrow together.
+  const sourceArrow = type === 'n'
+    ? arrow('M0.6 7L-8.7 3L-8.7 11Z')
+    : arrow('M-13.7 -7L-4.4 -11L-4.4 -3Z');
   return `<g transform="translate(${x} ${y}) scale(${right ? -1 : 1} 1)">
-    ${path('M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15')}
-    ${nmos ? arrow('M0 3L-9 7L0 11Z') : arrow('M-15 -7L-6 -11V-3Z')}
+    ${path('M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15')}
+    ${arrow('M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z')}
+    ${sourceArrow}
   </g>${label(x + (right ? -6 : 6), y+5, name, right ? 'end' : 'start')}`;
 }
-
 function bjt(x,y,type,name) {
   const pnp = type === 'p';
   const mark = pnp ? arrow('M-15 -6L-8 -14L-5 -8Z') : arrow('M0 12L-9 8L-5 4Z');
@@ -368,4 +372,3 @@ await save('rc-relaxation','RC 弛张振荡器',540,350,[
   marks([[439,205],[439,135],[165,218],[226,192]]),
   pin(467,205,'VOUT','start'),gnd(165,315),gnd(226,315),
 ].join('\n'));
-

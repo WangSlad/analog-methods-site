@@ -4,8 +4,9 @@
   <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
     <path d="M300 25V51 M300 91V103H365 M300 103V121 M300 167V172 M300 172V184 M300 224V237 M124 114H148 M124 140H148 M206 127H232V71H270 M300 172H250"/>
 <g transform="translate(300 71) scale(1 1)">
-    <path d="M-30 0H-20 M-20 -9V9 M-15 -12V12 M0 -20V-7H-15 M0 20V7H-15"/>
-    <path d="M-15 -7L-6 -11V-3Z" fill="currentColor" stroke="none"/>
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M-13.7 -7L-4.4 -11L-4.4 -3Z" fill="currentColor" stroke="none"/>
   </g><text x="306" y="76" text-anchor="start">MP</text>
 <path d="M300 121V130l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V167"/><text x="308" y="148" text-anchor="start">R1</text>
 <path d="M300 184V190l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V224"/><text x="308" y="208" text-anchor="start">R2</text>
