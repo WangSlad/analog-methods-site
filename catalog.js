@@ -1,5 +1,5 @@
 function coreDiagram(name, credit, note) {
-  return { image: `diagrams/${name}.svg`, credit, note };
+  return { image: `diagrams/${name}.svg?v=50-mos`, credit, note };
 }
 
 const diagrams = {
