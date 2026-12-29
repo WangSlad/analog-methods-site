@@ -264,3 +264,18 @@ function initTour() {
   sync();
 }
 initTour();
+
+// Count one document load across all three hash routes, excluding local previews.
+if (location.origin === 'https://wangslad.github.io' && location.pathname.startsWith('/analog-methods-site/')) {
+  const slot = document.querySelector('#site-views');
+  const badge = new Image();
+  badge.alt = 'Total site views';
+  badge.title = 'Site views since tracking began · Hits.sh';
+  badge.referrerPolicy = 'no-referrer';
+  badge.height = 20;
+  badge.onload = () => {
+    slot.append(badge);
+    slot.hidden = false;
+  };
+  badge.src = 'https://hits.sh/wangslad.github.io/analog-methods-site.svg?style=flat-square&label=Site%20views&labelColor=172b38&color=b43f1a';
+}
