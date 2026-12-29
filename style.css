@@ -198,3 +198,68 @@ body.about-page {--ink:#172b38;--muted:#435866;--blue:#b43f1a;background:white;f
 .am-section tr>:first-child {width:36%}
 #about em {display:block}
 }
+
+/* Quickstart player */
+#quickstart {padding-top:38px;max-width:1050px}
+#quick-title {font-size:clamp(28px,3.25vw,46px)}
+.tour {background:#fff;border:1px solid #cfd9df;box-shadow:0 10px 32px #192b3610;border-radius:14px;overflow:hidden;color:#172b38;font:15px/1.5 Arial,sans-serif}
+.chapters,.controls {display:flex;align-items:center;gap:6px;padding:10px 16px;flex-wrap:wrap}
+.tour button,.tour select {border:0;padding:8px 11px;border-radius:6px;background:transparent;color:#425968;font:600 14px Arial,sans-serif;cursor:pointer}
+.tour button:hover,.tour button[aria-pressed=true],#usePrompt {color:#155eac;background:#e7f2ff}
+#skip,#replay {margin-left:auto}
+.screen {position:relative;background:radial-gradient(#cedde7 1px,transparent 1px) center/18px 18px,#f3f8fb;height:clamp(330px,40vw,420px);border-block:1px solid #dce5eb}
+.scene {display:grid;place-items:center;height:100%;padding:12px}
+.scene>div {width:min(100%,620px);background:white;padding:24px 30px;border:1px solid #d3dfe7;box-shadow:0 12px 30px #1b3d5510;border-radius:12px}
+.scene p {margin:10px 0}
+.scene .terminal {background:#152837;color:#c6f2dd;font:15px/1.6 Consolas,monospace}
+.terminal div {color:#b9d0df;border-bottom:1px solid #425768;padding-bottom:14px;margin-bottom:22px}
+.terminal code {color:white}
+#command:after,#typing:after {content:"|";color:#318be2}
+.query,.zip {border:1px solid #d8e1e9;border-radius:6px;padding:8px 12px}
+.zip {background:#eff6fc;color:#195e9c;font-size:14px;margin-top:12px;overflow-wrap:anywhere}
+.mock-card,.run {display:flex;align-items:center;justify-content:space-around;gap:14px}
+.mock-card {margin-top:14px;padding:10px;background:#eaf6f1;border:1px solid #9acfc0;border-radius:8px}
+.screen img {width:49%;max-height:190px;background:white;border-radius:6px}
+#mockDownload,#sendDemo {display:inline-block;background:#186dc5;color:#fff;border-radius:6px;padding:6px 12px;font-weight:600}
+#sendDemo {float:right}
+#mockDownload.clicked,#sendDemo.clicked {background:#08795f}
+#pointer {position:absolute;width:23px;pointer-events:none;filter:drop-shadow(0 2px 3px #18364a35)}
+#typing {white-space:pre-line;min-height:175px;margin:12px 0}
+#comparison {margin:18px 0}
+#comparison>div {display:grid;grid-template-columns:1.25fr 1fr 1.15fr;gap:4px;padding:10px 0;border-bottom:1px solid #e0e8ec;font-variant-numeric:tabular-nums}
+#comparison>div[data-show] b,.report>div>b {color:#08795f}
+.finish {text-align:center}
+#caption {text-align:center;padding:14px 14px 6px;font-weight:600;min-height:50px}
+#seek {display:block;width:calc(100% - 36px);margin:0 auto;accent-color:#1f6fd6;cursor:pointer}
+#time {font:13px Consolas,monospace}
+#play {background:#172b38;color:white;min-width:68px}
+#expand {font-size:21px}
+.tour:fullscreen,.tour.expanded {position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:center;overflow:auto;border-radius:0}
+.tour:is(:fullscreen,.expanded) .screen {flex:1;min-height:360px}
+.tour-note {font-size:13px;margin:12px 0}
+.step {scroll-margin-top:100px}
+.card-actions {flex-wrap:wrap}
+.ribbon {font-size:9px;letter-spacing:0}
+.card h2 button,.tags span,.metrics dd {overflow-wrap:anywhere}
+@media(max-width:650px){
+#quickstart {padding-inline:12px}
+.tour button,.tour select {padding:7px 5px;font-size:12px}
+.chapters,.controls {padding:8px;gap:3px}
+.tour {font-size:13px}
+.scene {padding:8px}
+.scene>div {padding:14px}
+.screen {height:375px}
+.mock-card,.run {flex-direction:column;gap:5px;text-align:center}
+.screen img {width:65%;max-height:112px}
+.scene p {margin:6px 0}
+.zip,#comparison,.scene .terminal {font-size:12px}
+#typing {font-size:12px;min-height:200px}
+#caption {min-height:68px}
+#time {font-size:11px}
+#play {min-width:48px}
+#replay {margin-left:0}
+#comparison>div {grid-template-columns:1fr .9fr 1.2fr}
+#skip {margin-left:0}
+}
+
+@media(max-width:360px){.screen {height:420px} #comparison>div {padding:6px 0}.tour:is(:fullscreen,.expanded) .screen {min-height:420px}}
