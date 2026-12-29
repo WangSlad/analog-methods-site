@@ -1,5 +1,5 @@
 function coreDiagram(name, credit, note) {
-  return { image: `diagrams/${name}.svg?v=advanced-cores`, credit, note };
+  return { image: `diagrams/${name}.svg?v=connected-cores`, credit, note };
 }
 
 const diagrams = {
@@ -225,27 +225,27 @@ const circuits = [
   {
     id: 'fd-telescopic', title: '全差分套筒式 OTA', english: 'Fully Differential Telescopic OTA', group: '放大器',
     tags: ['全差分'],
-    diagram: coreDiagram('fd-telescopic', '核心原理图', '双侧套筒支路提供高输出阻抗。VBP 为共模控制接口，外接 CMFB。 同名节点相连。'),
+    diagram: coreDiagram('fd-telescopic', '核心原理图', '双侧套筒支路提供高输出阻抗。VBP 为共模控制接口，外接 CMFB。'),
   },
   {
     id: 'fd-folded', title: '全差分折叠式 OTA', english: 'Fully Differential Folded OTA', group: '放大器',
     tags: ['全差分'],
-    diagram: coreDiagram('fd-folded', '核心原理图', 'NMOS 输入电流经 PMOS 共栅支路折叠，输出共模通过 VBN 控制。 同名节点相连。'),
+    diagram: coreDiagram('fd-folded', '核心原理图', 'NMOS 输入电流经 PMOS 共栅支路折叠，输出共模通过 VBN 控制。'),
   },
   {
     id: 'gain-boost-ota', title: '增益增强套筒式 OTA', english: 'Gain-Boosted Telescopic OTA', group: '放大器',
     tags: ['增益增强'],
-    diagram: coreDiagram('gain-boost-ota', '核心原理图', '辅助放大器感测共栅管源极并驱动其栅极，提高输出电阻。图中只展开一侧增益增强环路。 同名节点相连。'),
+    diagram: coreDiagram('gain-boost-ota', '核心原理图', '辅助放大器感测共栅管源极并驱动其栅极，提高输出电阻。两侧共用参考电压 VSET。'),
   },
   {
     id: 'fd-miller', title: '全差分两级 Miller OTA', english: 'Fully Differential Two-Stage Miller OTA', group: '放大器',
     tags: ['Miller 补偿'],
-    diagram: coreDiagram('fd-miller', '核心原理图', '第一级为全差分跨导级，第二级是两个共源增益级。每边补偿电容跨接该侧两级，VBP 接外部 CMFB。 同名节点相连。'),
+    diagram: coreDiagram('fd-miller', '核心原理图', '第一级为全差分跨导级，第二级是两个共源增益级。每边补偿电容跨接该侧两级，VBP 接外部 CMFB。'),
   },
   {
     id: 'complementary-input', title: '轨到轨互补输入跨导级', english: 'Rail-to-Rail Complementary Input Stage', group: '放大器',
     tags: ['轨到轨输入'],
-    diagram: coreDiagram('complementary-input', '核心原理图', 'NMOS 与 PMOS 差分对覆盖不同的输入共模范围。四个漏极电流端接后续折叠或镜像求和网络。 同名节点相连。'),
+    diagram: coreDiagram('complementary-input', '核心原理图', 'NMOS 与 PMOS 差分对覆盖不同的输入共模范围。四个漏极电流端接后续折叠或镜像求和网络。'),
   },
   {
     id: 'ct-cmfb', title: '连续时间共模反馈', english: 'Continuous-Time CMFB', group: '放大器',
@@ -275,7 +275,7 @@ const circuits = [
   {
     id: 'gilbert', title: 'Gilbert 双平衡混频器', english: 'Gilbert Double-Balanced Mixer', group: '放大器',
     tags: ['频率变换'],
-    diagram: coreDiagram('gilbert', '核心原理图', '下层射频差分对驱动上层交叉换向四管。差分输出端由电阻负载将换向电流转为电压。 同名节点相连。'),
+    diagram: coreDiagram('gilbert', '核心原理图', '下层射频差分对驱动上层交叉换向四管。差分输出端由电阻负载将换向电流转为电压。'),
   },
   {
     id: 'chopper-amp', title: '斩波稳定放大器', english: 'Chopper-Stabilized Amplifier', group: '放大器',
@@ -295,17 +295,17 @@ const circuits = [
   {
     id: 'limiting-amp', title: '三级差分限幅放大器', english: 'Three-Stage Differential Limiting Amplifier', group: '放大器',
     tags: ['限幅'],
-    diagram: coreDiagram('limiting-amp', '功能级原理图', '三个有源负载差分增益单元级联，保留各级差分接口和独立尾偏置。'),
+    diagram: coreDiagram('limiting-amp', '功能级原理图', '三个有源负载差分增益单元级联，每个三角形表示一个差分限幅增益级。'),
   },
   {
     id: 'recycling-folded', title: '交叉电流复用折叠 OTA', english: 'Cross-Mirrored Recycling Folded OTA', group: '放大器',
     tags: ['电流复用'],
-    diagram: coreDiagram('recycling-folded', '核心原理图', '拆分输入对并通过交叉镜像把部分信号电流注入对侧折叠节点。图示单端镜像合成核心。 同名节点相连。'),
+    diagram: coreDiagram('recycling-folded', '核心原理图', '拆分输入对并通过交叉镜像把部分信号电流注入对侧折叠节点。图示单端镜像合成核心。'),
   },
   {
     id: 'inverter-ota', title: '全差分互补反相 OTA', english: 'Fully Differential Inverter-Based OTA', group: '放大器',
     tags: ['互补跨导'],
-    diagram: coreDiagram('inverter-ota', '核心原理图', '两支互补反相跨导单元共享可控下拉电源。VCTRL 接共模反馈，输入端外部设定共模。 同名节点相连。'),
+    diagram: coreDiagram('inverter-ota', '核心原理图', '两支互补反相跨导单元共享可控下拉电源。VCTRL 接共模反馈，输入端外部设定共模。'),
   },
   {
     id: 'gm-c-filter', title: '全差分 Gm–C 积分器', english: 'Fully Differential Gm–C Integrator', group: '滤波器',
@@ -320,6 +320,6 @@ const circuits = [
   {
     id: 'regulated-mirror', title: '稳压共栅电流镜', english: 'Regulated-Cascode Current Mirror', group: '偏置与基准',
     tags: ['增益增强偏置'],
-    diagram: coreDiagram('regulated-mirror', '核心原理图', '辅助放大器固定输出镜像管的漏压，缓解沟道长度调制。 同名节点相连。'),
+    diagram: coreDiagram('regulated-mirror', '核心原理图', '辅助放大器固定输出镜像管的漏压，缓解沟道长度调制。'),
   },
 ];

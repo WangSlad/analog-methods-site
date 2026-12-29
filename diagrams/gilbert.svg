@@ -1,59 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 444" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 489" role="img" aria-labelledby="title">
   <title id="title">Gilbert 双平衡混频器</title>
   <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
   <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
-    <g transform="translate(0 0)"><circle cx="102" cy="35" r="2.4" fill="white"/><text x="108" y="30" text-anchor="start">VDD</text>
-<path d="M102 35V59l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V111"/><text x="110" y="77" text-anchor="start">RD1</text>
-<circle cx="102" cy="111" r="2.4" fill="currentColor" stroke="none"/><path d="M102 111 L127 111"/><circle cx="127" cy="111" r="2.4" fill="white"/><text x="133" y="106" text-anchor="start">VO+</text>
-<g transform="translate(102 149) scale(1 1)">
+    <g transform="translate(142 90)"><path d="M0 -26L0 -52"/>
+<path d="M336 -26L336 -52"/>
+<path d="M0 -52L336 -52"/>
+<path d="M-12 -52L348 -52"/>
+<path d="M0 132L0 62"/>
+<path d="M504 132L504 62"/>
+<path d="M0 26L0 62"/>
+<path d="M0 62L504 62"/>
+<path d="M168 132L168 98"/>
+<path d="M336 132L336 98"/>
+<path d="M336 26L336 98"/>
+<path d="M168 98L336 98"/>
+<path d="M0 62L-40 62"/>
+<path d="M336 98L385 98"/>
+<path d="M0 172L168 172"/>
+<path d="M84 172L84 208"/>
+<path d="M336 172L504 172"/>
+<path d="M420 172L420 208"/>
+<path d="M84 248L420 248"/>
+<path d="M252 248L252 284"/>
+<path d="M222 304L196 304"/>
+<path d="M252 324L252 347"/>
+<path d="M252 347L252 357"/>
+<path d="M54 228L28 228"/>
+<path d="M450 228L478 228"/>
+<path d="M-30 152L-46 152"/>
+<path d="M534 152L550 152"/>
+<path d="M-46 152L-46 184"/>
+<path d="M306 152L306 184"/>
+<path d="M-46 184L306 184"/>
+<path d="M550 152L550 116"/>
+<path d="M198 152L198 116"/>
+<path d="M198 116L550 116"/>
+<path d="M-46 152L-72 152"/>
+<path d="M550 152L574 152"/>
+<path d="M0 -26V-14l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V26"/><text x="8" y="4" text-anchor="start">RD1</text>
+<path d="M336 -26V-14l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V26"/><text x="344" y="4" text-anchor="start">RD2</text>
+<g transform="translate(0 152) scale(1 1)">
     <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
     <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
     <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
-  </g><text x="108" y="154" text-anchor="start">M3</text><path d="M102 111V129 M102 169V187"/><path d="M72 149 L58 149"/><circle cx="58" cy="149" r="2.4" fill="white"/><text x="53" y="144" text-anchor="end">LO+</text>
-<circle cx="102" cy="187" r="2.4" fill="white"/><text x="108" y="182" text-anchor="start">X</text></g>
-<g transform="translate(0 0)"><circle cx="264" cy="35" r="2.4" fill="white"/><text x="270" y="30" text-anchor="start">VO−</text>
-<g transform="translate(264 73) scale(1 1)">
+  </g><text x="6" y="157" text-anchor="start">M3</text>
+<g transform="translate(168 152) scale(-1 1)">
     <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
     <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
     <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
-  </g><text x="270" y="78" text-anchor="start">M4</text><path d="M264 35V53 M264 93V111"/><path d="M234 73 L220 73"/><circle cx="220" cy="73" r="2.4" fill="white"/><text x="215" y="68" text-anchor="end">LO−</text>
-<circle cx="264" cy="111" r="2.4" fill="white"/><text x="270" y="106" text-anchor="start">X</text></g>
-<g transform="translate(0 0)"><circle cx="426" cy="35" r="2.4" fill="white"/><text x="432" y="30" text-anchor="start">VO−</text>
-<g transform="translate(426 73) scale(1 1)">
+  </g><text x="162" y="157" text-anchor="end">M4</text>
+<g transform="translate(336 152) scale(1 1)">
     <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
     <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
     <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
-  </g><text x="432" y="78" text-anchor="start">M5</text><path d="M426 35V53 M426 93V111"/><path d="M396 73 L382 73"/><circle cx="382" cy="73" r="2.4" fill="white"/><text x="377" y="68" text-anchor="end">LO+</text>
-<circle cx="426" cy="111" r="2.4" fill="white"/><text x="432" y="106" text-anchor="start">Y</text></g>
-<g transform="translate(0 0)"><circle cx="588" cy="35" r="2.4" fill="white"/><text x="594" y="30" text-anchor="start">VDD</text>
-<path d="M588 35V59l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V111"/><text x="596" y="77" text-anchor="start">RD2</text>
-<circle cx="588" cy="111" r="2.4" fill="currentColor" stroke="none"/><path d="M588 111 L613 111"/><circle cx="613" cy="111" r="2.4" fill="white"/><text x="619" y="106" text-anchor="start">VO−</text>
-<g transform="translate(588 149) scale(1 1)">
+  </g><text x="342" y="157" text-anchor="start">M5</text>
+<g transform="translate(504 152) scale(-1 1)">
     <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
     <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
     <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
-  </g><text x="594" y="154" text-anchor="start">M6</text><path d="M588 111V129 M588 169V187"/><path d="M558 149 L544 149"/><circle cx="544" cy="149" r="2.4" fill="white"/><text x="539" y="144" text-anchor="end">LO−</text>
-<circle cx="588" cy="187" r="2.4" fill="white"/><text x="594" y="182" text-anchor="start">Y</text></g>
-<g transform="translate(0 222)"><circle cx="102" cy="35" r="2.4" fill="white"/><text x="108" y="30" text-anchor="start">X</text>
-<g transform="translate(102 73) scale(1 1)">
+  </g><text x="498" y="157" text-anchor="end">M6</text>
+<g transform="translate(84 228) scale(1 1)">
     <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
     <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
     <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
-  </g><text x="108" y="78" text-anchor="start">M1</text><path d="M102 35V53 M102 93V111"/><path d="M72 73 L58 73"/><circle cx="58" cy="73" r="2.4" fill="white"/><text x="53" y="68" text-anchor="end">RF+</text>
-<circle cx="102" cy="111" r="2.4" fill="white"/><text x="108" y="106" text-anchor="start">TAIL</text></g>
-<g transform="translate(0 222)"><circle cx="264" cy="35" r="2.4" fill="white"/><text x="270" y="30" text-anchor="start">Y</text>
-<g transform="translate(264 73) scale(1 1)">
+  </g><text x="90" y="233" text-anchor="start">M1</text>
+<g transform="translate(420 228) scale(-1 1)">
     <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
     <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
     <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
-  </g><text x="270" y="78" text-anchor="start">M2</text><path d="M264 35V53 M264 93V111"/><path d="M234 73 L220 73"/><circle cx="220" cy="73" r="2.4" fill="white"/><text x="215" y="68" text-anchor="end">RF−</text>
-<circle cx="264" cy="111" r="2.4" fill="white"/><text x="270" y="106" text-anchor="start">TAIL</text></g>
-<g transform="translate(0 222)"><circle cx="426" cy="35" r="2.4" fill="white"/><text x="432" y="30" text-anchor="start">TAIL</text>
-<g transform="translate(426 73) scale(1 1)">
+  </g><text x="414" y="233" text-anchor="end">M2</text>
+<g transform="translate(252 304) scale(1 1)">
     <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
     <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
     <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
-  </g><text x="432" y="78" text-anchor="start">M7</text><path d="M426 35V53 M426 93V111"/><path d="M396 73 L382 73"/><circle cx="382" cy="73" r="2.4" fill="white"/><text x="377" y="68" text-anchor="end">VBT</text>
-<path d="M417 111h18m-15 4h12m-9 4h6"/></g>
+  </g><text x="258" y="309" text-anchor="start">M7</text>
+<text x="354" y="-47" text-anchor="start">VDD</text>
+<circle cx="-40" cy="62" r="2.4" fill="white"/><text x="-45" y="57" text-anchor="end">VO+</text>
+<circle cx="385" cy="98" r="2.4" fill="white"/><text x="391" y="93" text-anchor="start">VO−</text>
+<circle cx="196" cy="304" r="2.4" fill="white"/><text x="191" y="299" text-anchor="end">VBT</text>
+<path d="M243 357h18m-15 4h12m-9 4h6"/>
+<circle cx="28" cy="228" r="2.4" fill="white"/><text x="23" y="223" text-anchor="end">RF+</text>
+<circle cx="478" cy="228" r="2.4" fill="white"/><text x="484" y="223" text-anchor="start">RF−</text>
+<circle cx="-72" cy="152" r="2.4" fill="white"/><text x="-77" y="147" text-anchor="end">LO+</text>
+<circle cx="574" cy="152" r="2.4" fill="white"/><text x="580" y="147" text-anchor="start">LO−</text>
+<circle cx="0" cy="-52" r="2.4" fill="currentColor" stroke="none"/>
+<circle cx="336" cy="-52" r="2.4" fill="currentColor" stroke="none"/>
+<circle cx="0" cy="62" r="2.4" fill="currentColor" stroke="none"/>
+<circle cx="336" cy="98" r="2.4" fill="currentColor" stroke="none"/>
+<circle cx="84" cy="172" r="2.4" fill="currentColor" stroke="none"/>
+<circle cx="420" cy="172" r="2.4" fill="currentColor" stroke="none"/>
+<circle cx="252" cy="248" r="2.4" fill="currentColor" stroke="none"/>
+<circle cx="-46" cy="152" r="2.4" fill="currentColor" stroke="none"/>
+<circle cx="550" cy="152" r="2.4" fill="currentColor" stroke="none"/></g>
   </g>
 </svg>
