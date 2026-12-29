@@ -1,5 +1,5 @@
 function coreDiagram(name, credit, note) {
-  return { image: `diagrams/${name}.svg?v=connected-cores`, credit, note };
+  return { image: `diagrams/${name}.svg?v=connected-cores${name==="differential-mos-cascode"?"-pair":""}`, credit, note };
 }
 
 const diagrams = {
@@ -155,7 +155,7 @@ const circuits = [
   {
     id: 'differential-mos-cascode', title: '差分共源共栅放大器', english: 'Differential Cascode Amplifier', group: '放大器',
     tags: ['全差分'],
-    diagram: coreDiagram('differential-mos-cascode', '基础拓扑示意', '双路电阻负载和共栅管构成全差分输出，两只输入管共享尾电流。 图中同名节点相连。'),
+    diagram: coreDiagram('differential-mos-cascode', '基础拓扑示意', '双路电阻负载和共栅管构成全差分输出，两只输入管共享尾电流。'),
   },
   {
     id: 'pmos-mirror', title: '基本 PMOS 电流镜', english: 'PMOS Current Mirror', group: '偏置与基准',

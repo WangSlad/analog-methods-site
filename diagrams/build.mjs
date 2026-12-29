@@ -263,7 +263,6 @@ function branch(x, nodes) {
 }
 
 const branchCores = [
-  ["differential-mos-cascode","差分共源共栅放大器",[["VDD","r:RD1","VOUT−","n:M3:VCAS","","n:M1:VIN+","TAIL"],["VDD","r:RD2","VOUT+","n:M4:VCAS","","n:M2:VIN−","TAIL"],["TAIL","i:ITAIL","VSS"]]],
   ["pmos-mirror","基本 PMOS 电流镜",[["VDD","p:M1:VG","IIN / VG"],["VDD","p:M2:VG","IOUT"]]],
   ["bjt-mirror","基本 BJT 电流镜",[["IIN / VB","q:Q1:VB","VSS"],["IOUT","q:Q2:VB","VSS"]]],
   ["nmos-cascode-mirror","NMOS 共栅电流镜",[["IIN / VC","n:M3:VC","VG","n:M1:VG","VSS"],["IOUT","n:M4:VC","","n:M2:VG","VSS"]]],
@@ -320,4 +319,4 @@ await save('rc-relaxation','RC 弛张振荡器',540,350,[
 ].join('\n'));
 
 import {drawCores} from './cores.mjs';
-await drawCores({save,mos,cap,resistor,horizontalResistor,gnd,path,dot,pin,label});
+await drawCores({save,biasCurrent,mos,cap,resistor,horizontalResistor,gnd,path,dot,pin,label});

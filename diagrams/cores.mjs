@@ -1,6 +1,6 @@
 // Textbook layouts: each row is a functional tier, each column a branch.
 // Wires reference actual device terminals. No internal net is a label pair.
-export async function drawCores({save,mos,cap,resistor,horizontalResistor,gnd,path,dot,pin,label}) {
+export async function drawCores({save,biasCurrent,mos,cap,resistor,horizontalResistor,gnd,path,dot,pin,label}) {
 const pitch=84, level=76;
 let devices, ink, lines, ports, title, file;
 function layout(id,caption,...rows) {
@@ -16,6 +16,9 @@ function layout(id,caption,...rows) {
       const right=kind===kind.toUpperCase();
       ink.push(mos(x,y,kind.toLowerCase(),name,right));
       pins={t:at(0,-20),b:at(0,20),g:at(right?30:-30,0)};
+    } else if(kind==='I'){
+      pins={t:at(0,-16),b:at(0,16)};
+      ink.push(biasCurrent(x,y,name));
     } else if(kind==='R'||kind==='C'||kind==='V'){
       pins={t:at(0,-26),b:at(0,26)};
       if(kind==='V') ink.push(`<circle cx="${x}" cy="${y}" r="19"/>`,path(`M${x} ${y-26}v7m0 38v7`),label(x,y-4,'−','middle'),label(x,y+12,'+','middle'),label(x+25,y+4,name));
@@ -146,6 +149,21 @@ async function finish(){
   const width=Math.max(...xs)-left+78,height=Math.max(...ys)-top+42;
   await save(file,title,width,height,`<g transform="translate(${-left} ${-top})">${[...traces,...ink,...dots].join('\n')}</g>`);
 }
+
+layout('differential-mos-cascode','差分共源共栅放大器',
+  'R:RD1 . R:RD2',
+  'N:M3 . n:M4',
+  'n:M1 . N:M2',
+  '. I:ITAIL');
+rail('RD1.t','RD2.t');
+port(mid('RD1.b','M3.t'),'VOUT−',-42);
+port(mid('RD2.b','M4.t'),'VOUT+',42);
+centerBias('M3.g','M4.g','VCAS',-22);
+stack('M3.b','M1.t','M4.b','M2.t');
+port('M1.g','VIN+',-24);port('M2.g','VIN−',24);
+tail('M1.b','M2.b','ITAIL.t');
+ground('ITAIL.b');
+await finish();
 
 for(const boosted of [false,true]){
   layout(boosted?'gain-boost-ota':'fd-telescopic',boosted?'增益增强套筒式 OTA':'全差分套筒式 OTA',
