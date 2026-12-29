@@ -8,7 +8,7 @@ const diagrams = {
   bandgap: coreDiagram('kuijk', '方法包参考网表', 'Kuijk 温补核心。三角符号代表误差放大器，启动、补偿及放大器内部偏置见包内网表。'),
   cmota: coreDiagram('cmota', '方法包参考网表', 'v010 十管核心。XL、XR、Z 和 BIAS 的同名标注表示同一电气节点。'),
   ptat: coreDiagram('ptat', 'v014 参考网表', '保留 PMOS 镜像、PNP 面积比和设定电阻。放大器用三角符号表示，启动与补偿见包内网表。'),
-  miller: coreDiagram('miller', '基础拓扑示意', '七管单端两级 OTA。保留定义该结构的 Miller 电容，偏置由外部端口提供。'),
+  miller: coreDiagram('miller', '方法包参考网表', '七管单端核心。Miller 电容跨接第一级输出和 VOUT，VBN、VBP 为外部偏置端。'),
   ldo: coreDiagram('ldo', '基础拓扑示意', '只画 PMOS 调整管、外部参考、误差放大器和反馈分压。'),
   comparator: coreDiagram('comparator', '基础拓扑示意', '一级带有源负载的 CMOS 差分增益级，加两级 CMOS 反相器。'),
   bootstrap: coreDiagram('bootstrap', '基础拓扑示意', '保留主采样管、自举电容及充电和跟踪开关。开关用理想符号表示，由不重叠的充电与跟踪相位控制。'),
@@ -16,6 +16,11 @@ const diagrams = {
   brokaw: coreDiagram('brokaw', '基础拓扑示意', '保留双极管、集电极电阻、发射极电阻及误差放大器。'),
 };
 const performance = {
+  miller: {
+    values: [['开环增益', '81.84 dB'], ['单位增益带宽', '14.52 MHz'], ['相位裕度', '64.83°'], ['核心功耗', '292.18 µW']],
+    condition: 'TT · 27 °C · 1.8 V · 2 pF',
+    source: '随包参考基线，瞬态最大步长 0.2 ns 复验。数据见包内 qualification.json 的 baseline_fine。',
+  },
   telescopic: {
     values: [['开环增益', '90.32 dB'], ['单位增益带宽', '20.61 MHz'], ['相位裕度', '72.46°'], ['核心功耗', '48.71 µW']],
     condition: 'TT · 27 °C · 1.8 V · 2 pF',
@@ -86,9 +91,11 @@ const circuits = [
   },
   {
     id: 'miller', title: '两级 Miller 补偿 OTA', english: 'Two-Stage Miller Amplifier', group: '放大器',
-    tags: ['Miller 补偿', '两级'],
-    detail: '目录暂未提供可独立下载的方法包。图示为共源第二级加 Miller 电容的基本结构。',
+    tags: ['SMIC180', 'Miller 补偿', '两级'],
+    detail: '方法包适用于固定七管核心、外部理想偏置及已测工况。提供尺寸设计规则、Spectre 测试台与复用示例。',
+    file: 'miller-ota-smic180.zip',
     diagram: diagrams.miller,
+    performance: performance.miller,
   },
   {
     id: 'ldo', title: 'PMOS 低压差稳压器', english: 'PMOS-Pass LDO', group: '电源管理',
