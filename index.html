@@ -55,27 +55,38 @@
     <section id="about" class="guide" aria-labelledby="about-title" hidden>
       <div class="hero"><div><small>项目说明　/　WangSlad</small>
         <h1 id="about-title">Analog Methods</h1>
-        <p>用 AI 画原理图很快，费时间的是调参数。比如带宽提上去了，功耗却超了。换个负载，可能又得从头调。</p>
-        <p>我把自己常用的计算方法、调参经验和仿真脚本整理成了方法包。把包发给 AI，告诉它用什么工艺、接多大负载、要达到哪些指标，它就能算尺寸、调偏置，再按你列的 PVT 条件跑仿真。重复的计算交给脚本，省时间，也省 Token。</p>
-        <a class="start" href="#quickstart">Quickstart →</a>　<a href="#gallery">电路目录</a></div>
-        <figure><img src="diagrams/folded.svg" alt="十一管折叠式共源共栅 OTA"><figcaption>折叠式共源共栅 OTA　·　SMIC180</figcaption></figure></div>
+        <p>我做这个项目，起因很简单。每次做新系统，我总得花不少时间，重新调那些早就做过的电路。</p>
+        <p>比如，上个项目的运放在 Virtuoso 里就能找到，直接拿来用行不行？上次它带的是 2 pF 的负载，这次要带 5 pF，功耗还得更低。管子尺寸、偏置电流和补偿电容往往都得重新算。</p>
+        <p>运放、电流镜、基准源，几乎每个模拟系统都要用。电路很基础，留给它们的余量却不一定多。前级建立慢了一点，后级采样时就可能拿不到足够准确的电压。</p>
+        <a class="start" href="#quickstart">试做一个 OTA →</a>　<a href="#gallery">找方法包</a></div>
+        <figure><img src="diagrams/folded.svg" alt="折叠式共源共栅 OTA 的十一管原理图"><figcaption>下面这组测试用的折叠式 OTA　·　SMIC180</figcaption></figure></div>
       <div class="benchmark">
-        <small>对比测试　/　SMIC180 · 折叠式共源共栅 OTA</small>
-        <h2>用上方法包，平均少花 95 秒</h2>
-        <p>同一款折叠式 OTA，用方法包和不用方法包各跑三次。要求功耗不超过 140 µW，开环增益至少 85 dB，单位增益带宽至少 26 MHz。用上方法包后，每次试到第三组参数，七项指标就都达标了。</p>
+        <h2>这部分调试，我想交给 AI</h2>
+        <p>这些电路，AI 本来就会设计。麻烦的是，增益、带宽、功耗和面积一起卡得很紧时，它可能试了半天也调不出来，有时连仿真都没跑完，就说已经达标了。</p>
+        <p>我把平时做设计的步骤写进了方法包。初值怎么算，带宽不够先调什么，改完以后还要复查哪些指标，换个项目也用得上。</p>
+        <p>你告诉 AI 这个模块用在哪儿、用什么工艺、要跑哪些工况，哪些指标必须满足，哪一项希望尽量做好。比如，带宽和相位裕度都够了，就把功耗往下压。AI 按包里的方法调参数、跑仿真，再拿同一组尺寸逐项核对结果。</p>
+        <p>重复计算交给脚本，少来回问几轮，省下时间和 Token。我更愿意把时间花在系统上，比如各级该分多少功耗，哪些地方值得多留一点余量。最后把模块接回去，看看整个系统能不能达标。</p>
+      </div>
+      <div class="benchmark">
+        <small>折叠式共源共栅 OTA　/　SMIC180 · v008</small>
+        <h2>同一个运放，平均少试 3 组参数</h2>
+        <p>我给 AI 的要求里，有三项是开环增益至少 85 dB、单位增益带宽至少 26 MHz、功耗不超过 140 µW。</p>
+        <p>从同一组初值出发，不用方法包，三次里有一次试满 8 组参数也没达标。用上方法包，三次都在第 3 组参数时满足了全部七项要求。</p>
         <div class="principles">
-          <div><small>平均试了几组参数</small><h2>减少 50%</h2>从 6 组减到 3 组</div>
-          <div><small>平均用了多久</small><h2>缩短 54.4%</h2>从 174.9 秒降至 79.8 秒</div>
-          <div><small>达标率</small><h2>提高 33.3 个百分点</h2>从 3 次过 2 次，到 3 次全过</div>
+          <div><small>每次平均试了几组参数</small><h2>减少 50%</h2>6 组 → 3 组</div>
+          <div><small>每次平均用时</small><h2>缩短 54.4%</h2>174.9 秒 → 79.8 秒</div>
+          <div><small>七项指标全部达标的比例</small><h2>提高 33.3 个百分点</h2>2 / 3 → 3 / 3</div>
         </div>
-        <details><summary>看看每次的测试结果</summary>
-          <p>仿真条件为 TT、1.8 V、27 °C，输入共模 0.9 V，负载 2 pF。两组的起始参数相同，每次最多试 8 组，限时 20 分钟。从创建任务目录到保存结果，全程计时，重试也算在内。没达标的那次也计入平均值。</p>
-          <p>其余四项要求是相位裕度 ≥ 75°、栅面积 ≤ 160 µm²、建立时间 ≤ 30 ns、最小饱和裕量 ≥ 40 mV。</p>
-          <p>不用方法包　4 组 / 134.3 秒，8 组 / 212.3 秒（未达标），6 组 / 178.3 秒。<br>用 v008 方法包　3 组 / 58.1 秒，3 组 / 83.9 秒，3 组 / 97.5 秒。</p>
-          <a href="downloads/folded-ota-v008.zip" download>下载折叠式 OTA 方法包 ↓</a>
+        <details><summary>展开看测试条件和 6 次结果</summary>
+          <p>这次只测了 TT、1.8 V、27 °C，输入共模电压 0.9 V，负载 2 pF。换了工艺或工况，需要重新验证。</p>
+          <p>另外四项指标也要同时满足。相位裕度 ≥ 75°，栅面积 ≤ 160 µm²，建立时间 ≤ 30 ns，最小饱和裕量 ≥ 40 mV。</p>
+          <p>每次最多试 8 组参数，限时 20 分钟。从创建任务目录到保存结果，重试花的时间也算在内。算平均值时，没通过的那次也算了进去。</p>
+          <p><strong>不用方法包</strong><br>第 1 次试了 4 组，134.3 秒。第 2 次试了 8 组，212.3 秒，未达标。第 3 次试了 6 组，178.3 秒。</p>
+          <p><strong>用 v008 方法包</strong><br>每次都试了 3 组，分别用了 58.1 秒、83.9 秒和 97.5 秒。</p>
+          <a href="downloads/folded-ota-v008.zip" download>下载这次用的 OTA 方法包 ↓</a>
         </details>
       </div>
-      <div class="credits"><strong>WangSlad</strong><span>用到的工具　<a href="https://tedbrain.com/">TEDbrain ↗</a>　<a href="https://analog-canvas.tokenzhang.com/">Analog Canvas ↗</a></span></div>
+      <div class="credits"><strong>WangSlad</strong><span>相关工具　<a href="https://tedbrain.com/">TEDbrain ↗</a>　<a href="https://analog-canvas.tokenzhang.com/">Analog Canvas ↗</a></span></div>
     </section>
   </main>
   <footer>Analog Methods <span>·</span> WangSlad</footer>
