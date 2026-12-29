@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="模拟集成电路结构、设计方法包和仿真验证研究。">
   <title>模拟电路方法库</title>
-  <link rel="stylesheet" href="style.css?v=connected-cores">
+  <link rel="stylesheet" href="style.css?v=guide1">
   <script src="catalog.js?v=miller-smic180-v2" defer></script>
-  <script src="app.js?v=50-mos" defer></script>
+  <script src="app.js?v=guide1" defer></script>
 </head>
 <body>
   <header class="top">
     <a href="#gallery" class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h7m4-7v14m-4-12v10m4-8h5V3m-5 12h5v6"/></svg>模拟电路方法库</a>
-    <nav aria-label="主导航"><a href="#gallery" aria-current="page">电路目录</a><a href="#research">研究与验证</a></nav>
+    <nav aria-label="主导航"><a href="#gallery" aria-current="page">电路目录</a><a href="#quickstart">Quickstart</a><a href="#about">项目说明</a></nav>
     <a class="external" href="https://analog-canvas.tokenzhang.com/" target="_blank" rel="noopener noreferrer">Analog Canvas ↗</a>
   </header>
   <main>
@@ -35,15 +35,34 @@
         </div>
       </div>
     </section>
-    <section id="research" class="research" aria-labelledby="research-title" hidden>
-      <h1 id="research-title">研究与验证</h1>
-      <p>将拓扑分析、参数选取、仿真脚本和验证记录整理成可以复用的设计方法包。</p>
-      <div class="studies">
-        <article><span>放大器</span><h2>两级 Miller 补偿 OTA · v2</h2><p>完成 14 轮迭代。两组新规格各重复两次，新旧方法均通过 4 次测试，各评估 10 个候选。新版在这组测试中的模型调用总数从 6 次降至 2 次。</p><p>新增低功耗与补偿调整规则仅在 TT、27 °C、1.8 V 下验证。采用固定七管核心和外部理想偏置，未验证版图、失配及噪声。</p><a href="downloads/miller-ota-smic180-v2.zip" download>下载 SMIC180 v2 方法包 ↓</a></article>
-        <article><span>偏置与基准</span><h2>经典 BJT 带隙基准</h2><p>稳健方法包覆盖 32 个离散网格与压力工况。标称温度系数为 38.58 ppm/°C，已测工况中最大温度系数为 95.57 ppm/°C，最低相位裕度为 66.83°。</p><p>这些数据来自前仿真，验证范围以下载包中的 qualification.json 为准。</p><a href="downloads/kuijk-bandgap-robust.zip" download>下载稳健方法包 ↓</a></article>
-        <article><span>放大器</span><h2>折叠式共源共栅 OTA</h2><p>迭代针对固定核心拓扑与理想外加偏置。v008 的电流镜缩小规则在两例留出测试中触发，两例均通过，候选数由 16 降到 14。</p><a href="downloads/folded-ota-v008.zip" download>下载 v008 ↓</a></article>
-        <article><span>方法对照</span><h2>三种拓扑的独立复用</h2><p>套筒式 OTA、折叠式 OTA 和经典 BJT 带隙基准使用同一套对照协议。每个方法组与无方法组各独立运行 3 次，每次最多评估 8 个候选，计时上限 20 分钟。</p><a href="#gallery">回到电路目录 →</a></article>
+    <section id="quickstart" class="guide" aria-labelledby="quick-title" hidden>
+      <small>QUICKSTART</small>
+      <h1 id="quick-title">让 AI 设计第一颗放大器</h1>
+      <p>以两级 Miller 补偿 OTA 为例。准备好仿真环境、方法包和一段设计要求，就可以开始。</p>
+      <div class="step"><h2>配置 TEDbrain 和 VLink</h2><div>按官网指引完成 TEDbrain 配置，通过 VLink 连接 Virtuoso。请 AI 确认能访问目标工艺的 PDK，并能运行 Spectre 仿真。
+        <p><a href="https://tedbrain.com/" target="_blank" rel="noopener">打开 TEDbrain 官网 ↗</a></p></div></div>
+      <div class="step"><h2>下载方法包，交给 AI</h2><div>在<a href="#gallery">电路目录</a>选择绿色「已支持」的电路，核对工艺与验证范围。把下载的 ZIP 拖进 AI 对话，或将解压后的目录交给 AI 读取。
+        <p><a href="downloads/miller-ota-smic180-v2.zip" download>下载两级 Miller OTA · SMIC180 v2 ↓</a></p></div></div>
+      <div class="step"><h2>写下你的设计要求</h2><div>替换示例中的工艺、负载、PVT 和指标。多工况验证时，列出每组工艺角、电源电压和温度。
+        <div class="sample"><button type="button" id="copy">复制示例</button><strong>设计请求</strong>
+        <p id="request">请读取附件中的方法包，用 SMIC180 设计两级 Miller 补偿 OTA，负载 1.7 pF。先在 TT、1.8 V、27 °C 下验证。要求开环增益 ≥ 70 dB，单位增益带宽 ≥ 8.5 MHz，相位裕度 ≥ 64°，核心功耗 ≤ 205 µW。
+
+最多评估 4 组候选。请给出原理图、器件尺寸和同一组参数的逐项仿真结果，标出未达标和未验证项。</p></div>
+        <span id="feedback" role="status"></span></div></div>
+    </section>
+    <section id="about" class="guide" aria-labelledby="about-title" hidden>
+      <div class="hero"><div><small>项目说明　/　WangSlad</small>
+        <h1 id="about-title">说出指标，<br>让 AI 设计电路。</h1>
+        <p>AI 已经能画模拟集成电路原理图。真正费时的，往往是选管子尺寸、调整偏置，以及在不同工况下反复验证。</p>
+        <p>我把常用模拟模块的设计方法整理成可复用的方法包。选好电路，写下工艺和性能目标，AI 就能按包里的规则设计、仿真，再根据结果调整参数。</p>
+        <a class="start" href="#quickstart">Quickstart →</a>　<a href="#gallery">浏览电路目录</a></div>
+        <figure><img src="diagrams/miller.svg" alt="两级 Miller 补偿 OTA 的七管核心和跨级补偿电容"><figcaption>两级 Miller 补偿 OTA　/　SMIC180</figcaption></figure></div>
+      <div class="principles">
+        <div><small>01　设计</small><h2>像许愿一样提需求</h2>指定工艺、负载和增益、带宽、功耗等目标。方法包提供起始参数和调节规则，方便再次调用同一模块。</div>
+        <div><small>02　验证</small><h2>逐个工况看结果</h2>列出 PVT 组合，让 AI 用同一组尺寸逐项仿真。每个包都有适用范围，未测工况需要单独验证。</div>
+        <div><small>03　成本</small><h2>少试几次，少等一会儿</h2>用已有规则处理重复调参，减少模型调用，节省 Token 和时间。实际开销取决于规格和仿真环境。</div>
       </div>
+      <div class="credits"><strong>WangSlad</strong><span>工具与资源　<a href="https://tedbrain.com/">TEDbrain ↗</a>　<a href="https://analog-canvas.tokenzhang.com/">Analog Canvas ↗</a></span></div>
     </section>
   </main>
   <footer>模拟电路方法库 <span>·</span> 设计方法、适用工况与仿真验证</footer>

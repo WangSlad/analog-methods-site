@@ -96,11 +96,12 @@ function showDetail(circuit) {
 }
 
 function updateSection() {
-  const research = location.hash === '#research';
-  document.querySelector('#gallery').hidden = research;
-  document.querySelector('#research').hidden = !research;
+  const sections = [...document.querySelectorAll('main > section')];
+  const active = sections.find(section => '#' + section.id === location.hash) || sections[0];
+  sections.forEach(section => { section.hidden = section !== active; });
+  window.scrollTo(0,0);
   document.querySelectorAll('.top nav a').forEach(link => {
-    if (link.hash === (research ? '#research' : '#gallery')) link.setAttribute('aria-current', 'page');
+    if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
 }
@@ -144,3 +145,15 @@ updateGallery();
 
 
 
+
+document.querySelector('#copy').addEventListener('click', async () => {
+  const request = document.querySelector('#request');
+  const feedback = document.querySelector('#feedback');
+  try {
+    await navigator.clipboard.writeText(request.textContent);
+    feedback.textContent = '已复制，可粘贴到 AI 对话中。';
+  } catch {
+    window.getSelection().selectAllChildren(request);
+    feedback.textContent = '已选中示例，请手动复制。';
+  }
+});
