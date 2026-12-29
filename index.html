@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="模拟集成电路结构、设计方法包和仿真验证研究。">
+  <meta name="description" content="WangSlad 的模拟电路方法库。查阅经典拓扑与仿真结果，下载可供 AI 调用的设计方法包。">
   <title>模拟电路方法库</title>
-  <link rel="stylesheet" href="style.css?v=guide1">
-  <script src="catalog.js?v=miller-smic180-v2" defer></script>
-  <script src="app.js?v=guide1" defer></script>
+  <link rel="stylesheet" href="style.css?v=copy2">
+  <script src="catalog.js?v=copy2" defer></script>
+  <script src="app.js?v=copy2" defer></script>
 </head>
 <body>
   <header class="top">
@@ -18,7 +18,7 @@
   <main>
     <section id="gallery" aria-labelledby="gallery-title">
       <div class="intro">
-        <div><h1 id="gallery-title">电路目录</h1><p>浏览模拟电路结构，查阅仿真验证范围，下载对应的设计方法包。</p></div>
+        <div><h1 id="gallery-title">电路目录</h1><p>点击电路图查看设计要点。标有「已支持」的电路可直接下载方法包。</p></div>
         <div class="overview" id="overview"></div>
       </div>
       <div class="workspace">
@@ -37,35 +37,50 @@
     </section>
     <section id="quickstart" class="guide" aria-labelledby="quick-title" hidden>
       <small>QUICKSTART</small>
-      <h1 id="quick-title">让 AI 设计第一颗放大器</h1>
-      <p>以两级 Miller 补偿 OTA 为例。准备好仿真环境、方法包和一段设计要求，就可以开始。</p>
-      <div class="step"><h2>配置 TEDbrain 和 VLink</h2><div>按官方文档选择你的 AI 工具，安装 VLink 并运行 vlink setup tedbrain 完成配置。连接 Virtuoso 后，请 AI 确认能访问目标工艺的 PDK，并能运行 Spectre 仿真。
-        <p><a href="https://docs.tedbrain.com/" target="_blank" rel="noopener">查看 TEDbrain 官方配置文档 ↗</a></p></div></div>
-      <div class="step"><h2>下载方法包，交给 AI</h2><div>在<a href="#gallery">电路目录</a>选择绿色「已支持」的电路，核对工艺与验证范围。把下载的 ZIP 拖进 AI 对话，或将解压后的目录交给 AI 读取。
+      <h1 id="quick-title">设计一款低功耗放大器</h1>
+      <p>以两级 Miller 补偿 OTA 为例，目标是在 205 µW 以内实现 70 dB 以上的开环增益。</p>
+      <div class="step"><h2>连接仿真环境</h2><div>按官方文档安装 VLink，运行 <code>vlink setup tedbrain</code>。连接 Virtuoso，确认能加载目标工艺的 PDK 并运行 Spectre。
+        <p><a href="https://docs.tedbrain.com/" target="_blank" rel="noopener">TEDbrain 配置指南 ↗</a></p></div></div>
+      <div class="step"><h2>选择方法包</h2><div>从<a href="#gallery">电路目录</a>选取与目标工艺匹配的方法包。将 ZIP 拖入 AI 对话，或解压后把目录路径发给 AI。
         <p><a href="downloads/miller-ota-smic180-v2.zip" download>下载两级 Miller OTA · SMIC180 v2 ↓</a></p></div></div>
-      <div class="step"><h2>写下你的设计要求</h2><div>替换示例中的工艺、负载、PVT 和指标。多工况验证时，列出每组工艺角、电源电压和温度。
-        <div class="sample"><button type="button" id="copy">复制示例</button><strong>设计请求</strong>
-        <p id="request">请读取附件中的方法包，用 SMIC180 设计两级 Miller 补偿 OTA，负载 1.7 pF。先在 TT、1.8 V、27 °C 下验证。要求开环增益 ≥ 70 dB，单位增益带宽 ≥ 8.5 MHz，相位裕度 ≥ 64°，核心功耗 ≤ 205 µW。
+      <div class="step"><h2>给出规格</h2><div>复制下方示例，按需修改负载和指标。要验证多个 PVT 工况，请逐组列出工艺角、电源电压和温度。
+        <div class="sample"><button type="button" id="copy">复制示例</button><strong>设计规格</strong>
+        <p id="request">请用随附的方法包设计一款 SMIC180 两级 Miller 补偿 OTA。
 
-最多评估 4 组候选。请给出原理图、器件尺寸和同一组参数的逐项仿真结果，标出未达标和未验证项。</p></div>
+负载 1.7 pF，验证条件为 TT、1.8 V、27 °C。
+开环增益 ≥ 70 dB，单位增益带宽 ≥ 8.5 MHz。
+相位裕度 ≥ 64°，核心功耗 ≤ 205 µW。
+
+最多试 4 组参数。请给出最终原理图、器件尺寸和这组参数的仿真结果，注明哪些指标未达标或尚未验证。</p></div>
         <span id="feedback" role="status"></span></div></div>
     </section>
     <section id="about" class="guide" aria-labelledby="about-title" hidden>
       <div class="hero"><div><small>项目说明　/　WangSlad</small>
-        <h1 id="about-title">说出指标，<br>让 AI 设计电路。</h1>
-        <p>AI 已经能画模拟集成电路原理图。真正费时的，往往是选管子尺寸、调整偏置，以及在不同工况下反复验证。</p>
-        <p>我把常用模拟模块的设计方法整理成可复用的方法包。选好电路，写下工艺和性能目标，AI 就能按包里的规则设计、仿真，再根据结果调整参数。</p>
-        <a class="start" href="#quickstart">Quickstart →</a>　<a href="#gallery">浏览电路目录</a></div>
-        <figure><img src="diagrams/miller.svg" alt="两级 Miller 补偿 OTA 的七管核心和跨级补偿电容"><figcaption>两级 Miller 补偿 OTA　/　SMIC180</figcaption></figure></div>
-      <div class="principles">
-        <div><small>01　设计</small><h2>像许愿一样提需求</h2>指定工艺、负载和增益、带宽、功耗等目标。方法包提供起始参数和调节规则，方便再次调用同一模块。</div>
-        <div><small>02　验证</small><h2>逐个工况看结果</h2>列出 PVT 组合，让 AI 用同一组尺寸逐项仿真。每个包都有适用范围，未测工况需要单独验证。</div>
-        <div><small>03　成本</small><h2>少试几次，少等一会儿</h2>用已有规则处理重复调参，减少模型调用，节省 Token 和时间。实际开销取决于规格和仿真环境。</div>
+        <h1 id="about-title">模拟电路设计<br>从规格到验证</h1>
+        <p>AI 已经能画出原理图。要在有限的功耗下兼顾增益和带宽，往往还得反复调整器件尺寸和偏置。</p>
+        <p>我把设计经验写成了可复用的方法包。指定工艺、负载和性能目标，AI 就能计算器件尺寸、调整偏置，再用同一套参数逐项验证指定的 PVT 工况。把重复计算交给脚本，减少模型调用，节省 Token 和时间。</p>
+        <a class="start" href="#quickstart">Quickstart →</a>　<a href="#gallery">电路目录</a></div>
+        <figure><img src="diagrams/folded.svg" alt="十一管折叠式共源共栅 OTA"><figcaption>折叠式共源共栅 OTA　·　SMIC180</figcaption></figure></div>
+      <div class="benchmark">
+        <small>独立对照　/　SMIC180 · 折叠式共源共栅 OTA</small>
+        <h2>同一份规格，平均用时缩短过半</h2>
+        <p>功耗上限 140 µW，开环增益至少 85 dB，单位增益带宽至少 26 MHz。使用方法包后，三次设计都在第 3 组参数上满足了全部七项要求。</p>
+        <div class="principles">
+          <div><small>平均候选数</small><h2>减少 50%</h2>每次设计从 6 组降至 3 组</div>
+          <div><small>平均耗时</small><h2>缩短 54.4%</h2>从 174.9 秒降至 79.8 秒</div>
+          <div><small>达标率</small><h2>提高 33.3 个百分点</h2>从 2/3 提升至 3/3</div>
+        </div>
+        <details><summary>查看测试条件与逐次结果</summary>
+          <p>仿真条件为 TT、1.8 V、27 °C，输入共模 0.9 V，负载 2 pF。两组从相同参数起步，各独立运行 3 次，每次最多评估 8 组参数，限时 20 分钟。平均值包含未达标的运行，计时从创建任务目录到结果归档，含重试。数据仅代表本次对照。</p>
+          <p>另四项要求为相位裕度 ≥ 75°、栅面积 ≤ 160 µm²、建立时间 ≤ 30 ns、最小饱和裕量 ≥ 40 mV。</p>
+          <p>未使用方法包　4 组 / 134.3 秒，8 组 / 212.3 秒（未达标），6 组 / 178.3 秒。<br>使用 v008 方法包　3 组 / 58.1 秒，3 组 / 83.9 秒，3 组 / 97.5 秒。</p>
+          <a href="downloads/folded-ota-v008.zip" download>下载折叠式 OTA 方法包 ↓</a>
+        </details>
       </div>
       <div class="credits"><strong>WangSlad</strong><span>工具与资源　<a href="https://tedbrain.com/">TEDbrain ↗</a>　<a href="https://analog-canvas.tokenzhang.com/">Analog Canvas ↗</a></span></div>
     </section>
   </main>
-  <footer>模拟电路方法库 <span>·</span> 设计方法、适用工况与仿真验证</footer>
+  <footer>模拟电路方法库 <span>·</span> WangSlad</footer>
   <dialog id="detail"><div id="detail-body"></div><form method="dialog"><button class="close" aria-label="关闭电路详情">×</button></form></dialog>
 </body>
 </html>

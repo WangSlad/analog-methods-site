@@ -141,3 +141,11 @@ dialog p { color: var(--muted); }
 .top nav {gap:24px;height:40px;font-size:14px}
 }
 main > section { scroll-margin-top: 90px; }
+
+.benchmark {margin-top:48px;border-top:1px solid #ccd5d0;padding-top:32px}
+.benchmark > h2 {font-size:clamp(23px,3vw,34px)}
+.benchmark .principles {border:0;margin:26px 0;padding:0;grid-template-columns:1fr 1fr 1.25fr}
+.benchmark .principles h2 {font-size:clamp(22px,2.25vw,31px);margin:4px 0;color:var(--green)}
+.benchmark details {font-size:14px}
+.benchmark summary {cursor:pointer;color:var(--blue)}
+@media(max-width:780px){.benchmark .principles {grid-template-columns:1fr}}
