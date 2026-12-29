@@ -21,7 +21,7 @@ function filterButton(text, count, pressed, kind, value) {
 function downloadLink(circuit) {
   return circuit.file
     ? `<a class="download" href="downloads/${circuit.file}" download>下载方法包 ↓</a>`
-    : '<span class="unavailable">尚未发布</span>';
+    : '<span class="unavailable">暂无方法包</span>';
 }
 
 function performanceBlock(circuit) {
@@ -87,7 +87,7 @@ function showDetail(circuit) {
     <p class="eng">${circuit.english} · ${circuit.file ? '已支持' : '未支持'}</p>
     <img src="${diagram.image}" alt="${circuit.title}电路图">
     <p>${diagram.note}</p>
-    <p>图示依据　${diagram.credit}</p>
+    <p>图源　${diagram.credit}</p>
     ${circuit.detail ? `<p>${circuit.detail}</p>` : ""}
     ${circuit.performance ? `<div class="detail-performance">${performanceBlock(circuit)}<p>${circuit.performance.source}</p></div>` : ""}
     ${downloadLink(circuit)}`;
@@ -154,6 +154,6 @@ document.querySelector('#copy').addEventListener('click', async () => {
     feedback.textContent = '示例已复制。';
   } catch {
     window.getSelection().selectAllChildren(request);
-    feedback.textContent = '已选中，请复制。';
+    feedback.textContent = '已选中示例，手动复制即可。';
   }
 });

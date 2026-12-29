@@ -3,22 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="WangSlad 的模拟电路方法库。查阅经典拓扑与仿真结果，下载可供 AI 调用的设计方法包。">
-  <title>模拟电路方法库</title>
-  <link rel="stylesheet" href="style.css?v=copy2">
-  <script src="catalog.js?v=copy2" defer></script>
-  <script src="app.js?v=copy2" defer></script>
+  <meta name="description" content="Analog Methods 是 WangSlad 整理的模拟电路设计方法库。这里有电路图、仿真结果和可以直接交给 AI 用的方法包。">
+  <title>Analog Methods</title>
+  <link rel="stylesheet" href="style.css?v=analog-methods-1">
+  <script src="catalog.js?v=analog-methods-1" defer></script>
+  <script src="app.js?v=analog-methods-1" defer></script>
 </head>
 <body>
   <header class="top">
-    <a href="#gallery" class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h7m4-7v14m-4-12v10m4-8h5V3m-5 12h5v6"/></svg>模拟电路方法库</a>
+    <a href="#gallery" class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h7m4-7v14m-4-12v10m4-8h5V3m-5 12h5v6"/></svg>Analog Methods</a>
     <nav aria-label="主导航"><a href="#gallery" aria-current="page">电路目录</a><a href="#quickstart">Quickstart</a><a href="#about">项目说明</a></nav>
-    <a class="external" href="https://analog-canvas.tokenzhang.com/" target="_blank" rel="noopener noreferrer">Analog Canvas ↗</a>
   </header>
   <main>
     <section id="gallery" aria-labelledby="gallery-title">
       <div class="intro">
-        <div><h1 id="gallery-title">电路目录</h1><p>点击电路图查看设计要点。标有「已支持」的电路可直接下载方法包。</p></div>
+        <div><h1 id="gallery-title">电路目录</h1><p>点开电路图看原理。标着「已支持」的电路都有方法包可以下载。</p></div>
         <div class="overview" id="overview"></div>
       </div>
       <div class="workspace">
@@ -31,56 +30,56 @@
         <div class="collection">
           <div class="toolbar"><div id="statuses" aria-label="支持状态"></div><span id="result-count" role="status"></span></div>
           <div class="grid" id="cards"></div>
-          <p id="empty" hidden>没有符合条件的电路。<button id="reset" type="button">清除筛选</button></p>
+          <p id="empty" hidden>没找到匹配的电路。<button id="reset" type="button">清除筛选</button></p>
         </div>
       </div>
     </section>
     <section id="quickstart" class="guide" aria-labelledby="quick-title" hidden>
       <small>QUICKSTART</small>
-      <h1 id="quick-title">设计一款低功耗放大器</h1>
-      <p>以两级 Miller 补偿 OTA 为例，目标是在 205 µW 以内实现 70 dB 以上的开环增益。</p>
-      <div class="step"><h2>连接仿真环境</h2><div>按官方文档安装 VLink，运行 <code>vlink setup tedbrain</code>。连接 Virtuoso，确认能加载目标工艺的 PDK 并运行 Spectre。
+      <h1 id="quick-title">先做一款低功耗放大器</h1>
+      <p>这次用两级 Miller 补偿 OTA，要求开环增益至少 70 dB，核心功耗不超过 205 µW。</p>
+      <div class="step"><h2>配好仿真环境</h2><div>先按 TEDbrain 的说明装好 VLink，再运行 <code>vlink setup tedbrain</code>。连上 Virtuoso 后，检查一下能不能加载工艺库（PDK）、用 Spectre 跑仿真。
         <p><a href="https://docs.tedbrain.com/" target="_blank" rel="noopener">TEDbrain 配置指南 ↗</a></p></div></div>
-      <div class="step"><h2>选择方法包</h2><div>从<a href="#gallery">电路目录</a>选取与目标工艺匹配的方法包。将 ZIP 拖入 AI 对话，或解压后把目录路径发给 AI。
+      <div class="step"><h2>下载方法包</h2><div>在<a href="#gallery">电路目录</a>里选好电路，确认工艺对得上。把下载的 ZIP 拖进对话框，或者解压后把文件夹路径发给 AI。
         <p><a href="downloads/miller-ota-smic180-v2.zip" download>下载两级 Miller OTA · SMIC180 v2 ↓</a></p></div></div>
-      <div class="step"><h2>给出规格</h2><div>复制下方示例，按需修改负载和指标。要验证多个 PVT 工况，请逐组列出工艺角、电源电压和温度。
-        <div class="sample"><button type="button" id="copy">复制示例</button><strong>设计规格</strong>
-        <p id="request">请用随附的方法包设计一款 SMIC180 两级 Miller 补偿 OTA。
+      <div class="step"><h2>告诉 AI 你要什么</h2><div>下面这段话可以直接用。换个设计，就改一下工艺、负载和指标。要跑多组 PVT，记得写清楚每组的工艺角、电源电压和温度。
+        <div class="sample"><button type="button" id="copy">复制示例</button><strong>示例</strong>
+        <p id="request">用这个方法包帮我做一个两级 Miller 补偿 OTA，工艺用 SMIC180。
 
-负载 1.7 pF，验证条件为 TT、1.8 V、27 °C。
+负载接 1.7 pF，在 TT、1.8 V、27 °C 下跑仿真。
 开环增益 ≥ 70 dB，单位增益带宽 ≥ 8.5 MHz。
 相位裕度 ≥ 64°，核心功耗 ≤ 205 µW。
 
-最多试 4 组参数。请给出最终原理图、器件尺寸和这组参数的仿真结果，注明哪些指标未达标或尚未验证。</p></div>
+最多试 4 组参数。最后把原理图、器件尺寸和对应的仿真结果发给我。哪些指标没达到，哪些还没测，也写清楚。</p></div>
         <span id="feedback" role="status"></span></div></div>
     </section>
     <section id="about" class="guide" aria-labelledby="about-title" hidden>
       <div class="hero"><div><small>项目说明　/　WangSlad</small>
-        <h1 id="about-title">模拟电路设计<br>从规格到验证</h1>
-        <p>AI 已经能画出原理图。要在有限的功耗下兼顾增益和带宽，往往还得反复调整器件尺寸和偏置。</p>
-        <p>我把设计经验写成了可复用的方法包。指定工艺、负载和性能目标，AI 就能计算器件尺寸、调整偏置，再用同一套参数逐项验证指定的 PVT 工况。把重复计算交给脚本，减少模型调用，节省 Token 和时间。</p>
+        <h1 id="about-title">Analog Methods</h1>
+        <p>用 AI 画原理图很快，费时间的是调参数。比如带宽提上去了，功耗却超了。换个负载，可能又得从头调。</p>
+        <p>我把自己常用的计算方法、调参经验和仿真脚本整理成了方法包。把包发给 AI，告诉它用什么工艺、接多大负载、要达到哪些指标，它就能算尺寸、调偏置，再按你列的 PVT 条件跑仿真。重复的计算交给脚本，省时间，也省 Token。</p>
         <a class="start" href="#quickstart">Quickstart →</a>　<a href="#gallery">电路目录</a></div>
         <figure><img src="diagrams/folded.svg" alt="十一管折叠式共源共栅 OTA"><figcaption>折叠式共源共栅 OTA　·　SMIC180</figcaption></figure></div>
       <div class="benchmark">
-        <small>独立对照　/　SMIC180 · 折叠式共源共栅 OTA</small>
-        <h2>同一份规格，平均用时缩短过半</h2>
-        <p>功耗上限 140 µW，开环增益至少 85 dB，单位增益带宽至少 26 MHz。使用方法包后，三次设计都在第 3 组参数上满足了全部七项要求。</p>
+        <small>对比测试　/　SMIC180 · 折叠式共源共栅 OTA</small>
+        <h2>用上方法包，平均少花 95 秒</h2>
+        <p>同一款折叠式 OTA，用方法包和不用方法包各跑三次。要求功耗不超过 140 µW，开环增益至少 85 dB，单位增益带宽至少 26 MHz。用上方法包后，每次试到第三组参数，七项指标就都达标了。</p>
         <div class="principles">
-          <div><small>平均候选数</small><h2>减少 50%</h2>每次设计从 6 组降至 3 组</div>
-          <div><small>平均耗时</small><h2>缩短 54.4%</h2>从 174.9 秒降至 79.8 秒</div>
-          <div><small>达标率</small><h2>提高 33.3 个百分点</h2>从 2/3 提升至 3/3</div>
+          <div><small>平均试了几组参数</small><h2>减少 50%</h2>从 6 组减到 3 组</div>
+          <div><small>平均用了多久</small><h2>缩短 54.4%</h2>从 174.9 秒降至 79.8 秒</div>
+          <div><small>达标率</small><h2>提高 33.3 个百分点</h2>从 3 次过 2 次，到 3 次全过</div>
         </div>
-        <details><summary>查看测试条件与逐次结果</summary>
-          <p>仿真条件为 TT、1.8 V、27 °C，输入共模 0.9 V，负载 2 pF。两组从相同参数起步，各独立运行 3 次，每次最多评估 8 组参数，限时 20 分钟。平均值包含未达标的运行，计时从创建任务目录到结果归档，含重试。数据仅代表本次对照。</p>
-          <p>另四项要求为相位裕度 ≥ 75°、栅面积 ≤ 160 µm²、建立时间 ≤ 30 ns、最小饱和裕量 ≥ 40 mV。</p>
-          <p>未使用方法包　4 组 / 134.3 秒，8 组 / 212.3 秒（未达标），6 组 / 178.3 秒。<br>使用 v008 方法包　3 组 / 58.1 秒，3 组 / 83.9 秒，3 组 / 97.5 秒。</p>
+        <details><summary>看看每次的测试结果</summary>
+          <p>仿真条件为 TT、1.8 V、27 °C，输入共模 0.9 V，负载 2 pF。两组的起始参数相同，每次最多试 8 组，限时 20 分钟。从创建任务目录到保存结果，全程计时，重试也算在内。没达标的那次也计入平均值。</p>
+          <p>其余四项要求是相位裕度 ≥ 75°、栅面积 ≤ 160 µm²、建立时间 ≤ 30 ns、最小饱和裕量 ≥ 40 mV。</p>
+          <p>不用方法包　4 组 / 134.3 秒，8 组 / 212.3 秒（未达标），6 组 / 178.3 秒。<br>用 v008 方法包　3 组 / 58.1 秒，3 组 / 83.9 秒，3 组 / 97.5 秒。</p>
           <a href="downloads/folded-ota-v008.zip" download>下载折叠式 OTA 方法包 ↓</a>
         </details>
       </div>
-      <div class="credits"><strong>WangSlad</strong><span>工具与资源　<a href="https://tedbrain.com/">TEDbrain ↗</a>　<a href="https://analog-canvas.tokenzhang.com/">Analog Canvas ↗</a></span></div>
+      <div class="credits"><strong>WangSlad</strong><span>用到的工具　<a href="https://tedbrain.com/">TEDbrain ↗</a>　<a href="https://analog-canvas.tokenzhang.com/">Analog Canvas ↗</a></span></div>
     </section>
   </main>
-  <footer>模拟电路方法库 <span>·</span> WangSlad</footer>
+  <footer>Analog Methods <span>·</span> WangSlad</footer>
   <dialog id="detail"><div id="detail-body"></div><form method="dialog"><button class="close" aria-label="关闭电路详情">×</button></form></dialog>
 </body>
 </html>

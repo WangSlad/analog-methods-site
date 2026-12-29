@@ -19,7 +19,7 @@ const performance = {
   miller: {
     values: [['开环增益', '81.85 dB'], ['单位增益带宽', '11.95 MHz'], ['相位裕度', '66.10°'], ['核心功耗', '196.74 µW']],
     condition: 'TT · 27 °C · 1.8 V · 1.7 pF',
-    source: 'v2 低功耗案例，瞬态最大步长 0.2 ns。规格见 examples/power.json，四项结果均取自 fine_validation.json 的 FINAL/new/S2_repeat1。',
+    source: 'v2 低功耗案例，瞬态最大步长 0.2 ns。规格见 examples/power.json，这四项数据都来自 fine_validation.json 的 FINAL/new/S2_repeat1。',
   },
   telescopic: {
     values: [['开环增益', '90.32 dB'], ['单位增益带宽', '20.61 MHz'], ['相位裕度', '72.46°'], ['核心功耗', '48.71 µW']],
@@ -60,7 +60,7 @@ const circuits = [
   {
     id: 'folded', title: '折叠式共源共栅 OTA', english: 'Folded Cascode OTA', group: '放大器',
     tags: ['SMIC180', '理想偏置', 'v008'],
-    detail: 'v008 采用理想外部偏置。各工况的验证结果见包内测试记录。',
+    detail: 'v008 采用理想外部偏置。每种工况的结果都列在包里的测试记录中。',
     file: 'folded-ota-v008.zip',
     diagram: diagrams.folded,
     performance: performance.folded,
@@ -84,7 +84,7 @@ const circuits = [
   {
     id: 'ptat', title: 'PTAT 电流源', english: 'PTAT Current Reference', group: '偏置与基准',
     tags: ['SMIC180', '温度补偿', 'v014'],
-    detail: '打开 v014 包中的 00_START.html，可查看使用说明和示例。',
+    detail: '解压 v014 后，打开 00_START.html 就能看到说明和示例。',
     file: 'ptat-v014.zip',
     diagram: diagrams.ptat,
     performance: performance.ptat,
@@ -92,7 +92,7 @@ const circuits = [
   {
     id: 'miller', title: '两级 Miller 补偿 OTA', english: 'Two-Stage Miller Amplifier', group: '放大器',
     tags: ['SMIC180', 'Miller 补偿', '两级', 'v2'],
-    detail: 'v2 在带宽有余量时调整管宽和补偿电容。新增规则只在所列 TT 工况下验证，采用七管核心和理想外部偏置。',
+    detail: 'v2 在带宽有余量时调整管宽和补偿电容。新规则只在上面的 TT 条件下测过，电路用的是七管核心和外部理想偏置。',
     file: 'miller-ota-smic180-v2.zip',
     diagram: diagrams.miller,
     performance: performance.miller,
@@ -124,7 +124,7 @@ const circuits = [
   {
     id: 'brokaw', title: 'Brokaw 带隙基准', english: 'Brokaw Bandgap Reference', group: '偏置与基准',
     tags: ['BJT', '带隙'],
-    detail: '与 Kuijk 结构相比，可重点对照两者提取 ΔVBE 的方式。',
+    detail: '和 Kuijk 带隙基准相比，两者取出 ΔVBE 的方式不同。',
     diagram: diagrams.brokaw,
   },
   {
@@ -160,32 +160,32 @@ const circuits = [
   {
     id: 'pmos-mirror', title: '基本 PMOS 电流镜', english: 'PMOS Current Mirror', group: '偏置与基准',
     tags: ['上拉电流镜'],
-    diagram: coreDiagram('pmos-mirror', '基础拓扑示意', '两管源极接 VDD，参考管栅漏短接，为输出管提供栅压。 同名端口相连。'),
+    diagram: coreDiagram('pmos-mirror', '基础拓扑示意', '两管源极接 VDD，参考管栅漏短接，为输出管提供栅压。 图中同名的端口接在一起。'),
   },
   {
     id: 'bjt-mirror', title: '基本 BJT 电流镜', english: 'BJT Current Mirror', group: '偏置与基准',
     tags: ['双极电流镜'],
-    diagram: coreDiagram('bjt-mirror', '基础拓扑示意', '参考管基极与集电极短接，两只 NPN 管共用基极电压。 同名端口相连。'),
+    diagram: coreDiagram('bjt-mirror', '基础拓扑示意', '参考管基极与集电极短接，两只 NPN 管共用基极电压。 图中同名的端口接在一起。'),
   },
   {
     id: 'nmos-cascode-mirror', title: 'NMOS 共栅电流镜', english: 'NMOS Cascode Current Mirror', group: '偏置与基准',
     tags: ['高输出电阻'],
-    diagram: coreDiagram('nmos-cascode-mirror', '基础拓扑示意', '参考支路的两只二极管接法 NMOS 分别为输出支路提供栅压。 同名端口相连。'),
+    diagram: coreDiagram('nmos-cascode-mirror', '基础拓扑示意', '参考支路的两只二极管接法 NMOS 分别为输出支路提供栅压。 图中同名的端口接在一起。'),
   },
   {
     id: 'wide-swing-mirror', title: '宽摆幅 NMOS 共栅电流镜', english: 'Wide-Swing NMOS Cascode Mirror', group: '偏置与基准',
     tags: ['宽摆幅'],
-    diagram: coreDiagram('wide-swing-mirror', '基础拓扑示意', '外部偏置 VC 降低了共栅管所需的源极电位，为输出留出更大摆幅。 同名端口相连。'),
+    diagram: coreDiagram('wide-swing-mirror', '基础拓扑示意', '单独调节 VC，可以降低共栅管的源极电压，给输出留出更大的摆幅。 图中同名的端口接在一起。'),
   },
   {
     id: 'degenerated-mirror', title: '源极退化 MOS 电流镜', english: 'Source-Degenerated MOS Mirror', group: '偏置与基准',
     tags: ['电阻退化'],
-    diagram: coreDiagram('degenerated-mirror', '基础拓扑示意', '两支路串入匹配的源极电阻，通过局部负反馈减小电流偏差。 同名端口相连。'),
+    diagram: coreDiagram('degenerated-mirror', '基础拓扑示意', '两支路串入匹配的源极电阻，通过局部负反馈减小电流偏差。 图中同名的端口接在一起。'),
   },
   {
     id: 'beta-helper-mirror', title: '基极电流补偿镜', english: 'Beta-Helper BJT Mirror', group: '偏置与基准',
     tags: ['基极电流补偿'],
-    diagram: coreDiagram('beta-helper-mirror', '基础拓扑示意', '辅助射极跟随器为镜像对提供基极电流，减小参考支路的电流误差。 同名端口相连。'),
+    diagram: coreDiagram('beta-helper-mirror', '基础拓扑示意', '辅助射极跟随器为镜像对提供基极电流，减小参考支路的电流误差。 图中同名的端口接在一起。'),
   },
   {
     id: 'vgs-reference', title: 'VGS 电压基准', english: 'MOS VGS Reference', group: '偏置与基准',
@@ -195,17 +195,17 @@ const circuits = [
   {
     id: 'delta-vgs', title: 'ΔVGS 电压基准', english: 'MOS Delta-VGS Reference', group: '偏置与基准',
     tags: ['差分电压'],
-    diagram: coreDiagram('delta-vgs', '基础拓扑示意', '两只尺寸不同的 NMOS 在相同电流下产生 ΔVGS，其温度特性取决于工作区。 同名端口相连。'),
+    diagram: coreDiagram('delta-vgs', '基础拓扑示意', '两只尺寸不同的 NMOS 在相同电流下产生 ΔVGS，其温度特性取决于工作区。 图中同名的端口接在一起。'),
   },
   {
     id: 'delta-vbe', title: 'ΔVBE 电压基准', english: 'BJT Delta-VBE Reference', group: '偏置与基准',
     tags: ['PTAT'],
-    diagram: coreDiagram('delta-vbe', '基础拓扑示意', '两只 NPN 管的发射极面积不同。在相同电流下，两管的 VBE 之差随绝对温度升高而增大。 同名端口相连。'),
+    diagram: coreDiagram('delta-vbe', '基础拓扑示意', '两只 NPN 管的发射极面积不同。在相同电流下，两管的 VBE 之差随绝对温度升高而增大。 图中同名的端口接在一起。'),
   },
   {
     id: 'vbe-multiplier', title: 'VBE 倍增电压基准', english: 'VBE Multiplier', group: '偏置与基准',
     tags: ['CTAT'],
-    diagram: coreDiagram('vbe-multiplier', '基础拓扑示意', '分压电阻把部分集电极电压反馈到基极，电阻比决定 VBE 的倍增系数。 同名端口相连。'),
+    diagram: coreDiagram('vbe-multiplier', '基础拓扑示意', '分压电阻把部分集电极电压反馈到基极，电阻比决定 VBE 的倍增系数。 图中同名的端口接在一起。'),
   },
   {
     id: 'opamp-current-sink', title: '运放控制恒流下拉', english: 'Op-Amp Controlled Current Sink', group: '偏置与基准',
