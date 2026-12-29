@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Analog Methods by WangSlad. Explore analog IC schematics, simulation benchmarks and reusable design packages for AI agents.">
   <title>Analog Methods</title>
-  <link rel="stylesheet" href="style.css?v=amps23a">
-  <script src="catalog.js?v=amps23a" defer></script>
-  <script src="app.js?v=amps23a" defer></script>
+  <link rel="stylesheet" href="style.css?v=oa1b">
+  <script src="catalog.js?v=oa1b" defer></script>
+  <script src="app.js?v=oa1b" defer></script>
 </head>
 <body>
   <header class="top">
@@ -36,13 +36,33 @@
     </section>
     <section id="quickstart" class="guide am-wrap" aria-labelledby="quick-title" hidden>
       <div class="am-kicker">Quickstart</div>
+      <div class="tracks"><a href="#quickstart">Miller OTA</a><a href="#virtuoso">Schematics &amp; symbols</a></div>
       <h1 id="quick-title">Design a two-stage Miller OTA with one prompt</h1>
       <section class="tour" aria-label="Animated design tutorial">
         <div class="chapters" role="group" aria-label="Tour chapters">
           <button data-at="0">1 &nbsp; Setup</button><button data-at="10">2 &nbsp; Package</button><button data-at="22">3 &nbsp; Design</button>
+          <button data-oa="0">1 Setup</button><button data-oa="15">2 Size</button><button data-oa="30">3 Schematic</button><button data-oa="46">4 Symbol</button><button data-oa="62">5 Verify</button>
           <button id="skip">Skip tour ↓</button>
         </div>
         <div class="screen">
+          <div class="scene oa" hidden><div><small>01 / FIVE-TRANSISTOR OTA</small><h2>SMIC180 · v008 + OA1</h2>
+            <p data-show="3">✓ Extract package → oa/deliver.py</p><p data-show="6">✓ Virtuoso Bridge · SSH / SCP</p><p data-show="9">✓ IC618 · smic18mmrf · Spectre</p><p data-show="12">✓ New cell · OTA5_OA1</p></div></div>
+          <div class="scene oa" hidden><div class="terminal"><div>TT · 1.8 V · 27 °C · 2.4 pF</div><code id="oa-run"></code>
+            <p data-show="20">Sizing → 3 candidates</p><p data-show="23">Fine simulation → 45.03 dB · 24.277 MHz</p><p data-show="26">✓ validated.scs<br>✓ parameters.json · VBN = 0.57 V</p></div></div>
+          <div class="scene oa" hidden><a class="capture" href="diagrams/OTA5_OA1.png" target="_blank" rel="noopener"><img src="diagrams/OTA5_OA1.png" alt="Five-transistor OTA schematic"><span></span></a></div>
+<div class="scene oa" hidden><a class="capture" href="diagrams/OTA5_OA1_usage.png" target="_blank" rel="noopener"><img src="diagrams/OTA5_OA1_usage.png" alt="OTA symbol wired in its parent cell"><span></span></a></div>
+
+          <div class="scene oa" hidden><div class="oa-report"><small>SI EXPORT / SPECTRE</small>
+            <p>OTA5_OA1_usage → I0 → OTA5_OA1</p>
+            <div><b>Metric</b><b>Netlist</b><b>Export</b></div>
+            <div data-show="67"><span>Gain</span><span>45.03 dB</span><b>45.03 dB</b></div>
+            <div data-show="69"><span>UGF</span><span>24.277 MHz</span><b>24.225 MHz</b></div>
+            <div data-show="71"><span>PM</span><span>81.78°</span><b>81.73°</b></div>
+            <div data-show="73"><span>Power</span><span>68.16 µW</span><b>68.16 µW</b></div>
+            <div data-show="75"><span>Settling</span><span>26.57 ns</span><b>26.45 ns</b></div>
+            <strong data-show="77">✓ 14 / 14 checks passed</strong></div></div>
+          <div class="scene oa" hidden><div class="finish"><small>TOUR COMPLETE</small><h2>Place the OTA in your design.</h2><a href="downloads/05-five-transistor-v008-OA1.zip" download>Download OA1 ↓</a> &nbsp; <button id="oa-use">View prompt ↓</button></div></div>
+
           <div class="scene"><div class="terminal"><div>Terminal &nbsp; / &nbsp; TEDbrain</div><code>$ <span id="command"></span></code>
             <p data-show="5">✓ &nbsp; Connect to Virtuoso</p><p data-show="6">✓ &nbsp; Load the SMIC180 PDK</p><p data-show="7">✓ &nbsp; Check Spectre access</p></div></div>
           <div class="scene" hidden><div class="mini"><div class="query">⌕ &nbsp; <span id="query"></span></div>
@@ -64,7 +84,7 @@
           <button id="expand" aria-label="Full screen" title="Full screen">⛶</button>
         </div>
       </section>
-      <p class="tour-note">Illustrated walkthrough · Results come from the v2 reference run. The tour does not run Spectre or send a prompt.</p>
+      <div id="miller-guide"><p class="tour-note">Illustrated walkthrough · Results come from the v2 reference run. The tour does not run Spectre or send a prompt.</p>
       <div class="step" id="setup" tabindex="-1"><h2>Set up TEDbrain and VLink</h2><div>Install VLink using the TEDbrain guide and run <code>vlink setup tedbrain</code>. Connect to Virtuoso and check that the agent can load the target PDK and run Spectre.
         <p><a href="https://docs.tedbrain.com/" target="_blank" rel="noopener">TEDbrain setup guide ↗</a></p></div></div>
       <div class="step"><h2>Choose a package</h2><div>Open the <a href="#gallery">Gallery</a> and choose a circuit that supports your process. Attach the ZIP to your agent’s chat or extract it and share the folder path.
@@ -79,6 +99,28 @@ Phase margin ≥ 64°, core power ≤ 205 µW.
 
 Send me the schematic, device dimensions and corresponding simulation results.</p></div>
         <span id="feedback" role="status"></span></div></div>
+      </div>
+      <div id="oa-guide" hidden>
+        <p class="tour-note">Recorded results and Virtuoso captures from the five-transistor OTA example. Playback runs locally. Select either capture to inspect it at full resolution.</p>
+        <div class="step" id="oa-setup" tabindex="-1"><h2>Prepare the session</h2><div>
+          <a href="downloads/05-five-transistor-v008-OA1.zip" download>Download five-transistor OTA · v008 + OA1 ↓</a>
+          <p>Extract the ZIP. Follow the <a href="https://virtuoso-bridge.tokenzhang.com/guide/">Virtuoso Bridge setup guide ↗</a> and use the Bridge Python environment with python-dotenv. Keep bridge.env private. Check that SSH and SCP work without prompts for VB_REMOTE_USER and VB_REMOTE_HOST.</p>
+          <p>Leave a dedicated Virtuoso session open and idle. On the Linux host, check Python 3.10+, NumPy, si, Spectre, a writable cds.lib and the smic18mmrf library. This example used Bridge 1.1.3, IC618 and Spectre 18.1.</p></div></div>
+        <div class="step" id="oa-prompt" tabindex="-1"><h2>Run the design</h2><div>Give the extracted folder to your agent. For a different design, edit a copy of example.json and keep its units.
+          <div class="sample"><button id="oa-copy">Copy prompt</button><strong>Example prompt</strong>
+          <p id="oa-request">Use the OA1 package to design a five-transistor OTA in SMIC18MMRF v1.7. Use example.json at TT, 1.8 V and 27 °C with a 2.4 pF load.
+
+Run oa/deliver.py with my local Bridge configuration, the active CIW working directory, a fresh cell and a new output directory. Confirm the netlist in Spectre before drawing the schematic, symbol and usage cell. Export the hierarchy and simulate it again.
+
+Return the library and cell names, device sizes, external VBN, both screenshots and the margins in report.json. Flag any failed check.</p></div><span id="oa-feedback" role="status"></span>
+          <details><summary>Run from a terminal</summary><p>From the extracted root, replace the placeholders below. Use the remote CIW working directory as an absolute Linux path without spaces. Override model or simulator paths with --model or --spectre if needed.</p>
+          <pre>python oa/deliver.py --env &lt;bridge.env&gt; --work &lt;CIW-path&gt; --lib &lt;library&gt; --cell &lt;new-cell&gt; --spec example.json --out &lt;new-local-dir&gt;</pre></details></div></div>
+        <div class="step"><h2>Check the schematic</h2><div>Once fine simulation passes, the script reads validated.scs and draws the circuit. Open <a href="diagrams/OTA5_OA1.png">OTA5_OA1 / schematic ↗</a>. Check the NMOS pair below the PMOS mirror, the shared tail and the output on the right. Compare device sizes with parameters.json.</div></div>
+        <div class="step"><h2>Inspect the symbol</h2><div>Open <a href="diagrams/OTA5_OA1_usage.png">OTA5_OA1_usage / schematic ↗</a> to see the generated instance. To place it in another schematic, press <kbd>i</kbd> and select METHOD_BRIDGE_DEMO / OTA5_OA1 / symbol, substituting your own library and cell.
+          <p>Connect VIP (+), VIN (−), VOUT, VDD and VSS. Drive VBN externally using vbn_V in parameters.json (0.57 V here). Keep the bias source and load on the testbench.</p></div></div>
+        <div class="step"><h2>Verify the export</h2><div>The script exports the parent through si, checks pin order, connectivity, models and dimensions, then reruns Spectre with junction geometry. Review both PNGs and compare export.scs with the validated design.
+          <p>Open report.json. Confirm passed is true and inspect every margin. All 14 checks passed at this operating point. Verify other corners separately. If a check fails, keep the run for diagnosis and retry with a new cell and output directory. See oa/GUIDE.md for an existing validated run.</p></div></div>
+      </div>
     </section>
     <section id="about" lang="en" aria-labelledby="about-title" hidden>
       <div class="am-wrap am-hero">
@@ -128,6 +170,14 @@ Send me the schematic, device dimensions and corresponding simulation results.</
           <div><h3>Define the operating range</h3>Specify the process, load and PVT conditions. Set hard limits and choose what to optimize, such as power at a given bandwidth.</div>
           <div><h3>Size and simulate</h3>The agent calculates initial dimensions and adjusts bias and sizing from simulation results. Scripts handle routine calculations to reduce model calls and token use.</div>
           <div><h3>Verify one design</h3>Check the same device sizes across the requested conditions. Review failed or untested cases before integrating the block and verifying the full system.</div>
+        </div>
+        <div class="oa-about">
+          <div><div class="am-kicker">03 &nbsp; / &nbsp; Virtuoso integration</div>
+          <h2>From netlist to <em>reusable cell.</em></h2>
+          <p>The five-transistor OTA package sizes the circuit in Spectre, then uses Virtuoso Bridge to draw the schematic and create a six-pin symbol. It places the symbol in a parent cell and simulates the exported hierarchy.</p>
+          <p><strong>14 of 14 checks passed</strong> on the exported design, with 45.03 dB gain and 68.16 µW power at TT, 1.8 V, 27 °C and 2.4 pF.</p>
+          <div class="am-actions"><a class="am-button" href="#virtuoso">Watch the workflow ↗</a><a href="downloads/05-five-transistor-v008-OA1.zip" download>Download OA1 ↓</a></div></div>
+          <a href="diagrams/OTA5_OA1_usage.png"><img src="diagrams/OTA5_OA1_usage.png" alt="Five-transistor OTA symbol placed in Virtuoso"></a>
         </div>
         <div class="am-credits"><span>Created by <strong>WangSlad</strong></span><span>Tools &amp; references</span><a href="https://tedbrain.com/">TEDbrain ↗</a><a href="https://analog-canvas.tokenzhang.com/">Analog Canvas ↗</a></div>
         <div id="site-views" style="margin-top:32px;text-align:center;line-height:1" hidden></div>

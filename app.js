@@ -107,7 +107,7 @@ function showDetail(circuit) {
 
 function updateSection() {
   const sections = [...document.querySelectorAll('main > section')];
-  const active = sections.find(section => '#' + section.id === location.hash) || sections[0];
+  const active = sections.find(section => '#' + section.id === (location.hash === '#virtuoso' ? '#quickstart' : location.hash)) || sections[0];
   sections.forEach(section => { section.hidden = section !== active; });
   window.scrollTo(0,0);
   document.querySelectorAll('.top nav a').forEach(link => {
@@ -158,9 +158,9 @@ updateGallery();
 
 
 
-document.querySelector('#copy').addEventListener('click', async () => {
-  const request = document.querySelector('#request');
-  const feedback = document.querySelector('#feedback');
+for (const prefix of ['', 'oa-']) document.getElementById(prefix+'copy').addEventListener('click', async () => {
+  const request = document.getElementById(prefix+'request');
+  const feedback = document.getElementById(prefix+'feedback');
   try {
     await navigator.clipboard.writeText(request.textContent);
     feedback.textContent = 'Prompt copied.';
@@ -174,9 +174,9 @@ document.querySelector('#copy').addEventListener('click', async () => {
 function initTour() {
   const tour = document.querySelector('.tour');
   const el = id => document.getElementById(id);
-  const scenes = [...tour.querySelectorAll('.scene')];
-  const chapters = [...tour.querySelectorAll('[data-at]')];
-  const actions = [
+  const title = el('quick-title').textContent;
+  const millerChapters = [...tour.querySelectorAll('[data-at]')];
+  const millerActions = [
     [0, 'Install VLink, then run the TEDbrain setup command in your terminal.'],
     [5, 'Check Virtuoso, your process library and Spectre before starting.'],
     [10, 'Search the Gallery for “Miller”.'],
@@ -190,6 +190,55 @@ function initTour() {
     [47, 'All four targets pass in this example. Verify other corners separately.'],
     [50, 'Ready to start? Download the package and copy the example below.']
   ];
+  const oaActions = [
+    [0,'Download the five-transistor OTA package with the OA1 extension.'],
+    [3,'Extract the ZIP and open its root folder.'],
+    [6,'Connect Virtuoso Bridge and check SSH and SCP access.'],
+    [9,'Leave the Virtuoso session idle. Check the PDK and simulator.'],
+    [12,'Choose a fresh cell name and output directory.'],
+    [15,'Run the delivery script with the example specification.'],
+    [20,'The sizing script evaluates three candidates.'],
+    [23,'Confirm the selected design with a finer Spectre run.'],
+    [26,'Read the validated netlist and save the external bias voltage.'],
+    [30,'Open the generated schematic. Follow the signal path from VIP and VIN.',[31,54,56,12]],
+    [34,'Check M1 and M2, the NMOS input pair. Each is 38.4 / 0.8 µm.',[42,54,33,12]],
+    [38,'M3 and M4 form the PMOS mirror. The right branch drives VOUT.',[42,31,34,10]],
+    [42,'M5 sets the tail current. Its gate connects to the external VBN pin.',[44,73,19,10]],
+    [46,'Open the usage cell. It contains one instance of the new symbol.',[40,35,41,45]],
+    [50,'Connect VIP to the positive input and VIN to the negative input.',[26,44,27,22]],
+    [54,'Connect VDD and VSS. Drive VBN from the testbench at 0.57 V.',[36,72,23,8]],
+    [58,'Connect VOUT to the 2.4 pF load on the testbench.',[72,51,24,8]],
+    [62,'Export the parent cell with si and trace instance I0 to the OTA.'],
+    [65,'Check all six pins and five transistors, then rerun Spectre.'],
+    [67,'Gain remains above the 32 dB target.'],
+    [69,'Unity-gain frequency shifts slightly with junction geometry.'],
+    [71,'Phase margin clears the 55° minimum.'],
+    [73,'Power stays below the 180 µW limit.'],
+    [75,'Settling takes 26.45 ns for the reference step.'],
+    [77,'Review all 14 margins in report.json before using this cell.'],
+    [80,'Download the example or adapt the prompt to your own specifications.']
+  ];
+  const oaChapters = [...tour.querySelectorAll('[data-oa]')];
+  const clock = t => Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  let oa, actions, chapters, scenes, duration;
+  function selectTrack(){
+    const next = location.hash==='#virtuoso';
+    if(el('quickstart').hidden || next===oa) return;
+    oa=next;
+    actions=oa?oaActions:millerActions;
+    duration=actions.at(-1)[0];
+    el('seek').max=duration;
+    chapters=oa?oaChapters:millerChapters;
+    [...oaChapters,...millerChapters].forEach(c=>c.hidden=!chapters.includes(c));
+    tour.querySelectorAll('.scene').forEach(c=>c.hidden=true);
+    scenes=[...tour.querySelectorAll(oa?'.scene.oa':'.scene:not(.oa)')];
+    el('quick-title').textContent=oa?'Create a schematic and symbol in Virtuoso':title;
+    el('oa-guide').hidden=!oa;
+    el('miller-guide').hidden=oa;
+    document.querySelectorAll('.tracks a').forEach(a=>a.setAttribute('aria-current',a.hash===location.hash?'page':'false'));
+    time=0;
+    playing=!reduced;
+  }
   const targets = ['≥ 70 dB','≥ 8.5 MHz','≥ 64°','≤ 205 µW'];
   const data = circuits.find(c => c.id === 'miller').performance.values;
   el('comparison').innerHTML = '<div><b>Metric</b><b>Target</b><b>Simulated</b></div>' +
@@ -197,13 +246,24 @@ function initTour() {
   const cues = [...tour.querySelectorAll('[data-show]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let time=0, playing=!reduced, frame=0, last=0;
-  const chapter = () => time<10 ? 0 : time<22 ? 1 : 2;
+  const chapter = () => chapters.findLastIndex(c=>time>=Number(c.dataset.at ?? c.dataset.oa));
   const partial = (s,start,length) => s.slice(0,Math.floor(s.length*Math.max(0,Math.min(1,(time-start)/length))));
   function draw() {
-    const scene = [10,22,32,40,50,Infinity].findIndex(end=>time<end);
+    const scene = (oa?[15,30,46,62,80,Infinity]:[10,22,32,40,50,Infinity]).findIndex(end=>time<end);
     scenes.forEach((s,i)=>s.hidden=i!==scene);
     chapters.forEach((c,i)=>c.setAttribute('aria-pressed',String(i===chapter())));
     cues.forEach(c=>c.style.visibility=time>=Number(c.dataset.show)?'visible':'hidden');
+    const action=actions.findLast(([t])=>t<=time);
+    if(oa){
+      el('pointer').style.display='none';
+      el('oa-run').textContent=partial('$ python oa/deliver.py … --cell OTA5_OA1 --spec example.json …',15,4);
+      if(action[2]){
+        const [x,y,w,h]=action[2];
+        const box=scenes[scene].querySelector('.capture span');
+        const progress=Math.min(1,(time-action[0])*2);
+        box.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%;transform:scale('+(1.15-progress*.15)+')';
+      }
+    } else {
     el('command').textContent=partial('vlink setup tedbrain',0.4,3.2);
     el('query').textContent=partial('Miller',10,1.8);
     el('typing').textContent=partial(el('request').textContent,22.5,8);
@@ -220,15 +280,16 @@ function initTour() {
       pointer.style.top=(area.height*.15*(1-t)+(rect.top-area.top+rect.height*.6)*t)+'px';
       pointer.style.transform=time>=16.5&&time<17||time>=31&&time<31.4?'scale(.7)':'none';
     }
-    el('caption').textContent=actions.filter(([t])=>t<=time).at(-1)[1];
-    el('time').textContent='0:'+String(Math.floor(time)).padStart(2,'0')+' / 0:50';
+    }
+    el('caption').textContent=action[1];
+    el('time').textContent=clock(time)+' / '+clock(duration);
     el('seek').value=time;
-    el('play').textContent=time===50?'Replay':playing?'Pause':'Play';
+    el('play').textContent=time===duration?'Replay':playing?'Pause':'Play';
   }
   function tick(now){
-    if(last) time=Math.min(50,time+(now-last)*Number(el('speed').value)/1000);
+    if(last) time=Math.min(duration,time+(now-last)*Number(el('speed').value)/1000);
     last=now;
-    if(time>=50) playing=false;
+    if(time>=duration) playing=false;
     draw();
     if(playing) frame=requestAnimationFrame(tick);
   }
@@ -236,17 +297,18 @@ function initTour() {
     cancelAnimationFrame(frame);
     last=0;
     if(el('quickstart').hidden || document.hidden) return;
+    selectTrack();
     draw();
     if(playing) frame=requestAnimationFrame(tick);
   }
-  function jump(t,run=playing){time=t;playing=run&&time<50;sync()}
-  chapters.forEach(c=>c.onclick=()=>jump(Number(c.dataset.at),true));
-  el('play').onclick=()=>jump(time===50?0:time,!playing);
+  function jump(t,run=playing){time=t;playing=run&&time<duration;sync()}
+  [...millerChapters,...oaChapters].forEach(c=>c.onclick=()=>jump(Number(c.dataset.at ?? c.dataset.oa),true));
+  el('play').onclick=()=>jump(time===duration?0:time,!playing);
   el('replay').onclick=()=>jump(0,true);
   el('chapterReplay').onclick=()=>chapters[chapter()].click();
   el('seek').oninput=e=>jump(Number(e.target.value),false);
   el('prev').onclick=()=>jump(actions.filter(([t])=>t<time-.1).at(-1)?.[0]??0,false);
-  el('next').onclick=()=>jump(actions.find(([t])=>t>time+.01)?.[0]??50,false);
+  el('next').onclick=()=>jump(actions.find(([t])=>t>time+.01)?.[0]??duration,false);
   el('expand').onclick=async()=>{
     if(document.fullscreenElement) return document.exitFullscreen();
     if(tour.requestFullscreen && !tour.classList.contains('expanded')){
@@ -262,7 +324,8 @@ function initTour() {
     el(id).focus({preventScroll:true});
     el(id).scrollIntoView({block:'start'});
   }
-  el('skip').onclick=()=>leave('setup');
+  el('skip').onclick=()=>leave(oa?'oa-setup':'setup');
+  el('oa-use').onclick=()=>leave('oa-prompt');
   el('usePrompt').onclick=()=>leave('prompt');
   document.addEventListener('keydown',e=>{if(e.key==='Escape')tour.classList.remove('expanded')});
   window.addEventListener('hashchange',()=>{tour.classList.remove('expanded');sync()});
