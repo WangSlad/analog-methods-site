@@ -289,3 +289,9 @@ main > section { scroll-margin-top: 90px; }
 .research-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .research-table th, .research-table td { padding: .65rem; border-bottom: 1px solid #d8dce2; text-align: left; }
 .research-table th { font-weight: 600; }
+.research-detail {overflow-wrap:anywhere}
+.research-detail summary {cursor:pointer;color:var(--accent);margin-bottom:14px}
+.research-table thead {background:var(--band)}
+.research-table th {white-space:nowrap}
+.research-table td {min-width:7em}
+#detail-body > .download {display:inline-block;margin-top:12px}

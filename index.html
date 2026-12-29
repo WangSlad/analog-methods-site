@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Analog Methods by WangSlad. Explore analog IC schematics, simulation benchmarks and reusable design packages for AI agents.">
   <title>Analog Methods</title>
-  <link rel="stylesheet" href="style.css?v=research20261229">
-  <script src="catalog.js?v=research20261229" defer></script>
-  <script src="app.js?v=views1" defer></script>
+  <link rel="stylesheet" href="style.css?v=amps23a">
+  <script src="catalog.js?v=amps23a" defer></script>
+  <script src="app.js?v=amps23a" defer></script>
 </head>
 <body>
   <header class="top">
@@ -47,11 +47,11 @@
             <p data-show="5">✓ &nbsp; Connect to Virtuoso</p><p data-show="6">✓ &nbsp; Load the SMIC180 PDK</p><p data-show="7">✓ &nbsp; Check Spectre access</p></div></div>
           <div class="scene" hidden><div class="mini"><div class="query">⌕ &nbsp; <span id="query"></span></div>
             <div class="mock-card" data-show="12"><img src="diagrams/miller.svg" alt=""><div><strong>Two-Stage Miller OTA</strong><p>SMIC180 &nbsp; · &nbsp; v2</p><span id="mockDownload">Download ↓</span></div></div>
-            <div class="zip" data-show="17">↓ &nbsp; miller-ota-smic180-v2.zip</div></div></div>
-          <div class="scene" hidden><div class="chat"><b>Design agent</b><div class="zip">+ &nbsp; miller-ota-smic180-v2.zip</div><div id="typing"></div><span id="sendDemo">↑</span></div></div>
+            <div class="zip" data-show="17">↓ &nbsp; 04-miller-v2.zip</div></div></div>
+          <div class="scene" hidden><div class="chat"><b>Design agent</b><div class="zip">+ &nbsp; 04-miller-v2.zip</div><div id="typing"></div><span id="sendDemo">↑</span></div></div>
           <div class="scene" hidden><div class="run"><img src="diagrams/miller.svg" alt="Two-stage Miller OTA"><div><strong>SMIC180 · Spectre</strong><p>✓ &nbsp; Read sizing rules</p><p data-show="34">✓ &nbsp; Set bias and dimensions</p><p data-show="36">✓ &nbsp; Check AC response</p><p data-show="38">✓ &nbsp; Verify transient response</p></div></div></div>
           <div class="scene" hidden><div class="report"><strong>Reference run · TT · 1.8 V · 27 °C · 1.7 pF</strong><div id="comparison"></div><div data-show="47"><b>4 of 4 targets met</b> · SMIC180 v2 example</div></div></div>
-          <div class="scene" hidden><div class="finish"><small>TOUR COMPLETE</small><h2>Try your own specifications.</h2><a href="downloads/miller-ota-smic180-v2.zip" download>Download the package ↓</a> &nbsp; <button id="usePrompt">View prompt ↓</button></div></div>
+          <div class="scene" hidden><div class="finish"><small>TOUR COMPLETE</small><h2>Try your own specifications.</h2><a href="downloads/04-miller-v2.zip" download>Download the package ↓</a> &nbsp; <button id="usePrompt">View prompt ↓</button></div></div>
           <svg id="pointer" viewBox="0 0 24 28" aria-hidden="true"><path d="M2 2L21 17L12 18L8 26Z" fill="#172b38" stroke="white" stroke-width="2"/></svg>
         </div>
         <div id="caption"></div>
@@ -68,7 +68,7 @@
       <div class="step" id="setup" tabindex="-1"><h2>Set up TEDbrain and VLink</h2><div>Install VLink using the TEDbrain guide and run <code>vlink setup tedbrain</code>. Connect to Virtuoso and check that the agent can load the target PDK and run Spectre.
         <p><a href="https://docs.tedbrain.com/" target="_blank" rel="noopener">TEDbrain setup guide ↗</a></p></div></div>
       <div class="step"><h2>Choose a package</h2><div>Open the <a href="#gallery">Gallery</a> and choose a circuit that supports your process. Attach the ZIP to your agent’s chat or extract it and share the folder path.
-        <p><a href="downloads/miller-ota-smic180-v2.zip" download>Download two-stage Miller OTA · SMIC180 v2 ↓</a></p></div></div>
+        <p><a href="downloads/04-miller-v2.zip" download>Download two-stage Miller OTA · SMIC180 v2 ↓</a></p></div></div>
       <div class="step" id="prompt" tabindex="-1"><h2>Describe your design</h2><div>Adapt this prompt to your process, operating conditions and performance targets.
         <div class="sample"><button type="button" id="copy">Copy prompt</button><strong>Example prompt</strong>
         <p id="request">Use this package to design a two-stage Miller-compensated OTA in SMIC180.
@@ -97,9 +97,9 @@ Send me the schematic, device dimensions and corresponding simulation results.</
       </div>
       <div class="am-band">
         <div class="am-wrap am-section">
-          <div class="am-kicker">01 &nbsp; / &nbsp; Benchmark</div>
+          <div class="am-kicker">01 &nbsp; / &nbsp; Earlier benchmark</div>
           <h2>Same design targets. <em>54.4% less time.</em></h2>
-          <p>The benchmark compares the same folded-cascode OTA with and without the v008 package. Both groups started from the same device sizes. The package halved the average number of candidates. All three runs met all seven targets on the third candidate.</p>
+          <p>This earlier benchmark uses a different specification and candidate budget from the Gallery replay. It compares the same folded-cascode OTA with and without the v008 package. Both groups started from the same device sizes. The package halved the average number of candidates. All three runs met all seven targets on the third candidate.</p>
           <table aria-label="Results from three independent runs per group">
             <thead><tr><th scope="col">Metric</th><th scope="col">With Analog Methods</th><th scope="col">Without package</th></tr></thead>
             <tbody>
@@ -116,7 +116,7 @@ Send me the schematic, device dimensions and corresponding simulation results.</
             <p><strong>Without the package.</strong> Runs 1 and 3 passed after four and six candidates, in 134.3 s and 178.3 s. Run 2 exhausted its eight candidates in 212.3 s.</p>
           </details>
           <a class="am-link" href="downloads/folded-ota-v008.zip" download>Download the benchmark package · v008 ↓</a>
-          <p>Current-mirror OTA v015 and PTAT v014 add new verification results and separate, equal-budget no-package comparisons. Read each circuit's details in the Gallery for its test conditions and limits.</p>
+          <p>All 23 amplifiers now include a method package. Open a circuit in the <a href="#gallery">Gallery</a> for its verified targets, operating conditions and independent comparison.</p>
           <a class="am-link" href="downloads/research-summary.pptx" download>Download the updated five-circuit research presentation ↓</a>
         </div>
       </div>

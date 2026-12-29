@@ -80,7 +80,12 @@ function updateGallery() {
   }
 }
 
+function resultsTable(headings,rows) {
+  return `<div class="comparison-scroll"><table class="research-table"><thead><tr>${headings.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(value=>`<td>${value}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
 function showDetail(circuit) {
+  const previous = circuit.previousStudy;
   const diagram = circuit.diagram;
   document.querySelector('#detail-body').innerHTML = `
     <h2 id="detail-title">${circuit.title}</h2>
@@ -90,11 +95,14 @@ function showDetail(circuit) {
     <p>Diagram · ${diagram.credit}</p>
     ${circuit.detail ? `<p>${circuit.detail}</p>` : ""}
     ${circuit.performance ? `<div class="detail-performance">${performanceBlock(circuit)}<p>${circuit.performance.source}</p></div>` : ""}
+      ${circuit.checks ? `<section class="research-detail"><h3>Selected design targets</h3>${resultsTable(['Metric','Target','Verified'],circuit.checks)}</section>` : ''}
       ${circuit.development ? circuit.development.map(section => `<section class="research-detail"><h3>${section.title}</h3><p>${section.text}</p></section>`).join('') : ''}
-      ${circuit.comparison ? `<section class="research-detail"><h3>${circuit.comparison.title}</h3><div class="comparison-scroll"><table class="research-table"><thead><tr>${circuit.comparison.headings.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${circuit.comparison.rows.map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p>${circuit.comparison.note}</p></section>` : ''}
+      ${circuit.comparison ? `<section class="research-detail"><h3>${circuit.comparison.title}</h3>${resultsTable(circuit.comparison.headings,circuit.comparison.rows)}<p>${circuit.comparison.note}</p></section>` : ''}
+      ${previous ? `<details class="research-detail"><summary>Earlier v015 study · separate test conditions</summary><p>${previous.source}</p>${previous.development.map(d=>`<h3>${d.title}</h3><p>${d.text}</p>`).join('')}${resultsTable(previous.comparison.headings,previous.comparison.rows)}<p>${previous.comparison.note}</p><a href="downloads/cmota-v015.zip" download>Earlier v015 archive ↓</a></details>` : ''}
       ${downloadLink(circuit)}`;
   detail.setAttribute('aria-labelledby', 'detail-title');
   detail.showModal();
+  detail.scrollTop = 0;
 }
 
 function updateSection() {
