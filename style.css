@@ -283,3 +283,9 @@ main > section { scroll-margin-top: 90px; }
   .chip span {padding:0 3px}
   .tour .chapters {justify-content:space-between}
 }
+.research-detail { margin-top: 1.5rem; }
+.research-detail h3 { margin-bottom: .5rem; }
+.comparison-scroll { overflow-x: auto; }
+.research-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.research-table th, .research-table td { padding: .65rem; border-bottom: 1px solid #d8dce2; text-align: left; }
+.research-table th { font-weight: 600; }

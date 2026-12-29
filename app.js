@@ -90,7 +90,9 @@ function showDetail(circuit) {
     <p>Diagram · ${diagram.credit}</p>
     ${circuit.detail ? `<p>${circuit.detail}</p>` : ""}
     ${circuit.performance ? `<div class="detail-performance">${performanceBlock(circuit)}<p>${circuit.performance.source}</p></div>` : ""}
-    ${downloadLink(circuit)}`;
+      ${circuit.development ? circuit.development.map(section => `<section class="research-detail"><h3>${section.title}</h3><p>${section.text}</p></section>`).join('') : ''}
+      ${circuit.comparison ? `<section class="research-detail"><h3>${circuit.comparison.title}</h3><div class="comparison-scroll"><table class="research-table"><thead><tr>${circuit.comparison.headings.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${circuit.comparison.rows.map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p>${circuit.comparison.note}</p></section>` : ''}
+      ${downloadLink(circuit)}`;
   detail.setAttribute('aria-labelledby', 'detail-title');
   detail.showModal();
 }

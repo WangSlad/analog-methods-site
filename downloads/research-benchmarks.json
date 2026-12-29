@@ -1,0 +1,419 @@
+{
+  "protocol": "One frozen specification per circuit. Three fresh, tool-free independent CLI runs per arm. Identical seed, eight-candidate cap and 1200 s time cap. First joint pass stops search. Final independent export verification required. Elapsed time runs from execution start to local result archiving.",
+  "circuits": {
+    "cmota": {
+      "spec": {
+        "bench": {
+          "vdd_V": 1.8,
+          "vcm_V": 1.0,
+          "step_V": 0.1,
+          "rise_center_s": 2.01e-07,
+          "fall_center_s": 1.801e-06,
+          "window_s": 1.5e-06,
+          "band_fraction": 0.01,
+          "maxstep_s": 1e-09,
+          "load_pF": 2.45,
+          "temp_C": 85,
+          "corner": "ff",
+          "ac_start_Hz": 1.0,
+          "ac_stop_Hz": 1000000000.0,
+          "points_dec": 80
+        },
+        "budget": {
+          "candidates": 8,
+          "seconds": 1200
+        },
+        "id": "hot_245",
+        "limits": {
+          "down_ns": 20,
+          "error_mV": 2.2,
+          "gain_dB": 46.2,
+          "pm_deg": 70,
+          "power_uW": 196,
+          "sat_mV": 312,
+          "ugb_MHz": 24.5,
+          "up_ns": 20.5
+        }
+      },
+      "method_sha256": "6ad4d50e9f52346e5397141475a440b3ca17f9e5a003d22613a0ac50f8501cc5",
+      "model": "gpt-6.1-sol",
+      "results": {
+        "none": {
+          "success": 3,
+          "failed": 0,
+          "candidates": [
+            6,
+            4,
+            6
+          ],
+          "elapsed_s": [
+            66.75020089999998,
+            39.072211400000015,
+            62.82331169999998
+          ],
+          "median_elapsed_s": 62.82331169999998,
+          "candidate_total": 16,
+          "runs": [
+            {
+              "repeat": 1,
+              "status": "pass",
+              "candidates": 6,
+              "elapsed_s": 66.75020089999998,
+              "model_s": 47.39627919999839,
+              "spectre_candidate_s": 12.577667508001468
+            },
+            {
+              "repeat": 2,
+              "status": "pass",
+              "candidates": 4,
+              "elapsed_s": 39.072211400000015,
+              "model_s": 25.51115039999968,
+              "spectre_candidate_s": 8.432844855002259
+            },
+            {
+              "repeat": 3,
+              "status": "pass",
+              "candidates": 6,
+              "elapsed_s": 62.82331169999998,
+              "model_s": 44.38536370000293,
+              "spectre_candidate_s": 12.253027194999959
+            }
+          ]
+        },
+        "method": {
+          "success": 3,
+          "failed": 0,
+          "candidates": [
+            6,
+            7,
+            7
+          ],
+          "elapsed_s": [
+            58.10516880000068,
+            62.58235229999991,
+            63.772110599998996
+          ],
+          "median_elapsed_s": 62.58235229999991,
+          "candidate_total": 20,
+          "runs": [
+            {
+              "repeat": 1,
+              "status": "pass",
+              "candidates": 6,
+              "elapsed_s": 58.10516880000068,
+              "model_s": 38.726819100000284,
+              "spectre_candidate_s": 12.66836794000119
+            },
+            {
+              "repeat": 2,
+              "status": "pass",
+              "candidates": 7,
+              "elapsed_s": 62.58235229999991,
+              "model_s": 41.82410799999889,
+              "spectre_candidate_s": 13.76359362400217
+            },
+            {
+              "repeat": 3,
+              "status": "pass",
+              "candidates": 7,
+              "elapsed_s": 63.772110599998996,
+              "model_s": 42.096408399998836,
+              "spectre_candidate_s": 14.463614471000255
+            }
+          ]
+        }
+      }
+    },
+    "ptat": {
+      "spec": {
+        "target_uA": 4.4,
+        "limits": {
+          "err_pct": [
+            "max",
+            0.32
+          ],
+          "line_pct": [
+            "max",
+            0.16
+          ],
+          "load_pct": [
+            "max",
+            5.35
+          ],
+          "peak_x": [
+            "max",
+            3.2
+          ],
+          "power_uW": [
+            "max",
+            28.53
+          ],
+          "ptat_pct": [
+            "max",
+            1.95
+          ],
+          "rx_boot_us": [
+            "max",
+            2.65
+          ],
+          "rx_err_pct": [
+            "max",
+            0.75
+          ],
+          "rx_kick_pct": [
+            "max",
+            2.0
+          ],
+          "rx_max_V": [
+            "max",
+            1.18
+          ],
+          "rx_min_V": [
+            "min",
+            0.42
+          ],
+          "rx_power_uW": [
+            "max",
+            28.53
+          ],
+          "rx_ptat_pct": [
+            "max",
+            1.6
+          ],
+          "rx_recover_us": [
+            "max",
+            0.5
+          ],
+          "start_us": [
+            "max",
+            2.22
+          ]
+        },
+        "budget": 8,
+        "active_s": 1200,
+        "seed": {
+          "n": 8,
+          "lr": 30.5,
+          "k": 1,
+          "wm": 8,
+          "lm": 1.2,
+          "bias": 1,
+          "wi": 10,
+          "li": 1.0,
+          "ln": 1.5,
+          "lp": 1.5,
+          "cc": 20,
+          "wk": 0.6
+        },
+        "bounds": {
+          "n": [
+            4,
+            32
+          ],
+          "lr": [
+            3.0,
+            78
+          ],
+          "k": [
+            1,
+            8
+          ],
+          "wm": [
+            2,
+            36
+          ],
+          "lm": [
+            0.5,
+            6
+          ],
+          "bias": [
+            0.25,
+            2.0
+          ],
+          "wi": [
+            2,
+            40
+          ],
+          "li": [
+            0.5,
+            4
+          ],
+          "ln": [
+            0.5,
+            5
+          ],
+          "lp": [
+            0.5,
+            5
+          ],
+          "cc": [
+            9,
+            50
+          ],
+          "wk": [
+            0.3,
+            6
+          ]
+        },
+        "choices": {
+          "n": [
+            4,
+            8,
+            12,
+            16,
+            24,
+            32
+          ],
+          "k": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "bias": [
+            0.25,
+            0.375,
+            0.5,
+            0.75,
+            1,
+            1.25,
+            1.5,
+            2.0
+          ],
+          "cc": [
+            9,
+            10,
+            12,
+            15,
+            20,
+            25,
+            30,
+            40,
+            50
+          ]
+        },
+        "bench": {
+          "kind": "application",
+          "corner": [
+            "tt",
+            "tt",
+            "tt",
+            "tt"
+          ],
+          "temps_C": [
+            -40,
+            -20,
+            0,
+            27,
+            50,
+            75,
+            100,
+            125
+          ],
+          "vdd_V": 1.72,
+          "vmin_V": 1.62,
+          "vmax_V": 1.8,
+          "vout_V": 0.8,
+          "lo_V": 0.42,
+          "hi_V": 1.18,
+          "ramp_us": 0.8,
+          "op_C": 27,
+          "precision": 2,
+          "receiver_kohm": 179.55,
+          "receiver_pF": 0.75,
+          "pulse_V": 1.62
+        }
+      },
+      "method_sha256": "dabaf6c9812716a3481b35c4dcafcd066cce8624e3574bd4993bcd0b7155d24e",
+      "model": "gpt-6.1-sol",
+      "results": {
+        "none": {
+          "success": 1,
+          "failed": 2,
+          "candidates": [
+            8,
+            8,
+            6
+          ],
+          "elapsed_s": [
+            100.5400578000008,
+            93.6699437999996,
+            71.1921958999992
+          ],
+          "median_elapsed_s": 93.6699437999996,
+          "candidate_total": 22,
+          "runs": [
+            {
+              "repeat": 1,
+              "status": "failed",
+              "candidates": 8,
+              "elapsed_s": 100.5400578000008,
+              "model_s": 68.8484832999984,
+              "spectre_candidate_s": 26.775977387002058
+            },
+            {
+              "repeat": 2,
+              "status": "failed",
+              "candidates": 8,
+              "elapsed_s": 93.6699437999996,
+              "model_s": 62.46205619999819,
+              "spectre_candidate_s": 26.158409569996365
+            },
+            {
+              "repeat": 3,
+              "status": "pass",
+              "candidates": 6,
+              "elapsed_s": 71.1921958999992,
+              "model_s": 36.75160480000159,
+              "spectre_candidate_s": 20.995132059999378
+            }
+          ]
+        },
+        "method": {
+          "success": 3,
+          "failed": 0,
+          "candidates": [
+            6,
+            6,
+            7
+          ],
+          "elapsed_s": [
+            76.50693610000053,
+            74.30029950000062,
+            81.91827579999881
+          ],
+          "median_elapsed_s": 76.50693610000053,
+          "candidate_total": 19,
+          "runs": [
+            {
+              "repeat": 1,
+              "status": "pass",
+              "candidates": 6,
+              "elapsed_s": 76.50693610000053,
+              "model_s": 42.32135290000042,
+              "spectre_candidate_s": 20.127015853999183
+            },
+            {
+              "repeat": 2,
+              "status": "pass",
+              "candidates": 6,
+              "elapsed_s": 74.30029950000062,
+              "model_s": 39.85752610000054,
+              "spectre_candidate_s": 20.185900076998223
+            },
+            {
+              "repeat": 3,
+              "status": "pass",
+              "candidates": 7,
+              "elapsed_s": 81.91827579999881,
+              "model_s": 43.99044219999996,
+              "spectre_candidate_s": 23.609182875001352
+            }
+          ]
+        }
+      }
+    }
+  }
+}
