@@ -99,6 +99,13 @@ function updateSection() {
   const sections = [...document.querySelectorAll('main > section')];
   const active = sections.find(section => '#' + section.id === location.hash) || sections[0];
   sections.forEach(section => { section.hidden = section !== active; });
+  const about = active.id === 'about';
+  document.body.classList.toggle('about-page', about);
+  document.documentElement.lang = about ? 'en' : 'zh-CN';
+  const nav = document.querySelector('.top nav');
+  nav.setAttribute('aria-label', about ? 'Main navigation' : '主导航');
+  nav.querySelector('[href="#gallery"]').textContent = about ? 'Circuits' : '电路目录';
+  nav.querySelector('[href="#about"]').textContent = about ? 'About' : '项目说明';
   window.scrollTo(0,0);
   document.querySelectorAll('.top nav a').forEach(link => {
     if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'page');
@@ -139,6 +146,8 @@ detail.addEventListener('click', event => {
 window.addEventListener('hashchange', updateSection);
 
 const delivered = circuits.filter(circuit => circuit.file).length;
+document.querySelector('#am-count').textContent = circuits.length;
+document.querySelector('#am-packages').textContent = delivered;
 document.querySelector('#overview').innerHTML = `<span><b>${circuits.length}</b>电路结构</span><span><b>${delivered}</b>方法包</span>`;
 updateSection();
 updateGallery();
