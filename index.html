@@ -36,13 +36,12 @@
     </section>
     <section id="quickstart" class="guide" aria-labelledby="quick-title" hidden>
       <small>QUICKSTART</small>
-      <h1 id="quick-title">先做一款低功耗放大器</h1>
-      <p>这次用两级 Miller 补偿 OTA，要求开环增益至少 70 dB，核心功耗不超过 205 µW。</p>
+      <h1 id="quick-title">许愿式设计一个二阶MillerOTA</h1>
       <div class="step"><h2>配好仿真环境</h2><div>先按 TEDbrain 的说明装好 VLink，再运行 <code>vlink setup tedbrain</code>。连上 Virtuoso 后，检查一下能不能加载工艺库（PDK）、用 Spectre 跑仿真。
         <p><a href="https://docs.tedbrain.com/" target="_blank" rel="noopener">TEDbrain 配置指南 ↗</a></p></div></div>
       <div class="step"><h2>下载方法包</h2><div>在<a href="#gallery">电路目录</a>里选好电路，确认工艺对得上。把下载的 ZIP 拖进对话框，或者解压后把文件夹路径发给 AI。
         <p><a href="downloads/miller-ota-smic180-v2.zip" download>下载两级 Miller OTA · SMIC180 v2 ↓</a></p></div></div>
-      <div class="step"><h2>告诉 AI 你要什么</h2><div>下面这段话可以直接用。换个设计，就改一下工艺、负载和指标。要跑多组 PVT，记得写清楚每组的工艺角、电源电压和温度。
+      <div class="step"><h2>告诉 AI 你要什么</h2><div>下面是个许愿式提示词案例，也可以根据你采用的实际工艺、工况、性能指标进行修改
         <div class="sample"><button type="button" id="copy">复制示例</button><strong>示例</strong>
         <p id="request">用这个方法包帮我做一个两级 Miller 补偿 OTA，工艺用 SMIC180。
 
@@ -50,7 +49,7 @@
 开环增益 ≥ 70 dB，单位增益带宽 ≥ 8.5 MHz。
 相位裕度 ≥ 64°，核心功耗 ≤ 205 µW。
 
-最多试 4 组参数。最后把原理图、器件尺寸和对应的仿真结果发给我。哪些指标没达到，哪些还没测，也写清楚。</p></div>
+最后把原理图、器件尺寸和对应的仿真结果发给我。</p></div>
         <span id="feedback" role="status"></span></div></div>
     </section>
     <section id="about" class="guide" aria-labelledby="about-title" hidden>
