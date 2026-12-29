@@ -6,7 +6,7 @@
   <meta name="description" content="模拟集成电路结构、设计方法包和仿真验证研究。">
   <title>模拟电路方法库</title>
   <link rel="stylesheet" href="style.css?v=connected-cores">
-  <script src="catalog.js?v=cascode-pair" defer></script>
+  <script src="catalog.js?v=miller-smic180-v2" defer></script>
   <script src="app.js?v=50-mos" defer></script>
 </head>
 <body>
@@ -39,7 +39,7 @@
       <h1 id="research-title">研究与验证</h1>
       <p>将拓扑分析、参数选取、仿真脚本和验证记录整理成可以复用的设计方法包。</p>
       <div class="studies">
-        <article><span>放大器</span><h2>两级 Miller 补偿 OTA</h2><p>完成 10 轮迭代。最终独立对照中，基础法和迭代版均通过 4 次测试，分别评估 10 和 14 个候选，因此发布包默认使用基础法。</p><p>验证针对固定核心与外部理想偏置。版图、失配及噪声尚未验证。</p><a href="downloads/miller-ota-smic180.zip" download>下载 SMIC180 方法包 ↓</a></article>
+        <article><span>放大器</span><h2>两级 Miller 补偿 OTA · v2</h2><p>完成 14 轮迭代。两组新规格各重复两次，新旧方法均通过 4 次测试，各评估 10 个候选。新版在这组测试中的模型调用总数从 6 次降至 2 次。</p><p>新增低功耗与补偿调整规则仅在 TT、27 °C、1.8 V 下验证。采用固定七管核心和外部理想偏置，未验证版图、失配及噪声。</p><a href="downloads/miller-ota-smic180-v2.zip" download>下载 SMIC180 v2 方法包 ↓</a></article>
         <article><span>偏置与基准</span><h2>经典 BJT 带隙基准</h2><p>稳健方法包覆盖 32 个离散网格与压力工况。标称温度系数为 38.58 ppm/°C，已测工况中最大温度系数为 95.57 ppm/°C，最低相位裕度为 66.83°。</p><p>这些数据来自前仿真，验证范围以下载包中的 qualification.json 为准。</p><a href="downloads/kuijk-bandgap-robust.zip" download>下载稳健方法包 ↓</a></article>
         <article><span>放大器</span><h2>折叠式共源共栅 OTA</h2><p>迭代针对固定核心拓扑与理想外加偏置。v008 的电流镜缩小规则在两例留出测试中触发，两例均通过，候选数由 16 降到 14。</p><a href="downloads/folded-ota-v008.zip" download>下载 v008 ↓</a></article>
         <article><span>方法对照</span><h2>三种拓扑的独立复用</h2><p>套筒式 OTA、折叠式 OTA 和经典 BJT 带隙基准使用同一套对照协议。每个方法组与无方法组各独立运行 3 次，每次最多评估 8 个候选，计时上限 20 分钟。</p><a href="#gallery">回到电路目录 →</a></article>

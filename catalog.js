@@ -17,9 +17,9 @@ const diagrams = {
 };
 const performance = {
   miller: {
-    values: [['开环增益', '81.84 dB'], ['单位增益带宽', '14.52 MHz'], ['相位裕度', '64.83°'], ['核心功耗', '292.18 µW']],
-    condition: 'TT · 27 °C · 1.8 V · 2 pF',
-    source: '随包参考基线，瞬态最大步长 0.2 ns 复验。数据见包内 qualification.json 的 baseline_fine。',
+    values: [['开环增益', '81.85 dB'], ['单位增益带宽', '11.95 MHz'], ['相位裕度', '66.10°'], ['核心功耗', '196.74 µW']],
+    condition: 'TT · 27 °C · 1.8 V · 1.7 pF',
+    source: 'v2 低功耗案例，瞬态最大步长 0.2 ns。规格见 examples/power.json，四项结果均取自 fine_validation.json 的 FINAL/new/S2_repeat1。',
   },
   telescopic: {
     values: [['开环增益', '90.32 dB'], ['单位增益带宽', '20.61 MHz'], ['相位裕度', '72.46°'], ['核心功耗', '48.71 µW']],
@@ -91,9 +91,9 @@ const circuits = [
   },
   {
     id: 'miller', title: '两级 Miller 补偿 OTA', english: 'Two-Stage Miller Amplifier', group: '放大器',
-    tags: ['SMIC180', 'Miller 补偿', '两级'],
-    detail: '方法包适用于固定七管核心、外部理想偏置及已测工况。提供尺寸设计规则、Spectre 测试台与复用示例。',
-    file: 'miller-ota-smic180.zip',
+    tags: ['SMIC180', 'Miller 补偿', '两级', 'v2'],
+    detail: 'v2 保留七管核心和外部理想偏置。在带宽有余量时，可按仿真结果调整管宽和补偿电容。新增规则仅在所列 TT 工况下验证。',
+    file: 'miller-ota-smic180-v2.zip',
     diagram: diagrams.miller,
     performance: performance.miller,
   },
