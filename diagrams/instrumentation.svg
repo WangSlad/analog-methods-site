@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 365" role="img" aria-labelledby="title">
+  <title id="title">三运放仪表放大器</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M139 69v60l58 -30z"/><text x="145" y="89" text-anchor="start">+</text><text x="145" y="115" text-anchor="start">−</text><text x="161" y="103" text-anchor="start">A1</text>
+<path d="M139 217v60l58 -30z"/><text x="145" y="237" text-anchor="start">+</text><text x="145" y="263" text-anchor="start">−</text><text x="161" y="251" text-anchor="start">A2</text>
+<path d="M440 142h123v63h-123z"/><text x="501.5" y="177.5" text-anchor="middle">DIFF AMP</text>
+<path d="M75 86H139 M75 234H139 M139 112H110V137H209 M139 260H110V286H209 M197 99H265V118 M197 247H289V265 M209 137V151 M209 230V286 M265 118H307V197H440 M289 265H377V151H440 M563 173H606"/>
+<path d="M209 118H223l3-5 4 10 4-10 4 10 4-10 4 10 3-5H265"/><text x="237" y="106" text-anchor="middle">RF1</text>
+<path d="M209 265H235l3-5 4 10 4-10 4 10 4-10 4 10 3-5H289"/><text x="249" y="253" text-anchor="middle">RF2</text>
+<path d="M209 118V137 M209 265V286"/>
+<path d="M209 151V176.5l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V230"/><text x="217" y="194.5" text-anchor="start">RG</text>
+<circle cx="209" cy="137" r="2.4" fill="currentColor" stroke="none"/><circle cx="209" cy="265" r="2.4" fill="currentColor" stroke="none"/><circle cx="265" cy="118" r="2.4" fill="currentColor" stroke="none"/><circle cx="289" cy="265" r="2.4" fill="currentColor" stroke="none"/>
+<circle cx="75" cy="86" r="2.4" fill="white"/><text x="70" y="81" text-anchor="end">VIP</text>
+<circle cx="75" cy="234" r="2.4" fill="white"/><text x="70" y="229" text-anchor="end">VIN</text>
+<circle cx="606" cy="173" r="2.4" fill="white"/><text x="612" y="168" text-anchor="start">VOUT</text>
+<text x="501" y="223" text-anchor="middle">matched resistor ratios</text>
+  </g>
+</svg>

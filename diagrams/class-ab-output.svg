@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482 318" role="img" aria-labelledby="title">
+  <title id="title">Class AB 推挽输出级</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <g transform="translate(340 78) scale(1 1)">
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M-13.7 -7L-4.4 -11L-4.4 -3Z" fill="currentColor" stroke="none"/>
+  </g><text x="346" y="83" text-anchor="start">MP</text>
+<g transform="translate(340 238) scale(1 1)">
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="346" y="243" text-anchor="start">MN</text>
+<path d="M340 24V58 M340 98V218 M340 258V283 M340 159H402 M310 78H205V105 M310 238H205V207 M149 238H205"/>
+<path d="M163 105h84v102h-84z"/><text x="205" y="160" text-anchor="middle">VAB</text>
+<circle cx="340" cy="24" r="2.4" fill="white"/><text x="346" y="19" text-anchor="start">VDD</text>
+<circle cx="149" cy="238" r="2.4" fill="white"/><text x="144" y="233" text-anchor="end">VIN</text>
+<circle cx="402" cy="159" r="2.4" fill="white"/><text x="408" y="154" text-anchor="start">VOUT</text>
+<path d="M331 283h18m-15 4h12m-9 4h6"/>
+<circle cx="340" cy="159" r="2.4" fill="currentColor" stroke="none"/>
+<circle cx="205" cy="238" r="2.4" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 245" role="img" aria-labelledby="title">
+  <title id="title">斩波稳定放大器</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M101 95h94v64h-94z"/><text x="148" y="131" text-anchor="middle">CHOP 1</text>
+<path d="M250 95h95v64h-95z"/><text x="297.5" y="131" text-anchor="middle">OTA</text>
+<path d="M400 95h94v64h-94z"/><text x="447" y="131" text-anchor="middle">CHOP 2</text>
+<path d="M65 113H101 M65 141H101 M195 113H250 M195 141H250 M345 113H400 M345 141H400 M494 113H543 M494 141H543 M148 159V193H447V159 M298 193V211"/>
+<circle cx="65" cy="113" r="2.4" fill="white"/><text x="60" y="108" text-anchor="end">VIN+</text>
+<circle cx="65" cy="141" r="2.4" fill="white"/><text x="60" y="136" text-anchor="end">VIN−</text>
+<circle cx="543" cy="113" r="2.4" fill="white"/><text x="549" y="108" text-anchor="start">VO+</text>
+<circle cx="543" cy="141" r="2.4" fill="white"/><text x="549" y="136" text-anchor="start">VO−</text>
+<circle cx="298" cy="211" r="2.4" fill="white"/><text x="304" y="206" text-anchor="start">CLK</text>
+<circle cx="298" cy="193" r="2.4" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

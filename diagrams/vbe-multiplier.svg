@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 396 220" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 366 222" role="img" aria-labelledby="title">
   <title id="title">VBE 倍增电压基准</title>
   <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
   <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
-    <circle cx="120" cy="35" r="2.4" fill="white"/><text x="126" y="30" text-anchor="start">IBIAS / VREF</text>
-<g transform="translate(120 73)"><path d="M-30 0H-15 M-15 -10V10 M-15 -6L0 -13V-20 M-15 6L0 13V20"/><path d="M0 12L-9 8L-5 4Z" fill="currentColor" stroke="none"/></g><text x="128" y="77" text-anchor="start">Q1</text><path d="M120 35V53 M120 93V111"/><path d="M90 73 L76 73"/><circle cx="76" cy="73" r="2.4" fill="white"/><text x="71" y="68" text-anchor="end">VB</text>
-<path d="M111 111h18m-15 4h12m-9 4h6"/>
-<circle cx="304" cy="35" r="2.4" fill="white"/><text x="310" y="30" text-anchor="start">VREF</text>
-<path d="M304 35V59l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V111"/><text x="312" y="77" text-anchor="start">R1</text>
-<circle cx="304" cy="111" r="2.4" fill="currentColor" stroke="none"/><path d="M304 111 L329 111"/><circle cx="329" cy="111" r="2.4" fill="white"/><text x="335" y="106" text-anchor="start">VB</text>
-<path d="M304 111V135l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V187"/><text x="312" y="153" text-anchor="start">R2</text>
-<path d="M295 187h18m-15 4h12m-9 4h6"/>
+    <g transform="translate(0 0)"><circle cx="102" cy="35" r="2.4" fill="white"/><text x="108" y="30" text-anchor="start">IBIAS / VREF</text>
+<g transform="translate(102 73)"><path d="M-30 0H-15 M-15 -10V10 M-15 -6L0 -13V-20 M-15 6L0 13V20"/><path d="M0 12L-9 8L-5 4Z" fill="currentColor" stroke="none"/></g><text x="110" y="77" text-anchor="start">Q1</text><path d="M102 35V53 M102 93V111"/><path d="M72 73 L58 73"/><circle cx="58" cy="73" r="2.4" fill="white"/><text x="53" y="68" text-anchor="end">VB</text>
+<path d="M93 111h18m-15 4h12m-9 4h6"/></g>
+<g transform="translate(0 0)"><circle cx="264" cy="35" r="2.4" fill="white"/><text x="270" y="30" text-anchor="start">VREF</text>
+<path d="M264 35V59l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V111"/><text x="272" y="77" text-anchor="start">R1</text>
+<circle cx="264" cy="111" r="2.4" fill="currentColor" stroke="none"/><path d="M264 111 L289 111"/><circle cx="289" cy="111" r="2.4" fill="white"/><text x="295" y="106" text-anchor="start">VB</text>
+<path d="M264 111V135l-5 3 10 4-10 4 10 4-10 4 10 4-5 3V187"/><text x="272" y="153" text-anchor="start">R2</text>
+<path d="M255 187h18m-15 4h12m-9 4h6"/></g>
   </g>
 </svg>

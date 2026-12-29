@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 643 360" role="img" aria-labelledby="title">
+  <title id="title">开关电容积分器</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M443 156v60l58 -30z"/><text x="449" y="176" text-anchor="start">+</text><text x="449" y="202" text-anchor="start">−</text><text x="465" y="190" text-anchor="start">A1</text>
+<path d="M124 104l27 -12"/><circle cx="124" cy="104" r="2.4" fill="white"/><text x="119" y="99" text-anchor="end"></text><circle cx="156" cy="104" r="2.4" fill="white"/><text x="151" y="99" text-anchor="end"></text><text x="140" y="86" text-anchor="middle">φ1</text>
+<path d="M124 241l27 -12"/><circle cx="124" cy="241" r="2.4" fill="white"/><text x="119" y="236" text-anchor="end"></text><circle cx="156" cy="241" r="2.4" fill="white"/><text x="151" y="236" text-anchor="end"></text><text x="140" y="223" text-anchor="middle">φ2</text>
+<path d="M281 241l27 -12"/><circle cx="281" cy="241" r="2.4" fill="white"/><text x="276" y="236" text-anchor="end"></text><circle cx="313" cy="241" r="2.4" fill="white"/><text x="308" y="236" text-anchor="end"></text><text x="297" y="223" text-anchor="middle">φ1</text>
+<path d="M281 199l27 -12"/><circle cx="281" cy="199" r="2.4" fill="white"/><text x="276" y="194" text-anchor="end"></text><circle cx="313" cy="199" r="2.4" fill="white"/><text x="308" y="194" text-anchor="end"></text><text x="297" y="181" text-anchor="middle">φ2</text>
+<path d="M80 104H124 M80 241H124 M156 104H179V144H219 M156 241H179V144 M219 188V199H281 M219 199V241H281 M313 241H354 M313 199H443 M411 173H443 M501 186H558 M380 199V91H449 M449 142H529V186"/>
+<path d="M219 144V163m-9 0h18m-18 6h18m-9 0V188"/><text x="232" y="169" text-anchor="start">CS</text>
+<path d="M449 91V113.5m-9 0h18m-18 6h18m-9 0V142"/><text x="462" y="119.5" text-anchor="start">CF</text>
+<circle cx="179" cy="144" r="2.4" fill="currentColor" stroke="none"/><circle cx="219" cy="199" r="2.4" fill="currentColor" stroke="none"/><circle cx="380" cy="199" r="2.4" fill="currentColor" stroke="none"/><circle cx="529" cy="186" r="2.4" fill="currentColor" stroke="none"/>
+<circle cx="80" cy="104" r="2.4" fill="white"/><text x="75" y="99" text-anchor="end">VIN</text>
+<circle cx="80" cy="241" r="2.4" fill="white"/><text x="75" y="236" text-anchor="end">VCM</text>
+<circle cx="354" cy="241" r="2.4" fill="white"/><text x="360" y="236" text-anchor="start">VCM</text>
+<circle cx="411" cy="173" r="2.4" fill="white"/><text x="406" y="168" text-anchor="end">VCM</text>
+<circle cx="558" cy="186" r="2.4" fill="white"/><text x="564" y="181" text-anchor="start">VOUT</text>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556 222" role="img" aria-labelledby="title">
+  <title id="title">稳压共栅电流镜</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <g transform="translate(0 0)"><circle cx="102" cy="35" r="2.4" fill="white"/><text x="108" y="30" text-anchor="start">IIN / VG</text>
+<g transform="translate(102 73) scale(1 1)">
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="108" y="78" text-anchor="start">M1</text><path d="M102 35V53 M102 93V111"/><path d="M72 73 L58 73"/><circle cx="58" cy="73" r="2.4" fill="white"/><text x="53" y="68" text-anchor="end">VG</text>
+<path d="M93 111h18m-15 4h12m-9 4h6"/></g>
+<g transform="translate(0 0)"><circle cx="264" cy="35" r="2.4" fill="white"/><text x="270" y="30" text-anchor="start">IOUT</text>
+<g transform="translate(264 73) scale(1 1)">
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="270" y="78" text-anchor="start">M3</text><path d="M264 35V53 M264 93V111"/><path d="M234 73 L220 73"/><circle cx="220" cy="73" r="2.4" fill="white"/><text x="215" y="68" text-anchor="end">GC</text>
+<circle cx="264" cy="111" r="2.4" fill="currentColor" stroke="none"/><path d="M264 111 L289 111"/><circle cx="289" cy="111" r="2.4" fill="white"/><text x="295" y="106" text-anchor="start">X</text>
+<g transform="translate(264 149) scale(1 1)">
+    <path d="M-30 0H-19 M0 -20V-7H-15 M0 20V7H-15"/>
+    <path d="M-22 -9.5H-19V9.5H-22Z M-16.5 -12.5H-13.5V12.5H-16.5Z" fill="currentColor" stroke="none"/>
+    <path d="M0.6 7L-8.7 3L-8.7 11Z" fill="currentColor" stroke="none"/>
+  </g><text x="270" y="154" text-anchor="start">M2</text><path d="M264 111V129 M264 169V187"/><path d="M234 149 L220 149"/><circle cx="220" cy="149" r="2.4" fill="white"/><text x="215" y="144" text-anchor="end">VG</text>
+<path d="M255 187h18m-15 4h12m-9 4h6"/></g>
+<g transform="translate(324 0)"><path d="M116 100v60l58 -30z"/><text x="122" y="120" text-anchor="start">+</text><text x="122" y="146" text-anchor="start">−</text><text x="138" y="134" text-anchor="start">A</text><path d="M87 117H116 M87 143H116 M174 130H223"/><circle cx="87" cy="117" r="2.4" fill="white"/><text x="82" y="112" text-anchor="end">VSET</text><circle cx="87" cy="143" r="2.4" fill="white"/><text x="82" y="138" text-anchor="end">X</text><circle cx="223" cy="130" r="2.4" fill="white"/><text x="229" y="125" text-anchor="start">GC</text></g>
+  </g>
+</svg>

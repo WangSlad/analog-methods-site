@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 240" role="img" aria-labelledby="title">
+  <title id="title">三级差分限幅放大器</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M90 92h101v64h-101z"/><text x="140.5" y="128" text-anchor="middle">CML 1</text><path d="M140 156V196"/><circle cx="140" cy="196" r="2.4" fill="white"/><text x="146" y="191" text-anchor="start">VB1</text>
+<path d="M254 92h101v64h-101z"/><text x="304.5" y="128" text-anchor="middle">CML 2</text><path d="M304 156V196"/><circle cx="304" cy="196" r="2.4" fill="white"/><text x="310" y="191" text-anchor="start">VB2</text>
+<path d="M418 92h101v64h-101z"/><text x="468.5" y="128" text-anchor="middle">CML 3</text><path d="M468 156V196"/><circle cx="468" cy="196" r="2.4" fill="white"/><text x="474" y="191" text-anchor="start">VB3</text>
+<path d="M53 110H90 M53 136H90 M191 110H254 M191 136H254 M355 110H418 M355 136H418 M519 110H566 M519 136H566"/>
+<circle cx="53" cy="110" r="2.4" fill="white"/><text x="48" y="105" text-anchor="end">VIP</text>
+<circle cx="53" cy="136" r="2.4" fill="white"/><text x="48" y="131" text-anchor="end">VIN</text>
+<circle cx="566" cy="110" r="2.4" fill="white"/><text x="572" y="105" text-anchor="start">VO+</text>
+<circle cx="566" cy="136" r="2.4" fill="white"/><text x="572" y="131" text-anchor="start">VO−</text>
+  </g>
+</svg>

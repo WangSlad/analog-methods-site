@@ -190,20 +190,6 @@ await save('brokaw','Brokaw 带隙基准核心',485,299,[
 
 
 // Additional textbook cores for the amplifier and reference categories.
-await save('common-source','电阻负载共源放大器',338,266,[
-  pin(184,24,'VDD','start'),resistor(184,24,108,'RD'),
-  path('M184 108V143 M184 119H250 M184 183V222'),
-  mos(184,163,'n','M1'),gate(154,163,'VIN',false,35),
-  dot(184,119),pin(250,119,'VOUT','start'),gnd(184,222),
-].join('\n'));
-
-await save('source-follower','NMOS 源极跟随器',346,280,[
-  path('M184 24V57 M184 97V144 M184 118H252 M184 176V216'),
-  mos(184,77,'n','M1'),gate(154,77,'VIN',false,35),pin(184,24,'VDD','start'),
-  dot(184,118),pin(252,118,'VOUT','start'),
-  biasCurrent(184,160,'IB'),gnd(184,216),
-].join('\n'));
-
 function biasCurrent(x,y,name) {
   return `<circle cx="${x}" cy="${y}" r="16"/>` +
     path(`M${x} ${y-9}v15m-4-5 4 5 4-5`) + label(x+22,y+4,name);
@@ -217,22 +203,6 @@ await save('five-transistor','五管 CMOS OTA',435,297,[
   gate(95,162,'VIN+'),gate(321,162,'VIN−',true),gate(178,240,'VBN'),
   pin(351,113,'VOUT','start'),gnd(208,272),
   marks([[125,26],[291,26],[181,71],[125,113],[291,113],[208,205]]),
-].join('\n'));
-
-await save('resistive-diff','电阻负载差分放大器',455,302,[
-  rail(109,324,28,'VDD'),
-  resistor(126,28,113,'RD1'),resistor(304,28,113,'RD2'),
-  path('M126 113V146 M304 113V146 M126 126H90 M304 126H347 M126 186V205H304V186 M215 205V239 M215 271V282'),
-  mos(126,166,'n','M1'),mos(304,166,'n','M2',true),biasCurrent(215,255,'ITAIL'),
-  gate(96,166,'VIN+'),gate(334,166,'VIN−',true),pin(90,126,'VOUT−'),pin(347,126,'VOUT+','start'),
-  gnd(215,282),marks([[126,28],[304,28],[126,126],[304,126],[215,205]]),
-].join('\n'));
-
-await save('common-gate','共栅放大器',365,320,[
-  pin(194,23,'VDD','start'),resistor(194,23,99,'RD'),
-  path('M194 99V126 M194 109H254 M194 166V222 M194 182H129 M194 254V278'),
-  mos(194,146,'n','M1'),gate(164,146,'VBIAS',false,20),biasCurrent(194,238,'IB'),
-  pin(254,109,'VOUT','start'),pin(129,182,'VIN'),gnd(194,278),marks([[194,109],[194,182]]),
 ].join('\n'));
 
 await save('beta-multiplier','MOS β 倍增恒跨导偏置',460,336,[
@@ -282,6 +252,7 @@ function branch(x, nodes) {
     const [type, name, control] = item.split(':');
     const y = top + index * pitch / 2;
     if (type === 'r') return resistor(x,y-38,y+38,name);
+    if (type === 'c') return cap(x,y-38,y+38,name);
     const device = type === 'i' ? biasCurrent(x,y,name)
       : type === 'q' ? bjt(x,y,'n',name)
       : mos(x,y,type,name);
@@ -292,21 +263,17 @@ function branch(x, nodes) {
 }
 
 const branchCores = [
-  ["pmos-cs","PMOS 共源放大器",[["VDD","p:M1:VIN","VOUT","r:RD","VSS"]]],
-  ["active-load-cs","有源负载共源放大器",[["VDD","p:M2:VBP","VOUT","n:M1:VIN","VSS"]]],
-  ["degenerated-cs","源极退化共源放大器",[["VDD","r:RD","VOUT","n:M1:VIN","","r:RS","VSS"]]],
-  ["cascode-cs","NMOS 共源共栅放大器",[["VDD","r:RD","VOUT","n:M2:VCAS","","n:M1:VIN","VSS"]]],
-  ["inverter-amp","CMOS 反相器放大器",[["VDD","p:M1:VIN","VOUT","n:M2:VIN","VSS"]]],
-  ["class-b-buffer","互补源极跟随器",[["VDD","n:MN:VIN","VOUT","p:MP:VIN","VSS"]]],
-  ["bjt-ce","BJT 共射放大器",[["VCC","r:RC","VOUT","q:Q1:VIN","VSS"]]],
-  ["bjt-re-ce","发射极退化共射放大器",[["VCC","r:RC","VOUT","q:Q1:VIN","","r:RE","VSS"]]],
-  ["bjt-cc","BJT 射极跟随器",[["VCC","q:Q1:VIN","VOUT","i:IB","VSS"]]],
-  ["bjt-cb","BJT 共基放大器",[["VCC","r:RC","VOUT","q:Q1:VBIAS","VIN","i:IB","VSS"]]],
-  ["bjt-cascode","BJT 共射共基放大器",[["VCC","r:RC","VOUT","q:Q2:VCAS","","q:Q1:VIN","VSS"]]],
-  ["bjt-diff","BJT 差分放大器",[["VCC","r:RC1","VOUT−","q:Q1:VIN+","E"],["VCC","r:RC2","VOUT+","q:Q2:VIN−","E"],["E","i:ITAIL","VSS"]]],
-  ["pmos-five-transistor","PMOS 输入五管 OTA",[["VDD","p:M5:VBP","TAIL"],["TAIL","p:M1:VIN+","MIR","n:M3:MIR","VSS"],["TAIL","p:M2:VIN−","VOUT","n:M4:MIR","VSS"]]],
+  ["fd-telescopic","全差分套筒式 OTA",[["VDD","p:M7:VBP","","p:M5:VPC","VO−","n:M3:VNC","","n:M1:VIP","TAIL"],["VDD","p:M8:VBP","","p:M6:VPC","VO+","n:M4:VNC","","n:M2:VIN","TAIL"],["TAIL","n:M9:VBT","VSS"]]],
+  ["fd-folded","全差分折叠式 OTA",[["VDD","p:M4:VBP","FL","p:M6:VBF","VO−","n:M10:VNC","","n:M8:VBN","VSS"],["VDD","p:M5:VBP","FR","p:M7:VBF","VO+","n:M11:VNC","","n:M9:VBN","VSS"],["FL","n:M1:VIP","TAIL"],["FR","n:M2:VIN","TAIL"],["TAIL","n:M3:VBT","VSS"]]],
+  ["gain-boost-ota","增益增强套筒式 OTA",[["VDD","p:M7:VBP","","p:M5:VPC","VO−","n:M3:GC","XL","n:M1:VIP","TAIL"],["VDD","p:M8:VBP","","p:M6:VPC","VO+","n:M4:VNC","","n:M2:VIN","TAIL"],["TAIL","n:M9:VBT","VSS"]]],
+  ["fd-miller","全差分两级 Miller OTA",[["VDD","p:M3:VBP1","X1","n:M1:VIP","TAIL"],["VDD","p:M4:VBP1","X2","n:M2:VIN","TAIL"],["TAIL","n:M5:VBT","VSS"],["VDD","p:M7:VBP","VO+","n:M6:X1","VSS"],["VDD","p:M9:VBP","VO−","n:M8:X2","VSS"],["X1","c:CC1","VO+"],["X2","c:CC2","VO−"]]],
+  ["complementary-input","轨到轨互补输入跨导级",[["VDD","p:MP0:VBP","TP"],["TP","p:MP1:VIP","IP1"],["TP","p:MP2:VIN","IP2"],["IN1","n:MN1:VIP","TN"],["IN2","n:MN2:VIN","TN"],["TN","n:MN0:VBN","VSS"]]],
+  ["gilbert","Gilbert 双平衡混频器",[["VDD","r:RD1","VO+","n:M3:LO+","X"],["VO−","n:M4:LO−","X"],["VO−","n:M5:LO+","Y"],["VDD","r:RD2","VO−","n:M6:LO−","Y"],["X","n:M1:RF+","TAIL"],["Y","n:M2:RF−","TAIL"],["TAIL","n:M7:VBT","VSS"]]],
+  ["recycling-folded","交叉电流复用折叠 OTA",[["VDD","p:P1:VBP","FL","p:F1:VF","MIR","n:N1:MIR","VSS"],["VDD","p:P2:VBP","FR","p:F2:VF","VO","n:N2:MIR","VSS"],["FL","n:MA1:VIP","TAIL"],["FR","n:MB1:VIN","TAIL"],["VDD","p:PA:LA","LA","n:MA2:VIP","TAIL"],["VDD","p:PB:LB","LB","n:MB2:VIN","TAIL"],["VDD","p:PAK:LA","FR"],["VDD","p:PBK:LB","FL"],["TAIL","n:MT:VBT","VSS"]]],
+  ["inverter-ota","全差分互补反相 OTA",[["VDD","p:MP1:VIP","VO−","n:MN1:VIP","VS"],["VDD","p:MP2:VIN","VO+","n:MN2:VIN","VS"],["VS","n:MT:VCTRL","VSS"]]],
+  ["regulated-mirror","稳压共栅电流镜",[["IIN / VG","n:M1:VG","VSS"],["IOUT","n:M3:GC","X","n:M2:VG","VSS"]]],
+
   ["differential-mos-cascode","差分共源共栅放大器",[["VDD","r:RD1","VOUT−","n:M3:VCAS","","n:M1:VIN+","TAIL"],["VDD","r:RD2","VOUT+","n:M4:VCAS","","n:M2:VIN−","TAIL"],["TAIL","i:ITAIL","VSS"]]],
-  ["nmos-mirror","基本 NMOS 电流镜",[["IIN / VG","n:M1:VG","VSS"],["IOUT","n:M2:VG","VSS"]]],
   ["pmos-mirror","基本 PMOS 电流镜",[["VDD","p:M1:VG","IIN / VG"],["VDD","p:M2:VG","IOUT"]]],
   ["bjt-mirror","基本 BJT 电流镜",[["IIN / VB","q:Q1:VB","VSS"],["IOUT","q:Q2:VB","VSS"]]],
   ["nmos-cascode-mirror","NMOS 共栅电流镜",[["IIN / VC","n:M3:VC","VG","n:M1:VG","VSS"],["IOUT","n:M4:VC","","n:M2:VG","VSS"]]],
@@ -319,14 +286,23 @@ const branchCores = [
   ["vbe-multiplier","VBE 倍增电压基准",[["IBIAS / VREF","q:Q1:VB","VSS"],["VREF","r:R1","VB","r:R2","VSS"]]],
 ];
 
-for (const [file,title,branches] of branchCores) {
-  const pitch = 184;
-  const longest = Math.max(...branches.map(nodes => nodes.length));
-  await save(file,title,branches.length === 1 ? 292 : branches.length*pitch+28,
-    35 + (longest-1)*38 + 33,
-    branches.map((nodes,index) => branch((branches.length === 1 ? 150 : 120)+index*pitch,nodes)).join('\n'));
-}
+const auxiliary = {
+  'gain-boost-ota': () => amp(116,130,'A')+path('M87 117H116 M87 143H116 M174 130H223')+pin(87,117,'VSET')+pin(87,143,'XL')+pin(223,130,'GC','start'),
+  'regulated-mirror': () => amp(116,130,'A')+path('M87 117H116 M87 143H116 M174 130H223')+pin(87,117,'VSET')+pin(87,143,'X')+pin(223,130,'GC','start'),
+};
 
+for (const [file,title,branches] of branchCores) {
+  const pitch = 162;
+  const columns = Math.min(4,branches.length);
+  const rowHeight = 70 + (Math.max(...branches.map(nodes => nodes.length))-1)*38;
+  const extra = auxiliary[file];
+  const body = branches.map((nodes,index) =>
+    `<g transform="translate(0 ${Math.floor(index/columns)*rowHeight})">${branch(
+      102+(index%columns)*pitch,nodes)}</g>`);
+  if (extra) body.push(`<g transform="translate(${columns*pitch} 0)">${extra()}</g>`);
+  await save(file,title,columns*pitch+42+(extra?190:0),
+    Math.ceil(branches.length/columns)*rowHeight,body.join('\n'));
+}
 await save('opamp-current-sink','运放控制恒流下拉',435,313,[
   amp(130,111,'EA'),mos(294,111,'n','M1'),
   path('M103 98H130 M188 111H264 M294 50V91 M294 131V172 M294 172H212V155H111V124H130 M294 252V271'),
@@ -339,12 +315,6 @@ function horizontalResistor(a,b,y,name) {
   return path(`M${a} ${y}H${center-14}l3-5 4 10 4-10 4 10 4-10 4 10 3-5H${b}`) + label(center,y-12,name,'middle');
 }
 
-await save('rc-lowpass','一阶 RC 低通',420,209,[
-  horizontalResistor(82,219,64,'R'),
-  path('M219 64H332 M219 64V112 M219 156V179'),
-  cap(219,112,156,'C'),pin(82,64,'VIN'),pin(332,64,'VOUT','start'),dot(219,64),gnd(219,179),
-].join('\n'));
-
 await save('sallen-key','Sallen–Key 二阶低通',548,314,[
   horizontalResistor(70,166,157,'R1'),horizontalResistor(166,287,157,'R2'),
   amp(333,170,'A1'),
@@ -352,15 +322,6 @@ await save('sallen-key','Sallen–Key 二阶低通',548,314,[
   cap(261,92,125,'C1'),cap(287,203,249,'C2'),gnd(287,265),
   pin(70,157,'VIN'),pin(467,170,'VOUT','start'),
   marks([[166,157],[287,157],[415,170]]),
-].join('\n'));
-
-await save('transmission-gate','CMOS 传输门',445,292,[
-  `<g transform="translate(218 92) rotate(90)">${mos(0,0,'p','')}</g>`,
-  `<g transform="translate(218 184) rotate(-90)">${mos(0,0,'n','')}</g>`,
-  label(221,111,'MP'),label(221,171,'MN'),
-  path('M198 92H132V184H198 M238 92H304V184H238 M78 138H132 M304 138H364 M218 62V41 M218 214V239'),
-  marks([[132,138],[304,138]]),pin(78,138,'A'),pin(364,138,'B','start'),
-  pin(218,41,'CLK̅','start'),pin(218,239,'CLK','start'),
 ].join('\n'));
 
 await save('rc-relaxation','RC 弛张振荡器',540,350,[
@@ -371,4 +332,109 @@ await save('rc-relaxation','RC 弛张振荡器',540,350,[
   resistor(226,245,302,'R2'),cap(165,245,302,'CT'),
   marks([[439,205],[439,135],[165,218],[226,192]]),
   pin(467,205,'VOUT','start'),gnd(165,315),gnd(226,315),
+].join('\n'));
+
+function moduleBox(x,y,width,height,name) {
+  return path(`M${x} ${y}h${width}v${height}h-${width}z`) + label(x+width/2,y+height/2+4,name,'middle');
+}
+
+await save('ct-cmfb','连续时间共模反馈',475,270,[
+  pin(93,32,'VO+','start'),pin(93,221,'VO−','start'),
+  resistor(93,32,122,'R'),resistor(93,122,221,'R'),
+  amp(244,135,'EA'),path('M93 122H244 M174 148H244 M302 135H382'),
+  dot(93,122),pin(174,148,'VCM_REF'),pin(382,135,'VCM_CTRL','start'),
+].join('\n'));
+
+await save('sc-cmfb','开关电容共模反馈',610,335,[
+  label(34,30,'φ1: sample'), label(325,30,'φ2: sense'),
+  ...[70,360].map((x,index)=>{
+    const y=127;
+    return [
+      cap(x,y-37,y+43,'C1'),cap(x+145,y-37,y+43,'C2'),
+      path(`M${x} ${y+43}V216H${x+145}V${y+43} M${x+72} 216V251`),
+      pin(x,y-37,index?'VO+':'VCM_REF','start'),
+      pin(x+145,y-37,index?'VO−':'VCM_REF','start'),
+      dot(x+72,216),pin(x+72,251,index?'VCM_CTRL':'VBIAS','start'),
+    ].join('');
+  }),
+  label(305,303,'same capacitors in both phases','middle'),
+].join('\n'));
+
+await save('rz-miller','调零电阻两级 Miller OTA',525,265,[
+  moduleBox(95,101,107,55,'OTA 1'),moduleBox(310,101,107,55,'CS 2 (−)'),
+  pin(60,115,'VIP'),pin(60,141,'VIN'),pin(461,128,'VOUT','start'),
+  path('M60 115H95 M60 141H95 M202 128H310 M417 128H461 M244 128V190H278 M350 190H393V224H439V128'),
+  horizontalResistor(278,350,190,'RZ'),cap(393,190,224,'CC'),
+  marks([[244,128],[439,128]]),label(249,121,'X'),
+].join('\n'));
+
+await save('three-stage-nmc','嵌套 Miller 三级放大器',620,320,[
+  moduleBox(90,113,95,54,'A1 (+)'),moduleBox(245,113,95,54,'A2 (+)'),moduleBox(400,113,94,54,'A3 (−)'),
+  pin(52,140,'VIN'),pin(549,140,'VOUT','start'),
+  path('M52 140H90 M185 140H245 M340 140H400 M494 140H549 M213 140V203 M520 140V283 M369 140V58H418 M418 99H520V140'),
+  // Outer capacitor between X1 and output. Inner capacitor between X2 and output.
+  path('M213 203V248H475 M475 283H520'),
+  cap(475,248,283,'CO'),
+  cap(418,58,99,'CI'),
+  marks([[213,140],[369,140],[520,140]]),label(216,132,'X1'),label(371,132,'X2'),
+].join('\n'));
+
+await save('class-ab-output','Class AB 推挽输出级',482,318,[
+  mos(340,78,'p','MP'),mos(340,238,'n','MN'),
+  path('M340 24V58 M340 98V218 M340 258V283 M340 159H402 M310 78H205V105 M310 238H205V207 M149 238H205'),
+  moduleBox(163,105,84,102,'VAB'),
+  pin(340,24,'VDD','start'),pin(149,238,'VIN'),pin(402,159,'VOUT','start'),gnd(340,283),
+  dot(340,159),dot(205,238),
+].join('\n'));
+
+await save('chopper-amp','斩波稳定放大器',620,245,[
+  moduleBox(101,95,94,64,'CHOP 1'),moduleBox(250,95,95,64,'OTA'),moduleBox(400,95,94,64,'CHOP 2'),
+  path('M65 113H101 M65 141H101 M195 113H250 M195 141H250 M345 113H400 M345 141H400 M494 113H543 M494 141H543 M148 159V193H447V159 M298 193V211'),
+  pin(65,113,'VIN+'),pin(65,141,'VIN−'),pin(543,113,'VO+','start'),pin(543,141,'VO−','start'),
+  pin(298,211,'CLK','start'),dot(298,193),
+].join('\n'));
+
+await save('instrumentation','三运放仪表放大器',650,365,[
+  amp(139,99,'A1'),amp(139,247,'A2'),
+  moduleBox(440,142,123,63,'DIFF AMP'),
+  path('M75 86H139 M75 234H139 M139 112H110V137H209 M139 260H110V286H209 M197 99H265V118 M197 247H289V265 M209 137V151 M209 230V286 M265 118H307V197H440 M289 265H377V151H440 M563 173H606'),
+  horizontalResistor(209,265,118,'RF1'),horizontalResistor(209,289,265,'RF2'),
+  path('M209 118V137 M209 265V286'),
+  resistor(209,151,230,'RG'),marks([[209,137],[209,265],[265,118],[289,265]]),
+  pin(75,86,'VIP'),pin(75,234,'VIN'),pin(606,173,'VOUT','start'),
+  label(501,223,'matched resistor ratios','middle'),
+].join('\n'));
+
+await save('tia','电阻反馈跨阻放大器',493,289,[
+  amp(247,135,'A1'),horizontalResistor(155,338,211,'RF'),
+  path('M133 122H247 M77 148H247 M155 148V211 M305 135H405 M338 135V211'),
+  pin(133,122,'VREF'),pin(77,148,'IIN'),pin(405,135,'VOUT','start'),marks([[155,148],[338,135]]),
+].join('\n'));
+
+await save('limiting-amp','三级差分限幅放大器',630,240,[
+  ...[90,254,418].map((x,i)=>moduleBox(x,92,101,64,'CML '+(i+1))+
+    path(`M${x+50} 156V196`)+pin(x+50,196,'VB'+(i+1),'start')),
+  path('M53 110H90 M53 136H90 M191 110H254 M191 136H254 M355 110H418 M355 136H418 M519 110H566 M519 136H566'),
+  pin(53,110,'VIP'),pin(53,136,'VIN'),pin(566,110,'VO+','start'),pin(566,136,'VO−','start'),
+].join('\n'));
+
+await save('gm-c-filter','全差分 Gm–C 积分器',525,270,[
+  moduleBox(147,88,120,81,'OTA · gm'),path('M92 108H147 M92 149H147 M267 108H398V121 M267 149H325V209H398V165 M398 108H436 M398 209H436'),
+  cap(398,121,165,'CD'),marks([[398,108],[398,209]]),
+  pin(92,108,'VIP'),pin(92,149,'VIN'),pin(436,108,'VO+','start'),pin(436,209,'VO−','start'),
+].join('\n'));
+
+function phaseSwitch(x,y,name) {
+  return path(`M${x} ${y}l27 -12`) + pin(x,y,'') + pin(x+32,y,'') + label(x+16,y-18,name,'middle');
+}
+
+await save('sc-integrator','开关电容积分器',643,360,[
+  amp(443,186,'A1'),
+  phaseSwitch(124,104,'φ1'),phaseSwitch(124,241,'φ2'),
+  phaseSwitch(281,241,'φ1'),phaseSwitch(281,199,'φ2'),
+  path('M80 104H124 M80 241H124 M156 104H179V144H219 M156 241H179V144 M219 188V199H281 M219 199V241H281 M313 241H354 M313 199H443 M411 173H443 M501 186H558 M380 199V91H449 M449 142H529V186'),
+  cap(219,144,188,'CS'),cap(449,91,142,'CF'),
+  marks([[179,144],[219,199],[380,199],[529,186]]),
+  pin(80,104,'VIN'),pin(80,241,'VCM'),pin(354,241,'VCM','start'),
+  pin(411,173,'VCM'),pin(558,186,'VOUT','start'),
 ].join('\n'));

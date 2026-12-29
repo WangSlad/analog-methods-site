@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 335" role="img" aria-labelledby="title">
+  <title id="title">开关电容共模反馈</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <text x="34" y="30" text-anchor="start">φ1: sample</text>
+<text x="325" y="30" text-anchor="start">φ2: sense</text>
+<path d="M70 90V127m-9 0h18m-18 6h18m-9 0V170"/><text x="83" y="133" text-anchor="start">C1</text><path d="M215 90V127m-9 0h18m-18 6h18m-9 0V170"/><text x="228" y="133" text-anchor="start">C2</text><path d="M70 170V216H215V170 M142 216V251"/><circle cx="70" cy="90" r="2.4" fill="white"/><text x="76" y="85" text-anchor="start">VCM_REF</text><circle cx="215" cy="90" r="2.4" fill="white"/><text x="221" y="85" text-anchor="start">VCM_REF</text><circle cx="142" cy="216" r="2.4" fill="currentColor" stroke="none"/><circle cx="142" cy="251" r="2.4" fill="white"/><text x="148" y="246" text-anchor="start">VBIAS</text>
+<path d="M360 90V127m-9 0h18m-18 6h18m-9 0V170"/><text x="373" y="133" text-anchor="start">C1</text><path d="M505 90V127m-9 0h18m-18 6h18m-9 0V170"/><text x="518" y="133" text-anchor="start">C2</text><path d="M360 170V216H505V170 M432 216V251"/><circle cx="360" cy="90" r="2.4" fill="white"/><text x="366" y="85" text-anchor="start">VO+</text><circle cx="505" cy="90" r="2.4" fill="white"/><text x="511" y="85" text-anchor="start">VO−</text><circle cx="432" cy="216" r="2.4" fill="currentColor" stroke="none"/><circle cx="432" cy="251" r="2.4" fill="white"/><text x="438" y="246" text-anchor="start">VCM_CTRL</text>
+<text x="305" y="303" text-anchor="middle">same capacitors in both phases</text>
+  </g>
+</svg>

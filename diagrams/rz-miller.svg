@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 525 265" role="img" aria-labelledby="title">
+  <title id="title">调零电阻两级 Miller OTA</title>
+  <style>text{fill:#000;stroke:none;font:italic 13px Georgia,serif}</style>
+  <g color="#000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M95 101h107v55h-107z"/><text x="148.5" y="132.5" text-anchor="middle">OTA 1</text>
+<path d="M310 101h107v55h-107z"/><text x="363.5" y="132.5" text-anchor="middle">CS 2 (−)</text>
+<circle cx="60" cy="115" r="2.4" fill="white"/><text x="55" y="110" text-anchor="end">VIP</text>
+<circle cx="60" cy="141" r="2.4" fill="white"/><text x="55" y="136" text-anchor="end">VIN</text>
+<circle cx="461" cy="128" r="2.4" fill="white"/><text x="467" y="123" text-anchor="start">VOUT</text>
+<path d="M60 115H95 M60 141H95 M202 128H310 M417 128H461 M244 128V190H278 M350 190H393V224H439V128"/>
+<path d="M278 190H300l3-5 4 10 4-10 4 10 4-10 4 10 3-5H350"/><text x="314" y="178" text-anchor="middle">RZ</text>
+<path d="M393 190V204m-9 0h18m-18 6h18m-9 0V224"/><text x="406" y="210" text-anchor="start">CC</text>
+<circle cx="244" cy="128" r="2.4" fill="currentColor" stroke="none"/><circle cx="439" cy="128" r="2.4" fill="currentColor" stroke="none"/>
+<text x="249" y="121" text-anchor="start">X</text>
+  </g>
+</svg>

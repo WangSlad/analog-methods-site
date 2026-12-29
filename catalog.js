@@ -1,5 +1,5 @@
 function coreDiagram(name, credit, note) {
-  return { image: `diagrams/${name}.svg?v=50-mos`, credit, note };
+  return { image: `diagrams/${name}.svg?v=advanced-cores`, credit, note };
 }
 
 const diagrams = {
@@ -128,29 +128,9 @@ const circuits = [
     diagram: diagrams.brokaw,
   },
   {
-    id: 'common-source', title: '电阻负载共源放大器', english: 'Resistively Loaded Common Source', group: '放大器',
-    tags: ['共源', '电压增益'],
-    diagram: coreDiagram('common-source', '基础拓扑示意', '单只 NMOS 与漏极电阻组成反相增益级。'),
-  },
-  {
-    id: 'source-follower', title: 'NMOS 源极跟随器', english: 'NMOS Source Follower', group: '放大器',
-    tags: ['共漏', '缓冲器'],
-    diagram: coreDiagram('source-follower', '基础拓扑示意', '输出取自源极，偏置用理想电流源表示。'),
-  },
-  {
     id: 'five-transistor', title: '五管 CMOS OTA', english: 'Five-Transistor CMOS OTA', group: '放大器',
     tags: ['单级', '电流镜负载'],
     diagram: coreDiagram('five-transistor', '基础拓扑示意', 'NMOS 差分输入对、PMOS 电流镜负载和外部偏置的尾管，单端输出。'),
-  },
-  {
-    id: 'resistive-diff', title: '电阻负载差分放大器', english: 'Resistively Loaded Differential Pair', group: '放大器',
-    tags: ['差分', '电阻负载'],
-    diagram: coreDiagram('resistive-diff', '基础拓扑示意', '共用尾电流源的 NMOS 差分对，从两个漏极读出差分信号。'),
-  },
-  {
-    id: 'common-gate', title: '共栅放大器', english: 'Common-Gate Amplifier', group: '放大器',
-    tags: ['共栅', '低输入阻抗'],
-    diagram: coreDiagram('common-gate', '基础拓扑示意', '输入取自源极，栅极由外部偏置固定，漏极接电阻负载。'),
   },
   {
     id: 'beta-multiplier', title: 'MOS β 倍增偏置源', english: 'MOS Beta-Multiplier Reference', group: '偏置与基准',
@@ -173,79 +153,9 @@ const circuits = [
     diagram: coreDiagram('vbe-reference', '基础拓扑示意', '恒流偏置下的二极管接法 NPN，以基极与发射极间电压作为 CTAT 电压基准。'),
   },
   {
-    id: 'pmos-cs', title: 'PMOS 共源放大器', english: 'PMOS Common Source', group: '放大器',
-    tags: ['共源'],
-    diagram: coreDiagram('pmos-cs', '基础拓扑示意', 'PMOS 源极接电源，漏极通过电阻接地，从漏极读取反相输出。'),
-  },
-  {
-    id: 'active-load-cs', title: '有源负载共源放大器', english: 'Active-Load Common Source', group: '放大器',
-    tags: ['有源负载'],
-    diagram: coreDiagram('active-load-cs', '基础拓扑示意', 'PMOS 有源负载和 NMOS 共源级共用漏极，偏置端独立引出。'),
-  },
-  {
-    id: 'degenerated-cs', title: '源极退化共源放大器', english: 'Source-Degenerated Common Source', group: '放大器',
-    tags: ['源极退化'],
-    diagram: coreDiagram('degenerated-cs', '基础拓扑示意', '源极电阻提供局部负反馈，漏极电阻把电流变化转换为电压。'),
-  },
-  {
-    id: 'cascode-cs', title: 'NMOS 共源共栅放大器', english: 'NMOS Cascode Gain Stage', group: '放大器',
-    tags: ['共源共栅'],
-    diagram: coreDiagram('cascode-cs', '基础拓扑示意', '下管作共源输入，上管作共栅级，由独立栅压偏置。'),
-  },
-  {
-    id: 'inverter-amp', title: 'CMOS 反相器放大器', english: 'CMOS Inverter Amplifier', group: '放大器',
-    tags: ['互补输入'],
-    diagram: coreDiagram('inverter-amp', '基础拓扑示意', 'PMOS 与 NMOS 同时接收小信号，输出取公共漏极。外部电路设定输入静态点。'),
-  },
-  {
-    id: 'class-b-buffer', title: '互补源极跟随器', english: 'Complementary Class B Buffer', group: '放大器',
-    tags: ['Class B'],
-    diagram: coreDiagram('class-b-buffer', '基础拓扑示意', '上管 NMOS 与下管 PMOS 的源极并接为输出。图示为共栅驱动的 Class B 核心。'),
-  },
-  {
-    id: 'bjt-ce', title: 'BJT 共射放大器', english: 'BJT Common Emitter', group: '放大器',
-    tags: ['共射'],
-    diagram: coreDiagram('bjt-ce', '基础拓扑示意', 'NPN 发射极接地，基极接外部信号和偏置，集电极电阻负载输出反相信号。'),
-  },
-  {
-    id: 'bjt-re-ce', title: '发射极退化共射放大器', english: 'Emitter-Degenerated Common Emitter', group: '放大器',
-    tags: ['发射极退化'],
-    diagram: coreDiagram('bjt-re-ce', '基础拓扑示意', '发射极电阻保留在交流路径中，提供局部负反馈。'),
-  },
-  {
-    id: 'bjt-cc', title: 'BJT 射极跟随器', english: 'BJT Emitter Follower', group: '放大器',
-    tags: ['共集'],
-    diagram: coreDiagram('bjt-cc', '基础拓扑示意', '输入接基极，输出取发射极，发射极电流由理想下拉偏置设定。'),
-  },
-  {
-    id: 'bjt-cb', title: 'BJT 共基放大器', english: 'BJT Common Base', group: '放大器',
-    tags: ['共基'],
-    diagram: coreDiagram('bjt-cb', '基础拓扑示意', '基极电位固定，输入从发射极注入，经集电极电阻形成同相输出。'),
-  },
-  {
-    id: 'bjt-cascode', title: 'BJT 共射共基放大器', english: 'BJT Cascode Gain Stage', group: '放大器',
-    tags: ['共射共基'],
-    diagram: coreDiagram('bjt-cascode', '基础拓扑示意', '下管共射、上管共基，输出由上管集电极和负载电阻形成。'),
-  },
-  {
-    id: 'bjt-diff', title: 'BJT 差分放大器', english: 'BJT Differential Pair', group: '放大器',
-    tags: ['差分'],
-    diagram: coreDiagram('bjt-diff', '基础拓扑示意', '电阻负载的 NPN 输入对共用尾电流，图中同名 E 节点相连。'),
-  },
-  {
-    id: 'pmos-five-transistor', title: 'PMOS 输入五管 OTA', english: 'PMOS-Input Five-Transistor OTA', group: '放大器',
-    tags: ['PMOS 输入'],
-    diagram: coreDiagram('pmos-five-transistor', '基础拓扑示意', 'PMOS 输入对共用尾端，NMOS 镜像负载将差分电流合成单端输出。 图中同名节点相连。'),
-  },
-  {
     id: 'differential-mos-cascode', title: '差分共源共栅放大器', english: 'Differential Cascode Amplifier', group: '放大器',
     tags: ['全差分'],
     diagram: coreDiagram('differential-mos-cascode', '基础拓扑示意', '双路电阻负载和共栅管构成全差分输出，两只输入管共享尾电流。 图中同名节点相连。'),
-  },
-  {
-    id: 'nmos-mirror', title: '基本 NMOS 电流镜', english: 'NMOS Current Mirror', group: '偏置与基准',
-    tags: ['下拉电流镜'],
-    diagram: coreDiagram('nmos-mirror', '基础拓扑示意', '参考支路的栅漏短接，另一支路用同一个栅压下拉输出电流。 图中同名节点相连。'),
   },
   {
     id: 'pmos-mirror', title: '基本 PMOS 电流镜', english: 'PMOS Current Mirror', group: '偏置与基准',
@@ -303,23 +213,113 @@ const circuits = [
     diagram: coreDiagram('opamp-current-sink', '基础拓扑示意', '误差放大器固定采样电阻压降，设定下拉电流。'),
   },
   {
-    id: 'rc-lowpass', title: '一阶 RC 低通', english: 'Passive RC Low-Pass', group: '滤波器',
-    tags: ['一阶滤波'],
-    diagram: coreDiagram('rc-lowpass', '基础拓扑示意', '串联电阻、并联电容，输出取电容节点。'),
-  },
-  {
     id: 'sallen-key', title: 'Sallen–Key 二阶低通', english: 'Sallen–Key Low-Pass', group: '滤波器',
     tags: ['二阶滤波'],
     diagram: coreDiagram('sallen-key', '基础拓扑示意', '单位增益缓冲器配合两只电阻和两只电容构成二阶低通。'),
   },
   {
-    id: 'transmission-gate', title: 'CMOS 传输门', english: 'CMOS Transmission Gate', group: '比较与采样',
-    tags: ['互补开关'],
-    diagram: coreDiagram('transmission-gate', '基础拓扑示意', 'NMOS 与 PMOS 并联，互补时钟分别控制两个栅极。'),
-  },
-  {
     id: 'rc-relaxation', title: 'RC 弛张振荡器', english: 'RC Relaxation Oscillator', group: '时钟与振荡',
     tags: ['阈值反馈'],
     diagram: coreDiagram('rc-relaxation', '基础拓扑示意', '比较器正反馈形成两级阈值，输出通过电阻给电容充放电。'),
+  },
+  {
+    id: 'fd-telescopic', title: '全差分套筒式 OTA', english: 'Fully Differential Telescopic OTA', group: '放大器',
+    tags: ['全差分'],
+    diagram: coreDiagram('fd-telescopic', '核心原理图', '双侧套筒支路提供高输出阻抗。VBP 为共模控制接口，外接 CMFB。 同名节点相连。'),
+  },
+  {
+    id: 'fd-folded', title: '全差分折叠式 OTA', english: 'Fully Differential Folded OTA', group: '放大器',
+    tags: ['全差分'],
+    diagram: coreDiagram('fd-folded', '核心原理图', 'NMOS 输入电流经 PMOS 共栅支路折叠，输出共模通过 VBN 控制。 同名节点相连。'),
+  },
+  {
+    id: 'gain-boost-ota', title: '增益增强套筒式 OTA', english: 'Gain-Boosted Telescopic OTA', group: '放大器',
+    tags: ['增益增强'],
+    diagram: coreDiagram('gain-boost-ota', '核心原理图', '辅助放大器感测共栅管源极并驱动其栅极，提高输出电阻。图中只展开一侧增益增强环路。 同名节点相连。'),
+  },
+  {
+    id: 'fd-miller', title: '全差分两级 Miller OTA', english: 'Fully Differential Two-Stage Miller OTA', group: '放大器',
+    tags: ['Miller 补偿'],
+    diagram: coreDiagram('fd-miller', '核心原理图', '第一级为全差分跨导级，第二级是两个共源增益级。每边补偿电容跨接该侧两级，VBP 接外部 CMFB。 同名节点相连。'),
+  },
+  {
+    id: 'complementary-input', title: '轨到轨互补输入跨导级', english: 'Rail-to-Rail Complementary Input Stage', group: '放大器',
+    tags: ['轨到轨输入'],
+    diagram: coreDiagram('complementary-input', '核心原理图', 'NMOS 与 PMOS 差分对覆盖不同的输入共模范围。四个漏极电流端接后续折叠或镜像求和网络。 同名节点相连。'),
+  },
+  {
+    id: 'ct-cmfb', title: '连续时间共模反馈', english: 'Continuous-Time CMFB', group: '放大器',
+    tags: ['共模控制'],
+    diagram: coreDiagram('ct-cmfb', '核心原理图', '等值电阻提取平均输出，与共模目标比较。VCM_CTRL 用于控制全差分 OTA 的上拉负载。'),
+  },
+  {
+    id: 'sc-cmfb', title: '开关电容共模反馈', english: 'Switched-Capacitor CMFB', group: '放大器',
+    tags: ['开关电容'],
+    diagram: coreDiagram('sc-cmfb', '核心原理图', '匹配电容在采样相建立参考压差，再切换到差分输出，利用电荷守恒生成共模控制电压。'),
+  },
+  {
+    id: 'rz-miller', title: '调零电阻两级 Miller OTA', english: 'Two-Stage Miller OTA with Nulling Resistor', group: '放大器',
+    tags: ['零点补偿'],
+    diagram: coreDiagram('rz-miller', '功能级原理图', '在七管两级 OTA 的 Miller 电容支路串入调零电阻，改变前馈零点的位置。'),
+  },
+  {
+    id: 'three-stage-nmc', title: '嵌套 Miller 三级放大器', english: 'Nested-Miller Three-Stage Amplifier', group: '放大器',
+    tags: ['三级补偿'],
+    diagram: coreDiagram('three-stage-nmc', '功能级原理图', '外环电容跨接第一级输出与总输出，内环电容跨接第二级输出与总输出。级间极性按补偿环路配置。'),
+  },
+  {
+    id: 'class-ab-output', title: 'Class AB 推挽输出级', english: 'Class AB Push-Pull Output Stage', group: '放大器',
+    tags: ['输出驱动'],
+    diagram: coreDiagram('class-ab-output', '功能级原理图', 'PMOS 与 NMOS 共源输出管共用输出节点。两路直流栅电平由浮动偏置设定，使两管有静态电流。'),
+  },
+  {
+    id: 'gilbert', title: 'Gilbert 双平衡混频器', english: 'Gilbert Double-Balanced Mixer', group: '放大器',
+    tags: ['频率变换'],
+    diagram: coreDiagram('gilbert', '核心原理图', '下层射频差分对驱动上层交叉换向四管。差分输出端由电阻负载将换向电流转为电压。 同名节点相连。'),
+  },
+  {
+    id: 'chopper-amp', title: '斩波稳定放大器', english: 'Chopper-Stabilized Amplifier', group: '放大器',
+    tags: ['低失调'],
+    diagram: coreDiagram('chopper-amp', '功能级原理图', '输入和输出各使用一个同步差分换向器。信号经两次换向回到基带，核心 OTA 的失调被搬移至斩波频率。'),
+  },
+  {
+    id: 'instrumentation', title: '三运放仪表放大器', english: 'Three-Op-Amp Instrumentation Amplifier', group: '放大器',
+    tags: ['高输入阻抗'],
+    diagram: coreDiagram('instrumentation', '功能级原理图', '前级双通道共用增益电阻，匹配的后级差分放大器提供共模抑制。'),
+  },
+  {
+    id: 'tia', title: '电阻反馈跨阻放大器', english: 'Resistive-Feedback Transimpedance Amplifier', group: '放大器',
+    tags: ['跨阻'],
+    diagram: coreDiagram('tia', '核心原理图', '输入电流注入反相端，反馈电阻把电流转换为输出电压。'),
+  },
+  {
+    id: 'limiting-amp', title: '三级差分限幅放大器', english: 'Three-Stage Differential Limiting Amplifier', group: '放大器',
+    tags: ['限幅'],
+    diagram: coreDiagram('limiting-amp', '功能级原理图', '三个有源负载差分增益单元级联，保留各级差分接口和独立尾偏置。'),
+  },
+  {
+    id: 'recycling-folded', title: '交叉电流复用折叠 OTA', english: 'Cross-Mirrored Recycling Folded OTA', group: '放大器',
+    tags: ['电流复用'],
+    diagram: coreDiagram('recycling-folded', '核心原理图', '拆分输入对并通过交叉镜像把部分信号电流注入对侧折叠节点。图示单端镜像合成核心。 同名节点相连。'),
+  },
+  {
+    id: 'inverter-ota', title: '全差分互补反相 OTA', english: 'Fully Differential Inverter-Based OTA', group: '放大器',
+    tags: ['互补跨导'],
+    diagram: coreDiagram('inverter-ota', '核心原理图', '两支互补反相跨导单元共享可控下拉电源。VCTRL 接共模反馈，输入端外部设定共模。 同名节点相连。'),
+  },
+  {
+    id: 'gm-c-filter', title: '全差分 Gm–C 积分器', english: 'Fully Differential Gm–C Integrator', group: '滤波器',
+    tags: ['连续时间滤波'],
+    diagram: coreDiagram('gm-c-filter', '功能级原理图', '跨导单元对差分电容充放电，输出为输入差分信号的积分。输出共模由 OTA 的 CMFB 控制。'),
+  },
+  {
+    id: 'sc-integrator', title: '开关电容积分器', english: 'Switched-Capacitor Integrator', group: '滤波器',
+    tags: ['离散时间滤波'],
+    diagram: coreDiagram('sc-integrator', '核心原理图', '两相开关使采样电容把输入电荷转移到反馈电容。图中采用理想开关。'),
+  },
+  {
+    id: 'regulated-mirror', title: '稳压共栅电流镜', english: 'Regulated-Cascode Current Mirror', group: '偏置与基准',
+    tags: ['增益增强偏置'],
+    diagram: coreDiagram('regulated-mirror', '核心原理图', '辅助放大器固定输出镜像管的漏压，缓解沟道长度调制。 同名节点相连。'),
   },
 ];
