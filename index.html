@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Analog Methods by WangSlad. Explore analog IC schematics, simulation benchmarks and reusable design packages for AI agents.">
   <title>Analog Methods</title>
-  <link rel="stylesheet" href="style.css?v=tour1">
+  <link rel="stylesheet" href="style.css?v=shared1">
   <script src="catalog.js?v=tour1" defer></script>
-  <script src="app.js?v=tour1" defer></script>
+  <script src="app.js?v=shared1" defer></script>
 </head>
 <body>
   <header class="top">
@@ -15,9 +15,9 @@
     <nav aria-label="Main navigation"><a href="#gallery" aria-current="page">Gallery</a><a href="#quickstart">Quickstart</a><a href="#about">About</a></nav>
   </header>
   <main>
-    <section id="gallery" aria-labelledby="gallery-title">
+    <section id="gallery" class="am-wrap" aria-labelledby="gallery-title">
       <div class="intro">
-        <div><h1 id="gallery-title">Gallery</h1><p>Select a schematic to explore the circuit. Green cards include a downloadable design package.</p></div>
+        <div><div class="am-kicker">Circuit library</div><h1 id="gallery-title">Gallery</h1><p>Select a schematic to explore the circuit. Green cards include a downloadable design package.</p></div>
         <div class="overview" id="overview"></div>
       </div>
       <div class="workspace">
@@ -34,8 +34,8 @@
         </div>
       </div>
     </section>
-    <section id="quickstart" class="guide" aria-labelledby="quick-title" hidden>
-      <small>QUICKSTART</small>
+    <section id="quickstart" class="guide am-wrap" aria-labelledby="quick-title" hidden>
+      <div class="am-kicker">Quickstart</div>
       <h1 id="quick-title">Design a two-stage Miller OTA with one prompt</h1>
       <section class="tour" aria-label="Animated design tutorial">
         <div class="chapters" role="group" aria-label="Tour chapters">

@@ -99,8 +99,6 @@ function updateSection() {
   const sections = [...document.querySelectorAll('main > section')];
   const active = sections.find(section => '#' + section.id === location.hash) || sections[0];
   sections.forEach(section => { section.hidden = section !== active; });
-  const about = active.id === 'about';
-  document.body.classList.toggle('about-page', about);
   window.scrollTo(0,0);
   document.querySelectorAll('.top nav a').forEach(link => {
     if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'page');
