@@ -99,6 +99,7 @@ function showDetail(circuit) {
       ${circuit.development ? circuit.development.map(section => `<section class="research-detail"><h3>${section.title}</h3><p>${section.text}</p></section>`).join('') : ''}
       ${circuit.comparison ? `<section class="research-detail"><h3>${circuit.comparison.title}</h3>${resultsTable(circuit.comparison.headings,circuit.comparison.rows)}<p>${circuit.comparison.note}</p></section>` : ''}
       ${previous ? `<details class="research-detail"><summary>Earlier v015 study · separate test conditions</summary><p>${previous.source}</p>${previous.development.map(d=>`<h3>${d.title}</h3><p>${d.text}</p>`).join('')}${resultsTable(previous.comparison.headings,previous.comparison.rows)}<p>${previous.comparison.note}</p><a href="downloads/cmota-v015.zip" download>Earlier v015 archive ↓</a></details>` : ''}
+      ${circuit.file ? `<section class="research-detail"><h3>Complete package · ${circuit.file.endsWith('OA2.zip') ? 'Stage 2 + OA2' : 'OA1'}</h3><p>Includes design scripts, schematic and symbol generation, export checks and a native Virtuoso example. Open native/OA25_MMRF in a separate project for each package. The example and published results come from earlier runs. Verify your own design before reuse.</p></section>` : ''}
       ${downloadLink(circuit)}`;
   detail.setAttribute('aria-labelledby', 'detail-title');
   detail.showModal();
@@ -180,7 +181,7 @@ function initTour() {
     [0, 'Install VLink, then run the TEDbrain setup command in your terminal.'],
     [5, 'Check Virtuoso, your process library and Spectre before starting.'],
     [10, 'Search the Gallery for “Miller”.'],
-    [13, 'Choose the SMIC180 two-stage OTA and download the v2 package.'],
+    [13, 'Choose the SMIC180 two-stage OTA and download the complete OA2 package.'],
     [17, 'Keep the ZIP intact or extract it to a folder your agent can read.'],
     [22, 'Attach the package and specify the process, load and operating point.'],
     [27, 'Add the four targets and ask for the schematic, dimensions and results.'],
@@ -191,7 +192,7 @@ function initTour() {
     [50, 'Ready to start? Download the package and copy the example below.']
   ];
   const oaActions = [
-    [0,'Download the five-transistor OTA package with the OA1 extension.'],
+    [0,'This replay uses the archived five-transistor OA1 Bridge package.'],
     [3,'Extract the ZIP and open its root folder.'],
     [6,'Connect Virtuoso Bridge and check SSH and SCP access.'],
     [9,'Leave the Virtuoso session idle. Check the PDK and simulator.'],

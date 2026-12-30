@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Analog Methods by WangSlad. Explore analog IC schematics, simulation benchmarks and reusable design packages for AI agents.">
   <title>Analog Methods</title>
-  <link rel="stylesheet" href="style.css?v=oa1b">
-  <script src="catalog.js?v=oa1b" defer></script>
-  <script src="app.js?v=oa1b" defer></script>
+  <link rel="stylesheet" href="style.css?v=full25a">
+  <script src="catalog.js?v=full25a" defer></script>
+  <script src="app.js?v=full25a" defer></script>
 </head>
 <body>
   <header class="top">
@@ -17,7 +17,7 @@
   <main>
     <section id="gallery" class="am-wrap" aria-labelledby="gallery-title">
       <div class="intro">
-        <div><div class="am-kicker">Circuit library</div><h1 id="gallery-title">Gallery</h1><p>Select a schematic to explore the circuit. Green cards include a downloadable design package.</p></div>
+        <div><div class="am-kicker">Circuit library</div><h1 id="gallery-title">Gallery</h1><p>Select a schematic to explore the circuit. Green cards include design scripts, schematic and symbol generation, and native Virtuoso examples.</p></div>
         <div class="overview" id="overview"></div>
       </div>
       <div class="workspace">
@@ -61,17 +61,17 @@
             <div data-show="73"><span>Power</span><span>68.16 µW</span><b>68.16 µW</b></div>
             <div data-show="75"><span>Settling</span><span>26.57 ns</span><b>26.45 ns</b></div>
             <strong data-show="77">✓ 14 / 14 checks passed</strong></div></div>
-          <div class="scene oa" hidden><div class="finish"><small>TOUR COMPLETE</small><h2>Place the OTA in your design.</h2><a href="downloads/05-five-transistor-v008-OA1.zip" download>Download OA1 ↓</a> &nbsp; <button id="oa-use">View prompt ↓</button></div></div>
+          <div class="scene oa" hidden><div class="finish"><small>TOUR COMPLETE</small><h2>Place the OTA in your design.</h2><a href="downloads/05-five-transistor-v008-OA1.zip" download>Download archived OA1 ↓</a> &nbsp; <button id="oa-use">View prompt ↓</button></div></div>
 
           <div class="scene"><div class="terminal"><div>Terminal &nbsp; / &nbsp; TEDbrain</div><code>$ <span id="command"></span></code>
             <p data-show="5">✓ &nbsp; Connect to Virtuoso</p><p data-show="6">✓ &nbsp; Load the SMIC180 PDK</p><p data-show="7">✓ &nbsp; Check Spectre access</p></div></div>
           <div class="scene" hidden><div class="mini"><div class="query">⌕ &nbsp; <span id="query"></span></div>
-            <div class="mock-card" data-show="12"><img src="diagrams/miller.svg" alt=""><div><strong>Two-Stage Miller OTA</strong><p>SMIC180 &nbsp; · &nbsp; v2</p><span id="mockDownload">Download ↓</span></div></div>
-            <div class="zip" data-show="17">↓ &nbsp; 04-miller-v2.zip</div></div></div>
-          <div class="scene" hidden><div class="chat"><b>Design agent</b><div class="zip">+ &nbsp; 04-miller-v2.zip</div><div id="typing"></div><span id="sendDemo">↑</span></div></div>
+            <div class="mock-card" data-show="12"><img src="diagrams/miller.svg" alt=""><div><strong>Two-Stage Miller OTA</strong><p>SMIC180 &nbsp; · &nbsp; OA2</p><span id="mockDownload">Download ↓</span></div></div>
+            <div class="zip" data-show="17">↓ &nbsp; 04-miller-v2-s2r02-stage2-OA2.zip</div></div></div>
+          <div class="scene" hidden><div class="chat"><b>Design agent</b><div class="zip">+ &nbsp; 04-miller-v2-s2r02-stage2-OA2.zip</div><div id="typing"></div><span id="sendDemo">↑</span></div></div>
           <div class="scene" hidden><div class="run"><img src="diagrams/miller.svg" alt="Two-stage Miller OTA"><div><strong>SMIC180 · Spectre</strong><p>✓ &nbsp; Read sizing rules</p><p data-show="34">✓ &nbsp; Set bias and dimensions</p><p data-show="36">✓ &nbsp; Check AC response</p><p data-show="38">✓ &nbsp; Verify transient response</p></div></div></div>
           <div class="scene" hidden><div class="report"><strong>Reference run · TT · 1.8 V · 27 °C · 1.7 pF</strong><div id="comparison"></div><div data-show="47"><b>4 of 4 targets met</b> · SMIC180 v2 example</div></div></div>
-          <div class="scene" hidden><div class="finish"><small>TOUR COMPLETE</small><h2>Try your own specifications.</h2><a href="downloads/04-miller-v2.zip" download>Download the package ↓</a> &nbsp; <button id="usePrompt">View prompt ↓</button></div></div>
+          <div class="scene" hidden><div class="finish"><small>TOUR COMPLETE</small><h2>Try your own specifications.</h2><a href="downloads/04-miller-v2-s2r02-stage2-OA2.zip" download>Download the package ↓</a> &nbsp; <button id="usePrompt">View prompt ↓</button></div></div>
           <svg id="pointer" viewBox="0 0 24 28" aria-hidden="true"><path d="M2 2L21 17L12 18L8 26Z" fill="#172b38" stroke="white" stroke-width="2"/></svg>
         </div>
         <div id="caption"></div>
@@ -88,7 +88,7 @@
       <div class="step" id="setup" tabindex="-1"><h2>Set up TEDbrain and VLink</h2><div>Install VLink using the TEDbrain guide and run <code>vlink setup tedbrain</code>. Connect to Virtuoso and check that the agent can load the target PDK and run Spectre.
         <p><a href="https://docs.tedbrain.com/" target="_blank" rel="noopener">TEDbrain setup guide ↗</a></p></div></div>
       <div class="step"><h2>Choose a package</h2><div>Open the <a href="#gallery">Gallery</a> and choose a circuit that supports your process. Attach the ZIP to your agent’s chat or extract it and share the folder path.
-        <p><a href="downloads/04-miller-v2.zip" download>Download two-stage Miller OTA · SMIC180 v2 ↓</a></p></div></div>
+        <p><a href="downloads/04-miller-v2-s2r02-stage2-OA2.zip" download>Download two-stage Miller OTA · SMIC180 · Stage 2 + OA2 ↓</a></p></div></div>
       <div class="step" id="prompt" tabindex="-1"><h2>Describe your design</h2><div>Adapt this prompt to your process, operating conditions and performance targets.
         <div class="sample"><button type="button" id="copy">Copy prompt</button><strong>Example prompt</strong>
         <p id="request">Use this package to design a two-stage Miller-compensated OTA in SMIC180.
@@ -101,9 +101,17 @@ Send me the schematic, device dimensions and corresponding simulation results.</
         <span id="feedback" role="status"></span></div></div>
       </div>
       <div id="oa-guide" hidden>
-        <p class="tour-note">Recorded results and Virtuoso captures from the five-transistor OTA example. Playback runs locally. Select either capture to inspect it at full resolution.</p>
-        <div class="step" id="oa-setup" tabindex="-1"><h2>Prepare the session</h2><div>
-          <a href="downloads/05-five-transistor-v008-OA1.zip" download>Download five-transistor OTA · v008 + OA1 ↓</a>
+        <p class="tour-note">Historical OA1 Bridge replay · Results and Virtuoso captures from the five-transistor OTA example. Playback runs locally. Select either capture to inspect it at full resolution.</p>
+        <div class="step" id="oa-setup" tabindex="-1"><h2>Start with OA2</h2><div>
+          <a href="downloads/05-five-transistor-v008-s2r06-stage2-OA2.zip" download>Download five-transistor OTA · Stage 2 + OA2 ↓</a>
+          <p>Extract the package on Linux. Read SKILL.md and oa/GUIDE.md. Use Python 3.11, NumPy, an authorized PDK and a configured Cadence environment with Virtuoso, Spectre, SI, Xvfb and xauth. Use a separate X session.</p>
+          <p>From the package root, set the path to your cds.lib and choose a fresh working directory. These commands check A1, size the OTA, draw its views and verify the exported design.</p>
+          <pre>python3 -B run_standalone.py --check --spec specs/A1.json
+python3 -B oa/deliver.py --spec specs/A1.json --work "$HOME/oa2_A05_Five" --cdslib "$HOME/IC/circuit/cds.lib"</pre>
+          <p>Review A05_Five/verify/report.json in the working directory. Check the margins and external bias before placing OA25_MMRF / A05_Five / symbol. The bundled native library is a historical OA1 example. Load it in a separate project.</p>
+          <p>The remaining steps reproduce the older Bridge workflow shown above. Use the archived download for those commands.</p></div></div>
+        <div class="step" ><h2>Replay OA1 with Bridge</h2><div>
+          <a href="downloads/05-five-transistor-v008-OA1.zip" download>Archived Bridge example · v008 + OA1 ↓</a>
           <p>Extract the ZIP. Follow the <a href="https://virtuoso-bridge.tokenzhang.com/guide/">Virtuoso Bridge setup guide ↗</a> and use the Bridge Python environment with python-dotenv. Keep bridge.env private. Check that SSH and SCP work without prompts for VB_REMOTE_USER and VB_REMOTE_HOST.</p>
           <p>Leave a dedicated Virtuoso session open and idle. On the Linux host, check Python 3.10+, NumPy, si, Spectre, a writable cds.lib and the smic18mmrf library. This example used Bridge 1.1.3, IC618 and Spectre 18.1.</p></div></div>
         <div class="step" id="oa-prompt" tabindex="-1"><h2>Run the design</h2><div>Give the extracted folder to your agent. For a different design, edit a copy of example.json and keep its units.
@@ -157,7 +165,7 @@ Return the library and cell names, device sizes, external VBN, both screenshots 
             <p><strong>With v008.</strong> All runs passed after three candidates, in 58.1 s, 83.9 s and 97.5 s.</p>
             <p><strong>Without the package.</strong> Runs 1 and 3 passed after four and six candidates, in 134.3 s and 178.3 s. Run 2 exhausted its eight candidates in 212.3 s.</p>
           </details>
-          <a class="am-link" href="downloads/folded-ota-v008.zip" download>Download the benchmark package · v008 ↓</a>
+          <a class="am-link" href="downloads/folded-ota-v008.zip" download>Download the archived benchmark package · v008 ↓</a>
           <p>All 23 amplifiers now include a method package. Open a circuit in the <a href="#gallery">Gallery</a> for its verified targets, operating conditions and independent comparison.</p>
           <a class="am-link" href="downloads/research-summary.pptx" download>Download the updated five-circuit research presentation ↓</a>
         </div>
@@ -174,9 +182,9 @@ Return the library and cell names, device sizes, external VBN, both screenshots 
         <div class="oa-about">
           <div><div class="am-kicker">03 &nbsp; / &nbsp; Virtuoso integration</div>
           <h2>From netlist to <em>reusable cell.</em></h2>
-          <p>The five-transistor OTA package sizes the circuit in Spectre, then uses Virtuoso Bridge to draw the schematic and create a six-pin symbol. It places the symbol in a parent cell and simulates the exported hierarchy.</p>
-          <p><strong>14 of 14 checks passed</strong> on the exported design, with 45.03 dB gain and 68.16 µW power at TT, 1.8 V, 27 °C and 2.4 pF.</p>
-          <div class="am-actions"><a class="am-button" href="#virtuoso">Watch the workflow ↗</a><a href="downloads/05-five-transistor-v008-OA1.zip" download>Download OA1 ↓</a></div></div>
+          <p>All 25 packages include schematic and symbol generation, export verification and native Virtuoso examples. The 23 amplifier packages pair Stage 2 sizing with OA2. The BJT bandgap and PTAT source use OA1.</p>
+          <p><strong>14 of 14 checks passed</strong> in the earlier five-transistor OA1 run, with 45.03 dB gain and 68.16 µW power at TT, 1.8 V, 27 °C and 2.4 pF.</p>
+          <div class="am-actions"><a class="am-button" href="#virtuoso">Watch the workflow ↗</a><a href="downloads/05-five-transistor-v008-s2r06-stage2-OA2.zip" download>Download five-transistor OA2 ↓</a></div></div>
           <a href="diagrams/OTA5_OA1_usage.png"><img src="diagrams/OTA5_OA1_usage.png" alt="Five-transistor OTA symbol placed in Virtuoso"></a>
         </div>
         <div class="am-credits"><span>Created by <strong>WangSlad</strong></span><span>Tools &amp; references</span><a href="https://tedbrain.com/">TEDbrain ↗</a><a href="https://analog-canvas.tokenzhang.com/">Analog Canvas ↗</a></div>
